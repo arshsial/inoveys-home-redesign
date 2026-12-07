@@ -53,6 +53,8 @@
   var ticking = false;
   var heroStage = $(".hero__stage");
   var isHome = body.classList.contains("home");
+  // Home and Services keep text still: no split-line or fade-up reveals on headings and copy.
+  var calmText = isHome || body.classList.contains("page--services");
   var lastScrollY = window.scrollY;
   var scrollStopTimer = null;
 
@@ -186,25 +188,6 @@
       });
     }
     syncCounter();
-  }
-
-  // Services: capability accordion (one open at a time, services.html#ai opens that row)
-  var sxRows = $$("[data-sx] .sx");
-  if (sxRows.length) {
-    var refreshTimer;
-    var openSx = function (row) {
-      sxRows.forEach(function (r) {
-        var on = r === row && !r.classList.contains("is-open");
-        if (r === row && r.classList.contains("is-open")) on = false;
-        r.classList.toggle("is-open", on);
-        $(".sx__head", r).setAttribute("aria-expanded", String(on));
-      });
-      clearTimeout(refreshTimer);
-      refreshTimer = setTimeout(function () { ScrollTrigger.refresh(); }, 750);
-    };
-    sxRows.forEach(function (r) { $(".sx__head", r).addEventListener("click", function () { openSx(r); }); });
-    var sxHash = location.hash ? document.getElementById(location.hash.slice(1)) : null;
-    if (sxHash && sxHash.classList.contains("sx") && !sxHash.classList.contains("is-open")) openSx(sxHash);
   }
 
   // Services: process timeline fills as you scroll, lighting each phase
@@ -546,7 +529,7 @@
 
     if (!isHome) {
       // Split headings — masked line reveal
-      $$("[data-split]").forEach(function (el) {
+      if (!calmText) $$("[data-split]").forEach(function (el) {
         SplitText.create(el, {
           type: "lines", mask: "lines", linesClass: "split-line", autoSplit: true,
           onSplit: function (self) {
@@ -579,14 +562,14 @@
       }
 
       // Generic reveals
-      gsap.set("[data-reveal]", { y: 44, opacity: 0 });
-      ScrollTrigger.batch("[data-reveal]", {
+      if (!calmText) gsap.set("[data-reveal]", { y: 44, opacity: 0 });
+      if (!calmText) ScrollTrigger.batch("[data-reveal]", {
         start: "top 90%", once: true,
         onEnter: function (batch) { gsap.to(batch, { y: 0, opacity: 1, duration: 1.15, stagger: 0.08, overwrite: true }); }
       });
 
       // Reveal industries independently so jumping here doesn't queue every earlier reveal.
-      $$("[data-industry-reveal]").forEach(function (el) {
+      if (!calmText) $$("[data-industry-reveal]").forEach(function (el) {
         gsap.from(el, {
           y: 24, opacity: 0, duration: 0.85,
           scrollTrigger: { trigger: el, start: "top 92%", once: true }
@@ -819,6 +802,78 @@
     });
     card.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && card.classList.contains("is-flipped")) { flip(card, false, true); }
+    });
+  });
+})();
+
+/* ---------- Services: industry filter chips (show one group of flip cards at a time) ---------- */
+(function () {
+  var bar = document.querySelector("[data-ind-filter]");
+  if (!bar) return;
+  var btns = Array.prototype.slice.call(bar.querySelectorAll("[data-ind-group]"));
+  var cards = Array.prototype.slice.call(document.querySelectorAll("[data-ind-card]"));
+  btns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var group = btn.getAttribute("data-ind-group");
+      btns.forEach(function (b) { var on = b === btn; b.classList.toggle("is-active", on); b.setAttribute("aria-pressed", String(on)); });
+      var k = 0;
+      cards.forEach(function (card) {
+        var show = group === "all" || card.getAttribute("data-ind-card") === group;
+        // a hidden card should come back on its front face
+        if (!show && card.classList.contains("is-flipped")) { var t = card.querySelector(".ind-card__close"); if (t) t.click(); }
+        card.classList.remove("is-entering");
+        card.classList.toggle("is-hidden", !show);
+        if (show) { void card.offsetWidth; card.style.setProperty("--k", k++); card.classList.add("is-entering"); card.style.opacity = ""; card.style.transform = ""; }
+      });
+      if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+    });
+  });
+})();
+
+/* ---------- Services: capability cards stack up as you scroll ----------
+   Layout is pure CSS (position: sticky), so scrolling itself is never hijacked. JS only:
+   - gives a card taller than the screen a negative sticky top, so its bottom is reachable first;
+   - shrinks and dims the card underneath while the next one slides over it (scrubbed). */
+(function () {
+  var stack = document.querySelector("[data-sx-stack]");
+  if (!stack) return;
+  var cards = Array.prototype.slice.call(stack.querySelectorAll(".sx"));
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function baseTop(card) {
+    var cs = getComputedStyle(stack);
+    var base = parseFloat(cs.getPropertyValue("--stick-base")) || 100;
+    var step = parseFloat(cs.getPropertyValue("--stick-step")) || 0;
+    return base + Number(card.style.getPropertyValue("--i") || 0) * step;
+  }
+  function stickTop(card) {
+    var room = window.innerHeight - card.offsetHeight - 16;
+    return Math.min(baseTop(card), room);
+  }
+  function layout() {
+    cards.forEach(function (card) {
+      var t = stickTop(card);
+      card.style.top = t + "px";
+      card.style.scrollMarginTop = Math.max(t, 0) + "px";
+    });
+  }
+  layout();
+  window.addEventListener("resize", layout);
+  window.addEventListener("load", layout);
+
+  if (reduce || !window.gsap || !window.ScrollTrigger) return;
+  cards.forEach(function (card, i) {
+    var next = cards[i + 1];
+    if (!next) return;
+    gsap.fromTo(card, { scale: 1, "--dim": 0 }, {
+      scale: 0.94, "--dim": 0.1, ease: "none",
+      scrollTrigger: {
+        trigger: next,
+        start: "top bottom",
+        end: function () { return "top " + stickTop(next) + "px"; },
+        scrub: true, invalidateOnRefresh: true,
+        onRefreshInit: layout
+      }
     });
   });
 })();

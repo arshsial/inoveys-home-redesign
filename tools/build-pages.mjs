@@ -85,6 +85,40 @@ const SERVICE_MENU = [
     subs: ["Marketing Services", "Sales Services", "Video Editing Services"] },
 ];
 
+/* One-line description under each sub-service in the mega-menu (keyed by the sub's label). */
+const SUB_DESC = {
+  "AI Agent Development": "Agents that plan, act and work inside your tools",
+  "Generative AI & LLM Development": "Custom LLM apps, fine-tuning and prompt pipelines",
+  "RAG & Knowledge Systems": "Answers grounded in your own documents and data",
+  "AI Chatbot Development": "Support and sales bots that resolve, not deflect",
+  "Voice AI & Conversational AI": "Voice agents for calls, bookings and support",
+  "AI Workflow Automation": "Repetitive back-office work, handled end to end",
+  "Document AI & OCR": "Extract, classify and verify data from documents",
+  "Computer Vision & Machine Learning": "Image, video and predictive models in production",
+  "Custom Software Development": "Built around how your business actually runs",
+  "Web Application Development": "Fast, secure web apps, from portal to platform",
+  "SaaS Product Development": "Multi-tenant products with billing, roles and scale",
+  "MVP Development": "A launchable first version, scoped to prove the idea",
+  "Frontend Development": "React and Next.js interfaces that feel instant",
+  "Backend & API Development": "Secure APIs, microservices and business logic",
+  "Third-Party API Integrations": "Payments, CRMs and tools wired into one system",
+  "Software Modernization": "Legacy systems moved to a modern, AI-ready stack",
+  "Cloud Architecture & Deployment": "Infrastructure designed for uptime and cost control",
+  "DevOps & CI/CD": "Automated pipelines that ship safely, every day",
+  "AWS, Azure & GCP Solutions": "Setup, migration and tuning on the major clouds",
+  "Data Engineering & ETL": "Clean pipelines that move data where it's needed",
+  "Data Analytics & BI": "Dashboards and reports your team actually uses",
+  "MLOps & LLMOps": "Deploy, monitor and improve models in production",
+  "Kubernetes & Containerization": "Portable, scalable workloads on Docker and K8s",
+  "Cloud Security & Monitoring": "Access control, alerts and audits from day one",
+  "Marketing Services": "Campaigns, content and growth for your launch",
+  "Sales Services": "Outreach and pipeline support to win early customers",
+  "Video Editing Services": "Product demos, explainers and social video",
+};
+/* "Technology" column of the mega-menu: a short pick from the home page's full stack (#technologies). */
+const MEGA_TECH = ["React.js", "Next.js", "Angular", "Vue.js", "Node.js", "Python", ".NET", "TypeScript", "Swift", "Kotlin", "Flutter", "OpenAI", "LangChain", "AWS", "Docker", "PostgreSQL"];
+const amp = (s) => s.replace(/&(?!amp;)/g, "&amp;");
+
 /* Each main service and sub-service has its own planned page (flat file, e.g. ai-agent-development.html).
    Until that file exists the link falls back to the category's "href", so nothing 404s.
    Build a page with the planned file name and re-run the script: the menu links to it automatically. */
@@ -116,30 +150,26 @@ ${nav.filter(([k]) => k === "who").map(([k, t]) => `        <a class="nav__link$
             <svg class="nav__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
           <div class="nav__menu mega" id="nav-services">
-            <div class="mega__cats">
-${SERVICE_MENU.map((c, i) => `              <a class="mega__cat${i === 0 ? " is-active" : ""}" href="${catHref(c)}" data-mega-cat="${c.id}">
-                <span class="nav__menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24">${c.icon}</svg></span>
-                <span class="nav__menu-text"><b>${c.title}</b><small>${c.short}</small></span>
-                <svg class="mega__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </a>`).join("\n")}
-            </div>
-            <div class="mega__panels">
-${SERVICE_MENU.map((c, i) => `              <div class="mega__panel${i === 0 ? " is-active" : ""}" data-mega-panel="${c.id}">
-                <p class="mega__eyebrow mono">${c.title}</p>
-${c.blurb ? `                <p class="mega__blurb">${c.blurb}</p>\n` : ""}${c.subs.length ? `                <ul class="mega__subs">
-${c.subs.map((sub) => { const [label, href] = Array.isArray(sub) ? sub : [sub, subHref(c, sub)]; return `                  <li><a href="${href}"><span>${label.replace(/&(?!amp;)/g, "&amp;")}</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>`; }).join("\n")}
-                </ul>\n` : ""}                <a class="mega__more" href="${catHref(c)}">${c.id === "micro-founders" ? "Embed a micro-founder" : c.id === "others" ? "Talk to us about it" : "Explore " + c.title.replace(/&/g, "&amp;")} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              </div>`).join("\n")}
-            </div>
-            <aside class="mega__aside">
-              <div class="mega__card">
-                <p class="mega__card-kicker mono">Not sure where to start?</p>
-                <p class="mega__card-title">Book a free 30-minute discovery call.</p>
-                <p class="mega__card-text">Tell us what you're building. Ayesha replies to every request herself.</p>
-                <a class="mega__card-btn" href="${CALENDLY}">Book a call <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <div class="mega__wrap container">
+              <div class="mega__cats">
+${SERVICE_MENU.map((c, i) => `                <a class="mega__cat${i === 0 ? " is-active" : ""}" href="${catHref(c)}" data-mega-cat="${c.id}">${amp(c.title)}</a>`).join("\n")}
+                <a class="mega__all" href="${P.services}">All Services</a>
               </div>
-              <a class="mega__all" href="${P.services}">View all services <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            </aside>
+              <div class="mega__panels">
+${SERVICE_MENU.map((c, i) => `                <div class="mega__panel${i === 0 ? " is-active" : ""}" data-mega-panel="${c.id}">
+${c.blurb ? `                  <p class="mega__blurb">${c.blurb}</p>\n` : ""}${c.subs.length ? `                  <ul class="mega__subs">
+${c.subs.map((sub) => { const [label, href] = Array.isArray(sub) ? sub : [sub, subHref(c, sub)]; return `                    <li><a href="${href}"><b>${amp(label)}</b>${SUB_DESC[label] ? `<small>${SUB_DESC[label]}</small>` : ""}</a></li>`; }).join("\n")}
+                  </ul>\n` : ""}                  <a class="mega__more" href="${catHref(c)}">${c.id === "micro-founders" ? "Embed a micro-founder" : c.id === "others" ? "Talk to us about it" : "Explore " + amp(c.title)} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                </div>`).join("\n")}
+              </div>
+              <aside class="mega__aside">
+                <p class="mega__aside-title">Technology</p>
+                <ul class="mega__tech">
+${MEGA_TECH.map((t) => `                  <li>${t}</li>`).join("\n")}
+                </ul>
+                <a class="mega__cta" href="${CALENDLY}"><small>Not sure where to start?</small><b>Book a free 30-minute call</b><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              </aside>
+            </div>
           </div>
         </div>
 ${nav.filter(([k]) => k !== "who" && k !== "services").map(([k, t]) => `        <a class="nav__link${cur(k)}" href="${P[k]}"><span data-text="${t}">${t}</span></a>`).join("\n")}
@@ -1099,25 +1129,6 @@ const plans = [
   { name: "Embed a Micro-Founder", tag: "Have a team", best: "Companies with an in-house team that needs senior judgment, not just more hands.",
     inc: ["Senior engineer or AI expert", "Joins your standups & tools", "Shapes scope, owns outcomes", "Flexible monthly arrangement"], time: "Monthly", cta: "Talk about embedding", href: P.contact },
 ];
-const industries = [
-  // [title, one-line detail, [what we build], icon]
-  ["Healthcare", "Compliant provider tools and patient apps, launched in weeks.", ["Telehealth", "EHR tools", "AI triage"], '<path d="M12 20s-7.5-4.4-7.5-10A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7.5 3c0 5.6-7.5 10-7.5 10z"/><path d="M9 12h6M12 9v6"/>'],
-  ["Fintech & Banking", "Secure money flows, KYC and identity built for real load.", ["KYC / AML", "Wallets", "Fraud AI"], '<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><circle cx="9" cy="12" r="2.3"/><path d="M14 10.5h4M14 13.5h3"/>'],
-  ["E-commerce & Retail", "Storefronts and conversational selling that convert.", ["Headless stores", "AI chat sales", "Inventory"], '<path d="M4 5h2l2 10h10l2-7H7.2"/><circle cx="10" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/>'],
-  ["Logistics", "Dispatch, tracking and routing without the spreadsheets.", ["Fleet tracking", "Route AI", "Driver apps"], '<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17.5" cy="17.5" r="1.6"/>'],
-  ["Education", "Learning platforms students actually come back to.", ["LMS", "AI tutors", "Live classes"], '<path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3V11M21.5 9v5"/>'],
-  ["Real Estate", "Listings, CRMs and property portals with live data.", ["Property portals", "Agent CRM", "Virtual tours"], '<path d="M3.5 10.5 12 4l8.5 6.5V20h-17z"/><path d="M9.5 20v-5.5h5V20"/>'],
-  ["Automotive", "Dealer, service and connected-vehicle software.", ["Dealer portals", "Service booking", "Telematics"], '<path d="M4 15.5V12l2-5h12l2 5v3.5z"/><path d="M4 12h16"/><circle cx="7.5" cy="16.5" r="1.6"/><circle cx="16.5" cy="16.5" r="1.6"/>'],
-  ["Travel & Hospitality", "Booking engines and guest experiences, end to end.", ["Booking engines", "Guest apps", "Dynamic pricing"], '<path d="M10.5 13.5 4 11l1.5-1.5 6.5 1 4-4c.8-.8 2.2-.8 3 0s.8 2.2 0 3l-4 4 1 6.5L14.5 21 12 14.5l-3 3V20l-1.5 1-1-3.5L3 16.5 4 15h2.5z"/>'],
-  ["Food & Delivery", "Ordering, kitchen and delivery apps that keep up at rush hour.", ["Ordering apps", "KDS", "Delivery tracking"], '<path d="M6 3v8M4 3v4.5A2 2 0 0 0 6 9.5 2 2 0 0 0 8 7.5V3M6 11v10M17 3c-1.7 0-3 2-3 5s1.3 4 3 4v9"/>'],
-  ["Manufacturing", "Shop-floor visibility and automation for real operations.", ["MES dashboards", "IoT", "Predictive upkeep"], '<path d="M3 20V10l5 3V10l5 3V6h3l1 5h4v9z"/><path d="M7 17h2M12 17h2M17 17h1"/>'],
-  ["Legal & Compliance", "Document AI and case tools that save billable hours.", ["Contract AI", "Case mgmt", "e-Signing"], '<path d="M12 4v16M7 20h10M5 8h14"/><path d="M5 8 2.5 14a3 3 0 0 0 5 0zM19 8l-2.5 6a3 3 0 0 0 5 0z"/>'],
-  ["Agriculture", "Farm data, supply and marketplace software.", ["Farm analytics", "Marketplaces", "Supply chain"], '<path d="M12 21v-9M12 12c0-4 3-7 7.5-7 0 4.5-3 7-7.5 7zM12 15c0-3-2.3-5.5-6.5-5.5 0 3.5 2.3 5.5 6.5 5.5z"/>'],
-  ["Media & Entertainment", "Streaming, content and creator platforms at scale.", ["Streaming", "Creator tools", "Recommendations"], '<rect x="3" y="5" width="18" height="13" rx="2.5"/><path d="m10.5 9 4.5 2.5-4.5 2.5zM8 21h8"/>'],
-  ["Nonprofit", "Donor intelligence and impact tracking teams can trust.", ["Donor CRM", "Fundraising", "Impact reports"], '<path d="M4 13.5 9 9l3 3 3-3 5 4.5M7 19.5h10"/><circle cx="12" cy="5.5" r="1.8"/>'],
-  ["B2B SaaS", "From MVP to multi-tenant product, billing included.", ["MVPs", "Multi-tenant", "Billing"], '<path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.4A3.8 3.8 0 0 1 17 18z"/>'],
-  ["Enterprise & ERP", "AI agents and integrations on top of the systems you already run.", ["ERP add-ons", "AI agents", "Integrations"], '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>'],
-];
 const promises = [
   ["Senior only", "No bait-and-switch. The people in the pitch are the people building."],
   ["You own the code", "Full IP on hand-over. No lock-in, no buyout fee."],
@@ -1131,6 +1142,36 @@ const svcFaqs = [
   ["How do you price a project?", "Build My Product is scoped per project after discovery; Embed a Micro-Founder is a monthly arrangement. No hidden charges: the quote is the price."],
   ["How involved do I need to be?", "About an hour a week: a sprint demo every two weeks and quick decisions when they matter. You have direct access to your micro-founder throughout."],
 ];
+/* ---------- Industries: the services page reuses the home page's flip-card grid ----------
+   The cards live in index.html (hand-built); copying them here keeps both pages identical.
+   Each card gets a data-ind-group so the services page can filter them. */
+const IND_GROUPS = [["all", "All industries"], ["regulated", "Regulated & public"], ["commerce", "Commerce & consumer"], ["operations", "Operations & industry"], ["software", "Software & enterprise"]];
+const IND_GROUP_OF = {
+  "Healthcare": "regulated", "Fintech & Banking": "regulated", "Legal & Compliance": "regulated", "Education": "regulated", "Nonprofit": "regulated",
+  "E-commerce & Retail": "commerce", "Food & Delivery": "commerce", "Travel & Hospitality": "commerce", "Media & Entertainment": "commerce", "Real Estate": "commerce",
+  "Logistics": "operations", "Manufacturing": "operations", "Automotive": "operations", "Agriculture": "operations",
+  "B2B SaaS": "software", "Enterprise & ERP": "software",
+};
+const IND_COUNT = Object.keys(IND_GROUP_OF).length;
+function industryGrid() {
+  const home = fs.readFileSync(path.join(ROOT, P.home), "utf8");
+  const open = home.indexOf('<div class="ind-grid">');
+  if (open < 0) throw new Error("index.html: .ind-grid not found");
+  // walk to the matching </div>
+  const tag = /<\/?div\b[^>]*>/g; tag.lastIndex = open; let depth = 0, end = -1, m;
+  while ((m = tag.exec(home))) { depth += m[0][1] === "/" ? -1 : 1; if (depth === 0) { end = tag.lastIndex; break; } }
+  let grid = home.slice(open, end);
+  grid = grid.replace(/<article class="ind-card" data-industry-reveal data-flip>([\s\S]*?)<h3>([^<]+)<\/h3>/g, (all, mid, title) => {
+    const name = title.replace(/&amp;/g, "&");
+    const g = IND_GROUP_OF[name];
+    if (!g) throw new Error("No filter group for industry: " + name);
+    return `<article class="ind-card" data-industry-reveal data-flip data-ind-card="${g}">${mid}<h3>${title}</h3>`;
+  });
+  const n = (grid.match(/data-ind-card=/g) || []).length;
+  if (n !== IND_COUNT) throw new Error(`index.html has ${n} industry cards, expected ${IND_COUNT}`);
+  return "        " + grid;
+}
+
 const SVC_URL = "https://inoveys.com/services";
 const svcPage = page({
   file: P.services, active: "services", title: "Services",
@@ -1151,34 +1192,31 @@ const svcPage = page({
             ${label("01", "What we do")}
             <h2 class="h2" data-split>Everything a product needs, <em>under one roof.</em></h2>
           </div>
-          <p class="body-lg muted" data-reveal>Eight capabilities, one team. Open any of them to see exactly what you get, the tools we use and how long it usually takes.</p>
+          <p class="body-lg muted" data-reveal>Eight capabilities, one team. Scroll through them to see exactly what you get, the tools we use and how long each one usually takes.</p>
         </div>
-        <div class="sx-list" data-sx>
-${caps.map((c, i) => `          <article class="sx${i === 0 ? " is-open" : ""}" id="${c.id}" data-reveal>
-            <button class="sx__head" type="button" aria-expanded="${i === 0}" aria-controls="sx-${c.id}">
-              <span class="sx__num mono">${String(i + 1).padStart(2, "0")}</span>
+        <div class="sx-stack" data-sx-stack>
+${caps.map((c, i) => `          <article class="sx" id="${c.id}" style="--i:${i}" aria-labelledby="sx-${c.id}-title">
+            <header class="sx__head">
+              <span class="sx__num mono">${String(i + 1).padStart(2, "0")} / ${String(caps.length).padStart(2, "0")}</span>
               <span class="sx__icon" aria-hidden="true"><svg viewBox="0 0 24 24">${c.icon}</svg></span>
-              <span class="sx__title">${c.title}</span>
-              <span class="sx__short">${c.short}</span>
-              <span class="sx__toggle" aria-hidden="true"></span>
-            </button>
-            <div class="sx__panel" id="sx-${c.id}">
-              <div class="sx__inner">
-                <div class="sx__media"><img src="${c.img}" alt="" loading="lazy" /><span class="sx__time mono"><b>Typical</b> ${c.time}</span></div>
-                <div class="sx__body">
-                  <p class="sx__text">${c.text}</p>
-                  <div class="sx__cols">
-                    <div>
-                      <h4 class="mono">What you get</h4>
-                      <ul class="sx__gets">${c.gets.map((g) => `<li><svg aria-hidden="true"><use href="#i-check"/></svg>${g}</li>`).join("")}</ul>
-                    </div>
-                    <div>
-                      <h4 class="mono">Tools we use</h4>
-                      <ul class="sx__stack">${c.stack.map((s) => `<li>${s}</li>`).join("")}</ul>
-                    </div>
+              <h3 class="sx__title" id="sx-${c.id}-title">${c.title}</h3>
+              <p class="sx__short">${c.short}</p>
+            </header>
+            <div class="sx__inner">
+              <div class="sx__media"><img src="${c.img}" alt="" loading="lazy" /><span class="sx__time mono"><b>Typical</b> ${c.time}</span></div>
+              <div class="sx__body">
+                <p class="sx__text">${c.text}</p>
+                <div class="sx__cols">
+                  <div>
+                    <h4 class="mono">What you get</h4>
+                    <ul class="sx__gets">${c.gets.map((g) => `<li><svg aria-hidden="true"><use href="#i-check"/></svg>${g}</li>`).join("")}</ul>
                   </div>
-                  <div class="sx__actions">${btn("Discuss this service", P.contact, "btn--ink btn--md")}${linkArrow("See related work", P.work)}</div>
+                  <div>
+                    <h4 class="mono">Tools we use</h4>
+                    <ul class="sx__stack">${c.stack.map((s) => `<li>${s}</li>`).join("")}</ul>
+                  </div>
                 </div>
+                <div class="sx__actions">${btn("Discuss this service", P.contact, "btn--ink btn--md")}${linkArrow("See related work", P.work)}</div>
               </div>
             </div>
           </article>`).join("\n")}
@@ -1232,26 +1270,22 @@ ${plans.map((p) => `          <article class="plan${p.featured ? " plan--feature
     </section>
 
     <!-- ============ INDUSTRIES ============ -->
-    <section class="section section--dark rounded-top" data-theme="dark" id="industries">
+    <section class="industries industries--grid section section--dark rounded-top" data-theme="dark" id="industries" aria-labelledby="industries-title">
       <div class="container">
-        <div class="section-head--split">
+        <div class="industries__head">
           <div>
-            ${label("04", "Industries")}
-            <h2 class="h2" data-split>Industries we <em>build for.</em></h2>
+            ${label("04", "Industries we serve")}
+            <h2 class="h2" id="industries-title" data-split>Different industries.<br>Same <em>product-first thinking.</em></h2>
           </div>
-          <p class="body-lg muted" data-reveal>${industries.length} sectors, one discipline: understand the domain first, then build what it actually needs.</p>
+          <div class="industries__aside">
+            <p class="industries__lead" data-reveal>${IND_COUNT} sectors, one discipline. Filter by what you do, then open any card for details. We learn your domain first, then build what it actually needs.</p>
+            ${btn("Let's talk about your industry", P.contact, "btn--lime btn--md industries__cta")}
+          </div>
         </div>
-        <div class="inds" data-reveal>
-${industries.map(([t, d, tags, icon], i) => `          <a class="ind" href="${P.contact}">
-            <div class="ind__top">
-              <span class="ind__icon" aria-hidden="true"><svg viewBox="0 0 24 24">${icon}</svg></span>
-              <span class="ind__num">${String(i + 1).padStart(2, "0")}</span>
-            </div>
-            <h3>${t}</h3>
-            <p>${d}</p>
-            <ul class="ind__tags">${tags.map((g) => `<li>${g}</li>`).join("")}</ul>
-          </a>`).join("\n")}
+        <div class="ind-filter" role="group" aria-label="Filter industries" data-ind-filter data-reveal>
+${IND_GROUPS.map(([id, name], i) => `          <button class="ind-filter__btn${i === 0 ? " is-active" : ""}" type="button" data-ind-group="${id}" aria-pressed="${i === 0}">${name}<span class="ind-filter__n mono">${id === "all" ? IND_COUNT : Object.values(IND_GROUP_OF).filter((g) => g === id).length}</span></button>`).join("\n")}
         </div>
+${industryGrid()}
       </div>
       <div class="marquee svc-marquee" data-marquee data-marquee-speed="0.45" aria-label="Technologies we work with">
         <div class="marquee__track">
@@ -1289,7 +1323,7 @@ ${svcFaqs.map(([q, a], i) => {
     title: "Have a product in mind? <em>Let's scope it.</em>",
     text: "Tell us what you're building. Ayesha replies to every message herself, usually within one business day.",
     actions: btn("Start a project", P.contact, "btn--lime btn--xl magnetic") + linkArrow("Or book a 30-min call", CALENDLY),
-    image: IMG.viaduct,
+    image: IMG.rebar, // team around a table, shaking on a kickoff: fits "let's scope it"
   }),
 });
 
