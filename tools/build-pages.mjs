@@ -1142,35 +1142,28 @@ const svcFaqs = [
   ["How do you price a project?", "Build My Product is scoped per project after discovery; Embed a Micro-Founder is a monthly arrangement. No hidden charges: the quote is the price."],
   ["How involved do I need to be?", "About an hour a week: a sprint demo every two weeks and quick decisions when they matter. You have direct access to your micro-founder throughout."],
 ];
-/* ---------- Industries: the services page reuses the home page's flip-card grid ----------
+/* ---------- Industries: the services page shows a few of the home page's flip cards ----------
    The cards live in index.html (hand-built); copying them here keeps both pages identical.
-   Each card gets a data-ind-group so the services page can filter them. */
-const IND_GROUPS = [["all", "All industries"], ["regulated", "Regulated & public"], ["commerce", "Commerce & consumer"], ["operations", "Operations & industry"], ["software", "Software & enterprise"]];
-const IND_GROUP_OF = {
-  "Healthcare": "regulated", "Fintech & Banking": "regulated", "Legal & Compliance": "regulated", "Education": "regulated", "Nonprofit": "regulated",
-  "E-commerce & Retail": "commerce", "Food & Delivery": "commerce", "Travel & Hospitality": "commerce", "Media & Entertainment": "commerce", "Real Estate": "commerce",
-  "Logistics": "operations", "Manufacturing": "operations", "Automotive": "operations", "Agriculture": "operations",
-  "B2B SaaS": "software", "Enterprise & ERP": "software",
-};
-const IND_COUNT = Object.keys(IND_GROUP_OF).length;
+   SVC_INDUSTRIES picks which ones (by title) and in what order; "See all" links to the full grid on home. */
+const SVC_INDUSTRIES = ["Healthcare", "Fintech & Banking", "E-commerce & Retail", "Logistics", "Education", "B2B SaaS"];
+let IND_TOTAL = 0;
 function industryGrid() {
   const home = fs.readFileSync(path.join(ROOT, P.home), "utf8");
-  const open = home.indexOf('<div class="ind-grid">');
-  if (open < 0) throw new Error("index.html: .ind-grid not found");
-  // walk to the matching </div>
-  const tag = /<\/?div\b[^>]*>/g; tag.lastIndex = open; let depth = 0, end = -1, m;
-  while ((m = tag.exec(home))) { depth += m[0][1] === "/" ? -1 : 1; if (depth === 0) { end = tag.lastIndex; break; } }
-  let grid = home.slice(open, end);
-  grid = grid.replace(/<article class="ind-card" data-industry-reveal data-flip>([\s\S]*?)<h3>([^<]+)<\/h3>/g, (all, mid, title) => {
-    const name = title.replace(/&amp;/g, "&");
-    const g = IND_GROUP_OF[name];
-    if (!g) throw new Error("No filter group for industry: " + name);
-    return `<article class="ind-card" data-industry-reveal data-flip data-ind-card="${g}">${mid}<h3>${title}</h3>`;
+  const cards = new Map();
+  for (const m of home.matchAll(/<article class="ind-card"[\s\S]*?<\/article>/g)) {
+    const title = (m[0].match(/<h3>([^<]+)<\/h3>/) || [])[1];
+    if (title) cards.set(title.replace(/&amp;/g, "&"), m[0]);
+  }
+  IND_TOTAL = cards.size;
+  const picked = SVC_INDUSTRIES.map((t, i) => {
+    const html = cards.get(t);
+    if (!html) throw new Error("index.html: no industry card titled " + t);
+    const n = String(i + 1).padStart(2, "0");
+    return html.replace(/(<span class="ind-card__num[^"]*">)\d+(<\/span>)/g, `$1${n}$2`);
   });
-  const n = (grid.match(/data-ind-card=/g) || []).length;
-  if (n !== IND_COUNT) throw new Error(`index.html has ${n} industry cards, expected ${IND_COUNT}`);
-  return "        " + grid;
+  return `        <div class="ind-grid ind-grid--svc">\n          ${picked.join("\n          ")}\n        </div>`;
 }
+const SVC_IND_GRID = industryGrid(); // run once up front so IND_TOTAL is known in the copy above the grid
 
 const SVC_URL = "https://inoveys.com/services";
 const svcPage = page({
@@ -1184,6 +1177,22 @@ const svcPage = page({
     actions: btn("Start a project", P.contact) + btn("See our work", P.work, "btn--ghost btn--lg"),
     meta: `<span><b>${caps.length}</b> core capabilities</span><span><b>100+</b> engineers</span><span><b>1</b> accountable team</span><span><b>0</b> hidden charges</span>`,
   }) + `
+    <!-- ============ OVERVIEW ============ -->
+    <section class="svc-intro section--white rounded-top" data-theme="light" id="overview" aria-label="Overview">
+      <div class="container svc-intro__grid">
+        <div class="svc-intro__label">${label("", "Overview")}</div>
+          <ul class="svc-intro__points">
+            <li><span class="mono">01</span>Discovery before code</li>
+            <li><span class="mono">02</span>One accountable lead</li>
+            <li><span class="mono">03</span>Support after launch</li>
+          </ul>
+        <div class="svc-intro__copy">
+          <p class="svc-intro__lead">Inoveys is an AI-native product engineering company. We help founders and growing businesses turn an idea, a manual process or an ageing system into <em>software that works in production.</em></p>
+          <p class="svc-intro__text">Every engagement is led by a senior micro-founder who owns the outcome the way a co-founder would. Discovery, design, engineering, AI, cloud and QA sit in one team, so nothing gets lost between handovers, and we stay on after launch to monitor, fix and improve what we built. Below is everything we do, the industries we know and how a project runs from first call to live product.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ CAPABILITIES ============ -->
     <section class="section section--light rounded-top" data-theme="light" id="capabilities">
       <div class="container">
@@ -1278,14 +1287,15 @@ ${plans.map((p) => `          <article class="plan${p.featured ? " plan--feature
             <h2 class="h2" id="industries-title" data-split>Different industries.<br>Same <em>product-first thinking.</em></h2>
           </div>
           <div class="industries__aside">
-            <p class="industries__lead" data-reveal>${IND_COUNT} sectors, one discipline. Filter by what you do, then open any card for details. We learn your domain first, then build what it actually needs.</p>
+            <p class="industries__lead" data-reveal>${SVC_INDUSTRIES.length} of the ${IND_TOTAL} sectors we build for. Open any card for details. We learn your domain first, then build what it actually needs.</p>
             ${btn("Let's talk about your industry", P.contact, "btn--lime btn--md industries__cta")}
           </div>
         </div>
-        <div class="ind-filter" role="group" aria-label="Filter industries" data-ind-filter data-reveal>
-${IND_GROUPS.map(([id, name], i) => `          <button class="ind-filter__btn${i === 0 ? " is-active" : ""}" type="button" data-ind-group="${id}" aria-pressed="${i === 0}">${name}<span class="ind-filter__n mono">${id === "all" ? IND_COUNT : Object.values(IND_GROUP_OF).filter((g) => g === id).length}</span></button>`).join("\n")}
+${SVC_IND_GRID}
+        <div class="ind-more">
+          <p class="ind-more__text">Don't see your industry? We work across <b>${IND_TOTAL} sectors</b>, from legal and manufacturing to media and agriculture.</p>
+          ${btn(`See all ${IND_TOTAL} industries`, P.home + "#industries", "btn--ghost btn--lg")}
         </div>
-${industryGrid()}
       </div>
       <div class="marquee svc-marquee" data-marquee data-marquee-speed="0.45" aria-label="Technologies we work with">
         <div class="marquee__track">

@@ -478,7 +478,8 @@
     var count = $(".preloader__count");
     var counter = { v: 0 };
 
-    if (isHome) {
+    // Home and Services load still: header and hero text are simply there, no entrance animation.
+    if (calmText) {
       if (pre) pre.style.display = "none";
       gsap.set(".hero__scribble path", { strokeDashoffset: 0 });
       html.classList.add("is-ready");
@@ -737,8 +738,26 @@
     initScroll();
     intro();
     ScrollTrigger.refresh();
+    jumpToHash();
   });
-  window.addEventListener("load", function () { ScrollTrigger.refresh(); });
+  window.addEventListener("load", function () {
+    ScrollTrigger.refresh();
+    // images above the target may have changed the layout: land on it again, unless the visitor already scrolled away
+    if (hashY !== null && Math.abs(window.scrollY - hashY) < 4) jumpToHash();
+  });
+
+  /* Arriving with a #hash (e.g. "See all industries" -> index.html#industries): pinned sections and
+     Lenis change the layout after the browser's own jump, so land on the target once they're set up. */
+  var hashY = null;
+  function jumpToHash() {
+    var id = location.hash.slice(1);
+    var target = id && document.getElementById(id);
+    if (!target) return;
+    var y = Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(target).scrollMarginTop) || 0)));
+    if (lenis) lenis.scrollTo(y, { immediate: true, force: true });
+    else window.scrollTo(0, y);
+    hashY = window.scrollY;
+  }
 })();
 
 /* ---------- Services mega-menu: hovering/focusing a main service shows its sub-services ---------- */
@@ -802,30 +821,6 @@
     });
     card.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && card.classList.contains("is-flipped")) { flip(card, false, true); }
-    });
-  });
-})();
-
-/* ---------- Services: industry filter chips (show one group of flip cards at a time) ---------- */
-(function () {
-  var bar = document.querySelector("[data-ind-filter]");
-  if (!bar) return;
-  var btns = Array.prototype.slice.call(bar.querySelectorAll("[data-ind-group]"));
-  var cards = Array.prototype.slice.call(document.querySelectorAll("[data-ind-card]"));
-  btns.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var group = btn.getAttribute("data-ind-group");
-      btns.forEach(function (b) { var on = b === btn; b.classList.toggle("is-active", on); b.setAttribute("aria-pressed", String(on)); });
-      var k = 0;
-      cards.forEach(function (card) {
-        var show = group === "all" || card.getAttribute("data-ind-card") === group;
-        // a hidden card should come back on its front face
-        if (!show && card.classList.contains("is-flipped")) { var t = card.querySelector(".ind-card__close"); if (t) t.click(); }
-        card.classList.remove("is-entering");
-        card.classList.toggle("is-hidden", !show);
-        if (show) { void card.offsetWidth; card.style.setProperty("--k", k++); card.classList.add("is-entering"); card.style.opacity = ""; card.style.transform = ""; }
-      });
-      if (window.ScrollTrigger) window.ScrollTrigger.refresh();
     });
   });
 })();

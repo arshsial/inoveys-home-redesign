@@ -215,6 +215,22 @@
       </div>
     </section>
 
+    <!-- ============ OVERVIEW ============ -->
+    <section class="svc-intro section--white rounded-top" data-theme="light" id="overview" aria-label="Overview">
+      <div class="container svc-intro__grid">
+        <div class="svc-intro__label"><div class="label" data-reveal>Overview</div></div>
+          <ul class="svc-intro__points">
+            <li><span class="mono">01</span>Discovery before code</li>
+            <li><span class="mono">02</span>One accountable lead</li>
+            <li><span class="mono">03</span>Support after launch</li>
+          </ul>
+        <div class="svc-intro__copy">
+          <p class="svc-intro__lead">Inoveys is an AI-native product engineering company. We help founders and growing businesses turn an idea, a manual process or an ageing system into <em>software that works in production.</em></p>
+          <p class="svc-intro__text">Every engagement is led by a senior micro-founder who owns the outcome the way a co-founder would. Discovery, design, engineering, AI, cloud and QA sit in one team, so nothing gets lost between handovers, and we stay on after launch to monitor, fix and improve what we built. Below is everything we do, the industries we know and how a project runs from first call to live product.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ CAPABILITIES ============ -->
     <section class="section section--light rounded-top" data-theme="light" id="capabilities">
       <div class="container">
@@ -526,19 +542,12 @@
             <h2 class="h2" id="industries-title" data-split>Different industries.<br>Same <em>product-first thinking.</em></h2>
           </div>
           <div class="industries__aside">
-            <p class="industries__lead" data-reveal>16 sectors, one discipline. Filter by what you do, then open any card for details. We learn your domain first, then build what it actually needs.</p>
+            <p class="industries__lead" data-reveal>6 of the 16 sectors we build for. Open any card for details. We learn your domain first, then build what it actually needs.</p>
             <a class="btn btn--lime btn--md industries__cta" href="contact.html"><span class="btn__label">Let's talk about your industry</span><span class="btn__icon"><svg><use href="#i-arrow"/></svg></span></a>
           </div>
         </div>
-        <div class="ind-filter" role="group" aria-label="Filter industries" data-ind-filter data-reveal>
-          <button class="ind-filter__btn is-active" type="button" data-ind-group="all" aria-pressed="true">All industries<span class="ind-filter__n mono">16</span></button>
-          <button class="ind-filter__btn" type="button" data-ind-group="regulated" aria-pressed="false">Regulated & public<span class="ind-filter__n mono">5</span></button>
-          <button class="ind-filter__btn" type="button" data-ind-group="commerce" aria-pressed="false">Commerce & consumer<span class="ind-filter__n mono">5</span></button>
-          <button class="ind-filter__btn" type="button" data-ind-group="operations" aria-pressed="false">Operations & industry<span class="ind-filter__n mono">4</span></button>
-          <button class="ind-filter__btn" type="button" data-ind-group="software" aria-pressed="false">Software & enterprise<span class="ind-filter__n mono">2</span></button>
-        </div>
-        <div class="ind-grid">
-          <article class="ind-card" data-industry-reveal data-flip data-ind-card="regulated">
+        <div class="ind-grid ind-grid--svc">
+          <article class="ind-card" data-industry-reveal data-flip>
             <div class="ind-card__inner">
               <div class="ind-card__face ind-card__front">
                 <div class="ind-card__media">
@@ -566,7 +575,7 @@
               </div>
             </div>
           </article>
-          <article class="ind-card" data-industry-reveal data-flip data-ind-card="regulated">
+          <article class="ind-card" data-industry-reveal data-flip>
             <div class="ind-card__inner">
               <div class="ind-card__face ind-card__front">
                 <div class="ind-card__media">
@@ -594,7 +603,7 @@
               </div>
             </div>
           </article>
-          <article class="ind-card" data-industry-reveal data-flip data-ind-card="commerce">
+          <article class="ind-card" data-industry-reveal data-flip>
             <div class="ind-card__inner">
               <div class="ind-card__face ind-card__front">
                 <div class="ind-card__media">
@@ -622,7 +631,7 @@
               </div>
             </div>
           </article>
-          <article class="ind-card" data-industry-reveal data-flip data-ind-card="operations">
+          <article class="ind-card" data-industry-reveal data-flip>
             <div class="ind-card__inner">
               <div class="ind-card__face ind-card__front">
                 <div class="ind-card__media">
@@ -650,7 +659,7 @@
               </div>
             </div>
           </article>
-          <article class="ind-card" data-industry-reveal data-flip data-ind-card="regulated">
+          <article class="ind-card" data-industry-reveal data-flip>
             <div class="ind-card__inner">
               <div class="ind-card__face ind-card__front">
                 <div class="ind-card__media">
@@ -678,264 +687,12 @@
               </div>
             </div>
           </article>
-          <article class="ind-card" data-industry-reveal data-flip data-ind-card="commerce">
-            <div class="ind-card__inner">
-              <div class="ind-card__face ind-card__front">
-                <div class="ind-card__media">
-                  <img src="assets/img/industries/real-estate.jpg" alt="Contemporary home with a landscaped garden" width="800" height="600" loading="lazy" decoding="async" />
-                  <span class="ind-card__num">06</span>
-                </div>
-                <div class="ind-card__body">
-                  <span class="ind-card__eyebrow">From search to signed</span>
-                  <h3>Real Estate</h3>
-                  <p>Listings, enquiries and property portals with live data.</p>
-                  <ul class="ind-card__tags" aria-label="Real Estate focus areas"><li>Property portals</li><li>Agent CRM</li></ul>
-                </div>
-                <button class="ind-card__toggle" type="button" aria-expanded="false" aria-label="Show details for Real Estate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Details</span></button>
-              </div>
-              <div class="ind-card__face ind-card__back" aria-hidden="true">
-                <div class="ind-card__back-head">
-                  <span class="ind-card__num ind-card__num--dark">06</span>
-                  <button class="ind-card__close" type="button" tabindex="-1" aria-label="Back to Real Estate card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-                </div>
-                <h3>Real Estate</h3>
-                <p>Connect property discovery with what happens next: listings, enquiries and management in one experience for buyers, agents and operators.</p>
-                <p class="ind-card__back-label mono">What we build</p>
-                <ul class="ind-card__list"><li>Property portals</li><li>Agent CRM</li><li>Virtual tours</li><li>Lead management</li></ul>
-                <a class="ind-card__cta" href="contact.html" tabindex="-1">Discuss your project <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              </div>
-            </div>
-          </article>
-          <article class="ind-card" data-industry-reveal data-flip data-ind-card="operations">
-            <div class="ind-card__inner">
-              <div class="ind-card__face ind-card__front">
-                <div class="ind-card__media">
-                  <img src="assets/img/industries/automotive.jpg" alt="Sports car in a dark showroom" width="800" height="600" loading="lazy" decoding="async" />
-                  <span class="ind-card__num">07</span>
-                </div>
-                <div class="ind-card__body">
-                  <span class="ind-card__eyebrow">Connected operations</span>
-                  <h3>Automotive</h3>
-                  <p>Dealer, service and connected-vehicle software.</p>
-                  <ul class="ind-card__tags" aria-label="Automotive focus areas"><li>Dealer portals</li><li>Telematics</li></ul>
-                </div>
-                <button class="ind-card__toggle" type="button" aria-expanded="false" aria-label="Show details for Automotive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Details</span></button>
-              </div>
-              <div class="ind-card__face ind-card__back" aria-hidden="true">
-                <div class="ind-card__back-head">
-                  <span class="ind-card__num ind-card__num--dark">07</span>
-                  <button class="ind-card__close" type="button" tabindex="-1" aria-label="Back to Automotive card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-                </div>
-                <h3>Automotive</h3>
-                <p>Bring vehicle data, service teams and customers together in tools that make dealerships, fleets and maintenance easier to run.</p>
-                <p class="ind-card__back-label mono">What we build</p>
-                <ul class="ind-card__list"><li>Dealer portals</li><li>Service booking</li><li>Telematics</li><li>Fleet operations</li></ul>
-                <a class="ind-card__cta" href="contact.html" tabindex="-1">Discuss your project <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              </div>
-            </div>
-          </article>
-          <article class="ind-card" data-industry-reveal data-flip data-ind-card="commerce">
-            <div class="ind-card__inner">
-              <div class="ind-card__face ind-card__front">
-                <div class="ind-card__media">
-                  <img src="assets/img/industries/hospitality.jpg" alt="Resort pool and guest accommodation" width="800" height="600" loading="lazy" decoding="async" />
-                  <span class="ind-card__num">08</span>
-                </div>
-                <div class="ind-card__body">
-                  <span class="ind-card__eyebrow">Make every stay simpler</span>
-                  <h3>Travel &amp; Hospitality</h3>
-                  <p>Booking engines and guest experiences, end to end.</p>
-                  <ul class="ind-card__tags" aria-label="Travel &amp; Hospitality focus areas"><li>Booking engines</li><li>Guest apps</li></ul>
-                </div>
-                <button class="ind-card__toggle" type="button" aria-expanded="false" aria-label="Show details for Travel &amp; Hospitality"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Details</span></button>
-              </div>
-              <div class="ind-card__face ind-card__back" aria-hidden="true">
-                <div class="ind-card__back-head">
-                  <span class="ind-card__num ind-card__num--dark">08</span>
-                  <button class="ind-card__close" type="button" tabindex="-1" aria-label="Back to Travel &amp; Hospitality card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-                </div>
-                <h3>Travel &amp; Hospitality</h3>
-                <p>Help guests book, arrive and feel looked after, while reservations, requests and daily operations stay connected.</p>
-                <p class="ind-card__back-label mono">What we build</p>
-                <ul class="ind-card__list"><li>Booking engines</li><li>Guest apps</li><li>Dynamic pricing</li><li>Operations dashboards</li></ul>
-                <a class="ind-card__cta" href="contact.html" tabindex="-1">Discuss your project <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              </div>
-            </div>
-          </article>
-          <article class="ind-card" data-industry-reveal data-flip data-ind-card="commerce">
-            <div class="ind-card__inner">
-              <div class="ind-card__face ind-card__front">
-                <div class="ind-card__media">
-                  <img src="assets/img/industries/food.jpg" alt="Plated dishes on a restaurant table" width="800" height="600" loading="lazy" decoding="async" />
-                  <span class="ind-card__num">09</span>
-                </div>
-                <div class="ind-card__body">
-                  <span class="ind-card__eyebrow">Ready at rush hour</span>
-                  <h3>Food &amp; Delivery</h3>
-                  <p>Ordering, kitchen and delivery apps that keep up.</p>
-                  <ul class="ind-card__tags" aria-label="Food &amp; Delivery focus areas"><li>Ordering apps</li><li>Delivery tracking</li></ul>
-                </div>
-                <button class="ind-card__toggle" type="button" aria-expanded="false" aria-label="Show details for Food &amp; Delivery"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Details</span></button>
-              </div>
-              <div class="ind-card__face ind-card__back" aria-hidden="true">
-                <div class="ind-card__back-head">
-                  <span class="ind-card__num ind-card__num--dark">09</span>
-                  <button class="ind-card__close" type="button" tabindex="-1" aria-label="Back to Food &amp; Delivery card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-                </div>
-                <h3>Food &amp; Delivery</h3>
-                <p>Ordering, kitchen and delivery software that keeps up when every table and rider is busy at once.</p>
-                <p class="ind-card__back-label mono">What we build</p>
-                <ul class="ind-card__list"><li>Ordering apps</li><li>Kitchen display systems</li><li>Delivery tracking</li><li>Loyalty programmes</li></ul>
-                <a class="ind-card__cta" href="contact.html" tabindex="-1">Discuss your project <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              </div>
-            </div>
-          </article>
-          <article class="ind-card" data-industry-reveal data-flip data-ind-card="operations">
-            <div class="ind-card__inner">
-              <div class="ind-card__face ind-card__front">
-                <div class="ind-card__media">
-                  <img src="assets/img/industries/manufacturing.jpg" alt="Engineer working on a laptop beside lab equipment" width="800" height="600" loading="lazy" decoding="async" />
-                  <span class="ind-card__num">10</span>
-                </div>
-                <div class="ind-card__body">
-                  <span class="ind-card__eyebrow">Smarter shop floors</span>
-                  <h3>Manufacturing</h3>
-                  <p>Visibility and automation for real operations.</p>
-                  <ul class="ind-card__tags" aria-label="Manufacturing focus areas"><li>MES dashboards</li><li>IoT</li></ul>
-                </div>
-                <button class="ind-card__toggle" type="button" aria-expanded="false" aria-label="Show details for Manufacturing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Details</span></button>
-              </div>
-              <div class="ind-card__face ind-card__back" aria-hidden="true">
-                <div class="ind-card__back-head">
-                  <span class="ind-card__num ind-card__num--dark">10</span>
-                  <button class="ind-card__close" type="button" tabindex="-1" aria-label="Back to Manufacturing card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-                </div>
-                <h3>Manufacturing</h3>
-                <p>Shop-floor visibility and automation that show what's happening on every line, before small issues become downtime.</p>
-                <p class="ind-card__back-label mono">What we build</p>
-                <ul class="ind-card__list"><li>MES dashboards</li><li>IoT monitoring</li><li>Predictive maintenance</li><li>Quality tracking</li></ul>
-                <a class="ind-card__cta" href="contact.html" tabindex="-1">Discuss your project <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              </div>
-            </div>
-          </article>
-          <article class="ind-card" data-industry-reveal data-flip data-ind-card="regulated">
-            <div class="ind-card__inner">
-              <div class="ind-card__face ind-card__front">
-                <div class="ind-card__media">
-                  <img src="assets/img/industries/legal.jpg" alt="Statue of Lady Justice holding scales" width="800" height="600" loading="lazy" decoding="async" />
-                  <span class="ind-card__num">11</span>
-                </div>
-                <div class="ind-card__body">
-                  <span class="ind-card__eyebrow">Less paperwork, more law</span>
-                  <h3>Legal &amp; Compliance</h3>
-                  <p>Document AI and case tools that save billable hours.</p>
-                  <ul class="ind-card__tags" aria-label="Legal &amp; Compliance focus areas"><li>Contract AI</li><li>Case management</li></ul>
-                </div>
-                <button class="ind-card__toggle" type="button" aria-expanded="false" aria-label="Show details for Legal &amp; Compliance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Details</span></button>
-              </div>
-              <div class="ind-card__face ind-card__back" aria-hidden="true">
-                <div class="ind-card__back-head">
-                  <span class="ind-card__num ind-card__num--dark">11</span>
-                  <button class="ind-card__close" type="button" tabindex="-1" aria-label="Back to Legal &amp; Compliance card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-                </div>
-                <h3>Legal &amp; Compliance</h3>
-                <p>Document AI and case tools that take the repetitive reading and admin off your team and give back billable hours.</p>
-                <p class="ind-card__back-label mono">What we build</p>
-                <ul class="ind-card__list"><li>Contract review AI</li><li>Case management</li><li>e-Signing</li><li>Compliance workflows</li></ul>
-                <a class="ind-card__cta" href="contact.html" tabindex="-1">Discuss your project <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              </div>
-            </div>
-          </article>
-          <article class="ind-card" data-industry-reveal data-flip data-ind-card="operations">
-            <div class="ind-card__inner">
-              <div class="ind-card__face ind-card__front">
-                <div class="ind-card__media">
-                  <img src="assets/img/industries/agriculture.jpg" alt="Young crop rows growing in a field" width="800" height="600" loading="lazy" decoding="async" />
-                  <span class="ind-card__num">12</span>
-                </div>
-                <div class="ind-card__body">
-                  <span class="ind-card__eyebrow">Data from the ground up</span>
-                  <h3>Agriculture</h3>
-                  <p>Farm data, supply and marketplace software.</p>
-                  <ul class="ind-card__tags" aria-label="Agriculture focus areas"><li>Farm analytics</li><li>Marketplaces</li></ul>
-                </div>
-                <button class="ind-card__toggle" type="button" aria-expanded="false" aria-label="Show details for Agriculture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Details</span></button>
-              </div>
-              <div class="ind-card__face ind-card__back" aria-hidden="true">
-                <div class="ind-card__back-head">
-                  <span class="ind-card__num ind-card__num--dark">12</span>
-                  <button class="ind-card__close" type="button" tabindex="-1" aria-label="Back to Agriculture card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-                </div>
-                <h3>Agriculture</h3>
-                <p>Farm data, supply chain and marketplace software that connects growers, buyers and the field.</p>
-                <p class="ind-card__back-label mono">What we build</p>
-                <ul class="ind-card__list"><li>Farm analytics</li><li>Marketplaces</li><li>Supply chain tracking</li><li>Field apps</li></ul>
-                <a class="ind-card__cta" href="contact.html" tabindex="-1">Discuss your project <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              </div>
-            </div>
-          </article>
-          <article class="ind-card" data-industry-reveal data-flip data-ind-card="commerce">
-            <div class="ind-card__inner">
-              <div class="ind-card__face ind-card__front">
-                <div class="ind-card__media">
-                  <img src="assets/img/industries/media.jpg" alt="Video editing timeline on a screen" width="800" height="600" loading="lazy" decoding="async" />
-                  <span class="ind-card__num">13</span>
-                </div>
-                <div class="ind-card__body">
-                  <span class="ind-card__eyebrow">Content at scale</span>
-                  <h3>Media &amp; Entertainment</h3>
-                  <p>Streaming, editing and creator platforms.</p>
-                  <ul class="ind-card__tags" aria-label="Media &amp; Entertainment focus areas"><li>Streaming</li><li>Creator tools</li></ul>
-                </div>
-                <button class="ind-card__toggle" type="button" aria-expanded="false" aria-label="Show details for Media &amp; Entertainment"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Details</span></button>
-              </div>
-              <div class="ind-card__face ind-card__back" aria-hidden="true">
-                <div class="ind-card__back-head">
-                  <span class="ind-card__num ind-card__num--dark">13</span>
-                  <button class="ind-card__close" type="button" tabindex="-1" aria-label="Back to Media &amp; Entertainment card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-                </div>
-                <h3>Media &amp; Entertainment</h3>
-                <p>Streaming, editing and creator platforms that scale with your audience and keep content easy to manage.</p>
-                <p class="ind-card__back-label mono">What we build</p>
-                <ul class="ind-card__list"><li>Streaming platforms</li><li>Creator tools</li><li>Recommendations</li><li>Content management</li></ul>
-                <a class="ind-card__cta" href="contact.html" tabindex="-1">Discuss your project <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              </div>
-            </div>
-          </article>
-          <article class="ind-card" data-industry-reveal data-flip data-ind-card="regulated">
-            <div class="ind-card__inner">
-              <div class="ind-card__face ind-card__front">
-                <div class="ind-card__media">
-                  <img src="assets/img/industries/nonprofit.jpg" alt="Group of smiling children" width="800" height="600" loading="lazy" decoding="async" />
-                  <span class="ind-card__num">14</span>
-                </div>
-                <div class="ind-card__body">
-                  <span class="ind-card__eyebrow">Impact you can measure</span>
-                  <h3>Nonprofit</h3>
-                  <p>Donor intelligence and impact tracking teams can trust.</p>
-                  <ul class="ind-card__tags" aria-label="Nonprofit focus areas"><li>Donor CRM</li><li>Impact reports</li></ul>
-                </div>
-                <button class="ind-card__toggle" type="button" aria-expanded="false" aria-label="Show details for Nonprofit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Details</span></button>
-              </div>
-              <div class="ind-card__face ind-card__back" aria-hidden="true">
-                <div class="ind-card__back-head">
-                  <span class="ind-card__num ind-card__num--dark">14</span>
-                  <button class="ind-card__close" type="button" tabindex="-1" aria-label="Back to Nonprofit card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-                </div>
-                <h3>Nonprofit</h3>
-                <p>Donor intelligence and impact tracking built on clean data, so fundraising teams can trust every answer.</p>
-                <p class="ind-card__back-label mono">What we build</p>
-                <ul class="ind-card__list"><li>Donor CRM</li><li>Fundraising tools</li><li>Impact reports</li><li>AI outreach</li></ul>
-                <a class="ind-card__cta" href="contact.html" tabindex="-1">Discuss your project <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              </div>
-            </div>
-          </article>
-          <article class="ind-card" data-industry-reveal data-flip data-ind-card="software">
+          <article class="ind-card" data-industry-reveal data-flip>
             <div class="ind-card__inner">
               <div class="ind-card__face ind-card__front">
                 <div class="ind-card__media">
                   <img src="assets/img/industries/saas.jpg" alt="Analytics dashboard on a tablet" width="800" height="600" loading="lazy" decoding="async" />
-                  <span class="ind-card__num">15</span>
+                  <span class="ind-card__num">06</span>
                 </div>
                 <div class="ind-card__body">
                   <span class="ind-card__eyebrow">MVP to multi-tenant</span>
@@ -947,7 +704,7 @@
               </div>
               <div class="ind-card__face ind-card__back" aria-hidden="true">
                 <div class="ind-card__back-head">
-                  <span class="ind-card__num ind-card__num--dark">15</span>
+                  <span class="ind-card__num ind-card__num--dark">06</span>
                   <button class="ind-card__close" type="button" tabindex="-1" aria-label="Back to B2B SaaS card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                 </div>
                 <h3>B2B SaaS</h3>
@@ -958,34 +715,10 @@
               </div>
             </div>
           </article>
-          <article class="ind-card" data-industry-reveal data-flip data-ind-card="software">
-            <div class="ind-card__inner">
-              <div class="ind-card__face ind-card__front">
-                <div class="ind-card__media">
-                  <img src="assets/img/industries/enterprise.jpg" alt="Modern open-plan office interior" width="800" height="600" loading="lazy" decoding="async" />
-                  <span class="ind-card__num">16</span>
-                </div>
-                <div class="ind-card__body">
-                  <span class="ind-card__eyebrow">AI on what you already run</span>
-                  <h3>Enterprise &amp; ERP</h3>
-                  <p>Agents and integrations on top of existing systems.</p>
-                  <ul class="ind-card__tags" aria-label="Enterprise &amp; ERP focus areas"><li>ERP add-ons</li><li>AI agents</li></ul>
-                </div>
-                <button class="ind-card__toggle" type="button" aria-expanded="false" aria-label="Show details for Enterprise &amp; ERP"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Details</span></button>
-              </div>
-              <div class="ind-card__face ind-card__back" aria-hidden="true">
-                <div class="ind-card__back-head">
-                  <span class="ind-card__num ind-card__num--dark">16</span>
-                  <button class="ind-card__close" type="button" tabindex="-1" aria-label="Back to Enterprise &amp; ERP card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-                </div>
-                <h3>Enterprise &amp; ERP</h3>
-                <p>AI agents and integrations layered on top of the systems you already run, without a risky rip-and-replace.</p>
-                <p class="ind-card__back-label mono">What we build</p>
-                <ul class="ind-card__list"><li>ERP add-ons</li><li>AI agents</li><li>System integrations</li><li>Internal tools</li></ul>
-                <a class="ind-card__cta" href="contact.html" tabindex="-1">Discuss your project <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              </div>
-            </div>
-          </article>
+        </div>
+        <div class="ind-more">
+          <p class="ind-more__text">Don't see your industry? We work across <b>16 sectors</b>, from legal and manufacturing to media and agriculture.</p>
+          <a class="btn btn--ghost btn--lg" href="index.html#industries"><span class="btn__label">See all 16 industries</span><span class="btn__icon"><svg><use href="#i-arrow"/></svg></span></a>
         </div>
       </div>
       <div class="marquee svc-marquee" data-marquee data-marquee-speed="0.45" aria-label="Technologies we work with">
