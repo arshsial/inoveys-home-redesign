@@ -222,8 +222,8 @@ function footer() {
           <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true"><use href="#i-mark"/><rect class="logo__lime" x="24.5" y="24.5" width="11" height="11" rx="1.8"/></svg>
           <span class="logo__word">inoveys<i>.</i></span>
         </a>
-        <p class="muted">AI-native product engineering.<br />We think before we build.</p>
-        <a class="footer__start" href="${P.contact}">Start a conversation <svg><use href="#i-arrow-up"/></svg></a>
+        <p class="muted">Product engineering that decides first<br />and builds once.</p>
+        <a class="footer__start" href="${P.contact}">Get a free architecture design <svg><use href="#i-arrow-up"/></svg></a>
       </div>
       <div class="footer__cols">
         <div>
@@ -232,16 +232,17 @@ function footer() {
           <a href="${P.people}">The People</a>
           <a href="${P.how}">How We Work</a>
           <a href="${P.work}">Our Work</a>
+          <a href="${P.faqs}">FAQs</a>
           <a href="${P.careers}">Careers</a>
         </div>
         <div>
-          <h5 class="mono">What we build</h5>
-          <a href="${P.services}">All Services</a>
-          <a href="${P.build}#ai-products">AI Products</a>
-          <a href="${P.build}#saas-products">SaaS Products</a>
-          <a href="${P.build}#mvp-development">MVP Development</a>
-          <a href="${P.build}#product-modernization">Modernization</a>
-          <a href="${P.faqs}">FAQs</a>
+          <h5 class="mono">Services</h5>
+          <a href="${P.services}">All services</a>
+          <a href="${subHref(SERVICE_MENU[0], "AI Agent Development")}">AI Agent Development</a>
+          <a href="${subHref(SERVICE_MENU[0], "AI Chatbot Development")}">AI Chatbot Development</a>
+          <a href="${subHref(SERVICE_MENU[1], "Custom Software Development")}">Custom Software Development</a>
+          <a href="${subHref(SERVICE_MENU[1], "MVP Development")}">MVP Development</a>
+          <a href="${catHref(SERVICE_MENU[3])}">Hire Micro-Founders</a>
         </div>
         <div>
           <h5 class="mono">Connect</h5>
@@ -255,7 +256,7 @@ function footer() {
     <div class="footer__word" aria-hidden="true"><span class="footer__word-inner">inoveys<i>.</i></span></div>
     <div class="container footer__bottom mono">
       <span>© 2026 Inoveys. All rights reserved.</span>
-      <span>Built with intent — not templates.</span>
+      <span>Built with intent, not templates.</span>
       <a href="#top" class="to-top">Back to top <svg><use href="#i-arrow-up"/></svg></a>
     </div>
   </footer>
@@ -1145,7 +1146,7 @@ const svcFaqs = [
 /* ---------- Industries: the services page shows a few of the home page's flip cards ----------
    The cards live in index.html (hand-built); copying them here keeps both pages identical.
    SVC_INDUSTRIES picks which ones (by title) and in what order; "See all" links to the full grid on home. */
-const SVC_INDUSTRIES = ["Healthcare", "Fintech & Banking", "E-commerce & Retail", "Logistics", "Education", "B2B SaaS"];
+const SVC_INDUSTRIES = ["Software that fits the room it is used in", "Finance workflows, rebuilt rather than patched", "Agents that hold a brand’s voice", "Screening built around the recruiter’s first look", "AI inside the way a business runs", "Where software meets heavy operations"];
 let IND_TOTAL = 0;
 function industryGrid() {
   const home = fs.readFileSync(path.join(ROOT, P.home), "utf8");
@@ -1293,7 +1294,7 @@ ${plans.map((p) => `          <article class="plan${p.featured ? " plan--feature
         </div>
 ${SVC_IND_GRID}
         <div class="ind-more">
-          <p class="ind-more__text">Don't see your industry? We work across <b>${IND_TOTAL} sectors</b>, from legal and manufacturing to media and agriculture.</p>
+          <p class="ind-more__text">Don't see your industry? We work across <b>${IND_TOTAL} sectors</b>, from healthcare and fintech to real estate, oil &amp; gas and construction.</p>
           ${btn(`See all ${IND_TOTAL} industries`, P.home + "#industries", "btn--ghost btn--lg")}
         </div>
       </div>
