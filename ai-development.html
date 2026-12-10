@@ -223,35 +223,53 @@
     <symbol id="t-googlecloud" viewBox="0 0 24 24"><path d="M12.19 2.38a9.344 9.344 0 0 0-9.234 6.893c.053-.02-.055.013 0 0-3.875 2.551-3.922 8.11-.247 10.941l.006-.007-.007.03a6.717 6.717 0 0 0 4.077 1.356h5.173l.03.03h5.192c6.687.053 9.376-8.605 3.835-12.35a9.365 9.365 0 0 0-2.821-4.552l-.043.043.006-.05A9.344 9.344 0 0 0 12.19 2.38zm-.358 4.146c1.244-.04 2.518.368 3.486 1.15a5.186 5.186 0 0 1 1.862 4.078v.518c3.53-.07 3.53 5.262 0 5.193h-5.193l-.008.009v-.04H6.785a2.59 2.59 0 0 1-1.067-.23h.001a2.597 2.597 0 1 1 3.437-3.437l3.013-3.012A6.747 6.747 0 0 0 8.11 8.24c.018-.01.04-.026.054-.023a5.186 5.186 0 0 1 3.67-1.69z"/></symbol>
   </svg>
     <!-- ============ PAGE HERO ============ -->
-    <section class="page-hero section--dark" data-theme="dark">
+    <section class="page-hero sd-hero section--dark" data-theme="dark">
       <div class="page-hero__media" aria-hidden="true"><img class="page-hero__img" src="assets/img/pages/tech-circuit-board.jpg" alt="" /></div>
       <div class="page-hero__shade" aria-hidden="true"></div>
       <div class="page-hero__grid" aria-hidden="true"></div>
-      <div class="container">
-        <nav class="crumbs mono" aria-label="Breadcrumb" data-hero-fade><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="services.html">Services</a><span aria-hidden="true">/</span><span>AI Development</span></nav>
-        <div class="hero__eyebrow" data-hero-fade><span class="sq"></span>AI Development</div>
-        <h1 class="page-hero__title" data-hero-fade>AI where it earns its place, <em>not where it’s fashionable.</em></h1>
-        <div class="page-hero__row">
-          <p class="page-hero__lead" data-hero-fade>Agents, LLM features, intelligent search and automation, designed together with the data they draw from and the guardrails that keep them honest.</p>
-          <div class="page-hero__actions" data-hero-fade><a class="btn btn--lime btn--lg" href="contact.html"><span class="btn__label">Get a free architecture design</span><span class="btn__icon"><svg><use href="#i-arrow"/></svg></span></a><a class="btn btn--ghost btn--lg" href="#services-list"><span class="btn__label">See AI services</span><span class="btn__icon"><svg><use href="#i-arrow"/></svg></span></a></div>
+      <div class="container sd-hero__grid">
+        <div class="sd-hero__copy">
+          <nav class="crumbs mono" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="services.html">Services</a><span aria-hidden="true">/</span><span>AI Development</span></nav>
+          <div class="hero__eyebrow"><span class="sq"></span>AI Development</div>
+          <h1 class="page-hero__title">AI where it earns its place, <em>not where it’s fashionable.</em></h1>
+          <p class="page-hero__lead">Agents, LLM features, intelligent search and automation, designed together with the data they draw from and the guardrails that keep them honest.</p>
+          <div class="page-hero__actions"><a class="btn btn--white btn--lg sd-hero__btn" href="#services-list"><span class="btn__label">See AI services</span><span class="btn__icon"><svg><use href="#i-arrow"/></svg></span></a><a class="link-arrow" href="#book">Book a 30-min call <svg><use href="#i-arrow"/></svg></a></div>
+          <div class="page-hero__meta mono"><span><b>8</b> AI services</span><span><b>1</b> Micro-Founder lead</span><span><b>Evals</b> before launch</span><span><b>100%</b> code ownership</span></div>
         </div>
-        
-        <div class="page-hero__meta mono" data-hero-fade><span><b>8</b> AI services</span><span><b>1</b> Micro-Founder lead</span><span><b>Evals</b> before launch</span><span><b>100%</b> code ownership</span></div>
+        <aside class="sd-form-card" aria-labelledby="sd-form-title">
+          <span class="sd-form-card__kicker mono"><i></i>Free · No obligation</span>
+          <h2 id="sd-form-title">Get a free architecture design</h2>
+          <form class="sd-form" data-mailto="ayesha@inoveys.com" data-subject="AI Development enquiry from inoveys.com" novalidate>
+            <input type="hidden" name="service" data-label="Service" value="AI Development" />
+            <label class="sd-form__field"><span>Name</span><input name="name" data-label="Name" autocomplete="name" required /></label>
+            <label class="sd-form__field"><span>Work email</span><input name="email" type="email" data-label="Email" autocomplete="email" required /></label>
+            <label class="sd-form__field"><span>What are you building?</span><textarea name="building" rows="3" data-label="What are you building" placeholder="The problem, who it’s for, where you are today." required></textarea></label>
+            <button class="btn btn--lime btn--lg sd-form__btn" type="submit"><span class="btn__label">Send to Ayesha</span><span class="btn__icon"><svg><use href="#i-arrow"/></svg></span></button>
+            <p class="form__sent" hidden>Your email app should open with everything filled in. If it doesn’t, email <a href="mailto:ayesha@inoveys.com">ayesha@inoveys.com</a>.</p>
+          </form>
+          <p class="sd-form-card__note">A real reply from a real person, usually within one business day. NDA on request.</p>
+        </aside>
       </div>
     </section>
 
-    <!-- ============ OVERVIEW ============ -->
-    <section class="svc-intro section--white rounded-top" data-theme="light" id="overview" aria-label="Overview">
-      <div class="container svc-intro__grid">
-        <div class="svc-intro__label"><div class="label" data-reveal>Overview</div></div>
-          <ul class="svc-intro__points">
-            <li><span class="mono">01</span>Decide where AI fits</li>
-            <li><span class="mono">02</span>Data and guardrails first</li>
-            <li><span class="mono">03</span>Measured, not guessed</li>
-          </ul>
-        <div class="svc-intro__copy">
-          <p class="svc-intro__lead">Most AI projects fail on the decision, not the model. We work out where AI <em>makes your product better</em>, and where it only makes it more complicated.</p>
-          <p class="svc-intro__text">Your Micro-Founder maps the jobs in your product, checks the data behind each one and prototypes the AI against real examples before anything is built at scale. The AI layer, the data it reads and the limits it works within are designed as one system, so what ships is accurate, affordable to run and easy to explain to your users and your board.</p>
+    <!-- ============ OVERVIEW: logos + challenges ============ -->
+    <section class="sd-chal section--white rounded-top" data-theme="light" id="overview" aria-label="Overview">
+      <div class="container">
+        <div class="sd-chal__grid">
+          <figure class="sd-chal__media">
+            <img src="assets/img/services/ai-robot.jpg" alt="" loading="lazy" />
+            <figcaption class="sd-chal__badge"><b>+47%</b><span>patient satisfaction on an AI-assisted EMR we redesigned</span></figcaption>
+          </figure>
+          <div class="sd-chal__copy">
+            <div class="label" data-reveal>The problem we solve</div>
+            <h2 class="h2">Most AI projects fail on the decision, <em>not the model.</em></h2>
+            <p class="sd-chal__text">Your Micro-Founder maps the jobs in your product, checks the data behind each one and prototypes the AI against real examples before anything is built at scale. The AI layer, the data it reads and the limits it works within are designed as one system, so what ships is accurate, affordable to run and easy to explain to your users and your board.</p>
+            <ul class="sd-chal__list">
+              <li><span class="sd-chal__n mono">01</span><div><h3>AI added where rules would do</h3><p>Features that cost more to run and explain than the simple logic they replaced.</p></div></li>
+              <li><span class="sd-chal__n mono">02</span><div><h3>Answers nobody can trust</h3><p>Models reading messy, scattered data, so every reply has to be checked by hand.</p></div></li>
+              <li><span class="sd-chal__n mono">03</span><div><h3>Demos that never reach production</h3><p>Prototypes that impress in a meeting but have no evaluation, guardrails or monitoring.</p></div></li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -436,6 +454,55 @@
             <a class="ai-card__link" href="contact.html">Discuss this service<span class="visually-hidden">: Computer Vision &amp; Machine Learning</span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </article>
         </div>
+        <div class="sd-pill">
+          <p>Have an <span>AI</span> idea? Let’s decide where it fits before anyone builds it.</p>
+          <a class="btn btn--ink btn--md" href="contact.html"><span class="btn__label">Get a free architecture design</span><span class="btn__icon"><svg><use href="#i-arrow"/></svg></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BENEFITS ============ -->
+    <section class="section section--white rounded-top" data-theme="light" id="benefits">
+      <div class="container">
+        <div class="section-head--split">
+          <div>
+            <div class="label" data-reveal><span class="label__idx">02</span>What it changes</div>
+            <h2 class="h2">What AI done properly <em>changes for you.</em></h2>
+          </div>
+          <p class="body-lg muted">The point is not to have AI. It is what your team and your customers get from it.</p>
+        </div>
+        <div class="sd-ben">
+          <article class="sd-ben__item">
+            <span class="sd-ben__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="6.5" r="2.5"/><circle cx="18" cy="17.5" r="2.5"/><path d="M8.5 6.5H14a3 3 0 0 1 3 3v5.5M6 9v5.5a3 3 0 0 0 3 3h6.5"/></svg></span>
+            <h3>Less manual work</h3>
+            <p>Repetitive reading, sorting and updating handled by agents your team can supervise.</p>
+          </article>
+          <article class="sd-ben__item">
+            <span class="sd-ben__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z"/><path d="M8.5 10h.01M12 10h.01M15.5 10h.01"/></svg></span>
+            <h3>Faster answers for customers</h3>
+            <p>Support and sales questions resolved in seconds, with a person one click away.</p>
+          </article>
+          <article class="sd-ben__item">
+            <span class="sd-ben__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="m7.5 15 3.5-4 3 2.5 5-6.5"/></svg></span>
+            <h3>Decisions backed by your data</h3>
+            <p>Answers grounded in your own documents and records, with sources shown.</p>
+          </article>
+          <article class="sd-ben__item">
+            <span class="sd-ben__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 17a8 8 0 1 1 15 0"/><path d="m12 13 3.5-4.5"/><circle cx="12" cy="13.5" r="1.3"/></svg></span>
+            <h3>Costs you can predict</h3>
+            <p>Model choice, caching and limits planned up front, so the bill does not surprise you.</p>
+          </article>
+          <article class="sd-ben__item">
+            <span class="sd-ben__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12.2 2.3 2.3 4.4-4.6"/></svg></span>
+            <h3>Risks kept in check</h3>
+            <p>Guardrails, logging and human review built in before anything reaches users.</p>
+          </article>
+          <article class="sd-ben__item">
+            <span class="sd-ben__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19.5 8.5A8 8 0 0 0 5 7M4.5 15.5A8 8 0 0 0 19 17"/><path d="M19.5 4v4.5H15M4.5 20v-4.5H9"/></svg></span>
+            <h3>Models you can swap</h3>
+            <p>Built so a better or cheaper model can replace today’s without a rewrite.</p>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -444,7 +511,7 @@
       <div class="container">
         <div class="section-head--split">
           <div>
-            <div class="label" data-reveal><span class="label__idx">02</span>How we build AI</div>
+            <div class="label" data-reveal><span class="label__idx">03</span>How we build AI</div>
             <h2 class="h2">Prove it on your data, <em>then build it.</em></h2>
           </div>
           <p class="body-lg muted">Five steps on every AI engagement. The first two often change the plan, and that is the point: it is cheaper to change a plan than a model in production.</p>
@@ -495,7 +562,7 @@
       <div class="container">
         <div class="section-head--split">
           <div>
-            <div class="label" data-reveal><span class="label__idx">03</span>Technology</div>
+            <div class="label" data-reveal><span class="label__idx">04</span>Technology</div>
             <h2 class="h2">The AI stack follows <em>the problem.</em></h2>
           </div>
           <p class="body-lg muted">We pick models and tools for what each feature needs: accuracy, speed, cost and where your data is allowed to go. These are the ones we reach for most.</p>
@@ -525,12 +592,23 @@
       </div>
     </section>
 
+    <!-- ============ IMAGE BANNER ============ -->
+    <section class="sd-banner section--dark rounded-top" data-theme="dark" aria-label="Talk to us">
+      <div class="sd-banner__media" aria-hidden="true"><img src="assets/img/services/ai-team-screen.jpg" alt="" loading="lazy" /></div>
+      <div class="sd-banner__shade" aria-hidden="true"></div>
+      <div class="container sd-banner__inner">
+        <h2 class="h2">Not sure where AI fits? <em>Ask a Micro-Founder.</em></h2>
+        <p class="body-lg">Bring the idea as it is today. In one call we will tell you where AI helps, where it does not, and what it would take.</p>
+        <div class="sd-banner__actions"><a class="btn btn--lime btn--lg" href="contact.html"><span class="btn__label">Get a free architecture design</span><span class="btn__icon"><svg><use href="#i-arrow"/></svg></span></a><a class="btn btn--ghost btn--lg" href="#book"><span class="btn__label">Book a 30-min call</span><span class="btn__icon"><svg><use href="#i-arrow"/></svg></span></a></div>
+      </div>
+    </section>
+
     <!-- ============ WORK ============ -->
     <section class="section section--light rounded-top" data-theme="light" id="work">
       <div class="container">
         <div class="section-head--split">
           <div>
-            <div class="label" data-reveal><span class="label__idx">04</span>AI we have shipped</div>
+            <div class="label" data-reveal><span class="label__idx">05</span>AI we have shipped</div>
             <h2 class="h2">The decision behind <em>each AI product.</em></h2>
           </div>
           <div class="ai-work__aside">
@@ -538,44 +616,80 @@
             <a class="link-arrow" href="our-work.html">All case studies <svg><use href="#i-arrow"/></svg></a>
           </div>
         </div>
-        <div class="ai-work">
-          <article class="ai-work__card">
-            <div class="ai-work__img"><img src="assets/img/industries/nonprofit.jpg" alt="" loading="lazy" /></div>
-            <div class="ai-work__body">
-              <span class="ai-work__kind mono">Nonprofit · Donor intelligence</span>
+        <div class="sd-cases">
+          <article class="sd-case">
+            <div class="sd-case__body">
+              <span class="sd-case__kind mono">Nonprofit · Donor intelligence</span>
               <h3>Fix the data first, then add the AI.</h3>
               <p>Donor history was scattered across a CRM, gift records, notes and email. We built the data layer before the assistant, so its advice could be trusted.</p>
-              <span class="ai-work__brand">Gratefully AI</span>
+              <div class="sd-case__foot"><span class="sd-case__brand">Gratefully AI</span><a class="link-arrow" href="our-work.html">Read the case study <svg><use href="#i-arrow"/></svg></a></div>
             </div>
+            <div class="sd-case__img"><img src="assets/img/services/gratefully-data-ai.jpg" alt="" loading="lazy" /></div>
           </article>
-          <article class="ai-work__card">
-            <div class="ai-work__img"><img src="assets/img/industries/ecommerce.jpg" alt="" loading="lazy" /></div>
-            <div class="ai-work__body">
-              <span class="ai-work__kind mono">Conversational commerce · AI agents</span>
+          <article class="sd-case">
+            <div class="sd-case__body">
+              <span class="sd-case__kind mono">Conversational commerce · AI agents</span>
               <h3>An agent that does not repeat itself.</h3>
               <p>AI conversations across WhatsApp, Instagram and online stores, built to hold a brand’s voice and remember what the customer already said.</p>
-              <span class="ai-work__brand">Revora</span>
+              <div class="sd-case__foot"><span class="sd-case__brand">Revora</span><a class="link-arrow" href="our-work.html">Read the case study <svg><use href="#i-arrow"/></svg></a></div>
             </div>
+            <div class="sd-case__img"><img src="assets/img/industries/ecommerce.jpg" alt="" loading="lazy" /></div>
           </article>
-          <article class="ai-work__card">
-            <div class="ai-work__img"><img src="assets/img/industries/enterprise.jpg" alt="" loading="lazy" /></div>
-            <div class="ai-work__body">
-              <span class="ai-work__kind mono">ERP · Multi-agent AI</span>
+          <article class="sd-case">
+            <div class="sd-case__body">
+              <span class="sd-case__kind mono">ERP · Multi-agent AI</span>
               <h3>From “what should the AI do?” to a working system.</h3>
               <p>Multi-agent AI for sales, purchasing, inventory and accounting, built on foundations that can grow.</p>
-              <span class="ai-work__brand">Bloomstack</span>
+              <div class="sd-case__foot"><span class="sd-case__brand">Bloomstack</span><a class="link-arrow" href="our-work.html">Read the case study <svg><use href="#i-arrow"/></svg></a></div>
             </div>
+            <div class="sd-case__img"><img src="assets/img/industries/enterprise.jpg" alt="" loading="lazy" /></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ENGAGEMENT MODELS ============ -->
+    <section class="section section--white rounded-top" data-theme="light" id="engage">
+      <div class="container">
+        <div class="section-head--split">
+          <div>
+            <div class="label" data-reveal><span class="label__idx">06</span>Ways to engage</div>
+            <h2 class="h2">Three ways to <em>work together.</em></h2>
+          </div>
+          <p class="body-lg muted">Start small and prove the fit, hand us the whole product, or add one Micro-Founder to the team you already have.</p>
+        </div>
+        <div class="plans">
+          <article class="plan">
+            <div class="plan__top"><span class="plan__tag mono">Not sure yet</span><span class="plan__time mono">1–2 weeks</span></div>
+            <h3>Discovery Sprint</h3>
+            <p class="plan__best"><b>Best for</b> Founders with a real problem who need clarity before committing a build budget.</p>
+            <ul class="plan__list"><li><svg aria-hidden="true"><use href="#i-check"/></svg>Five-question workshop</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Scoped feature map</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Architecture outline</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Fixed build estimate</li></ul>
+            <a class="btn btn--ink btn--md" href="https://calendly.com/ayesha-inoveys/30min" target="_blank" rel="noopener"><span class="btn__label">Book a discovery call</span><span class="btn__icon"><svg><use href="#i-arrow"/></svg></span></a>
+          </article>
+          <article class="plan plan--featured">
+            <div class="plan__top"><span class="plan__tag mono">Most chosen</span><span class="plan__time mono">Scoped per project</span></div>
+            <h3>Build My Product</h3>
+            <p class="plan__best"><b>Best for</b> Teams who need a product designed, built and launched end to end by one accountable team.</p>
+            <ul class="plan__list"><li><svg aria-hidden="true"><use href="#i-check"/></svg>Dedicated micro-founder lead</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Design, build, QA & launch</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Sprint demos every two weeks</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Full code & IP ownership</li></ul>
+            <a class="btn btn--lime btn--md" href="contact.html"><span class="btn__label">Start a project</span><span class="btn__icon"><svg><use href="#i-arrow"/></svg></span></a>
+          </article>
+          <article class="plan">
+            <div class="plan__top"><span class="plan__tag mono">Have a team</span><span class="plan__time mono">Monthly</span></div>
+            <h3>Embed a Micro-Founder</h3>
+            <p class="plan__best"><b>Best for</b> Companies with an in-house team that needs senior judgment, not just more hands.</p>
+            <ul class="plan__list"><li><svg aria-hidden="true"><use href="#i-check"/></svg>Senior engineer or AI expert</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Joins your standups & tools</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Shapes scope, owns outcomes</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Flexible monthly arrangement</li></ul>
+            <a class="btn btn--ink btn--md" href="contact.html"><span class="btn__label">Talk about embedding</span><span class="btn__icon"><svg><use href="#i-arrow"/></svg></span></a>
           </article>
         </div>
       </div>
     </section>
 
     <!-- ============ FAQ ============ -->
-    <section class="section section--white rounded-top" data-theme="light" id="faq">
+    <section class="section section--light rounded-top" data-theme="light" id="faq">
       <div class="container">
         <div class="faq-page svc-faq">
           <div class="faq-page__aside">
-            <div class="label" data-reveal><span class="label__idx">05</span>AI questions</div>
+            <div class="label" data-reveal><span class="label__idx">07</span>AI questions</div>
             <h2 class="h2">Before you <em>build with AI.</em></h2>
             <span class="faq-page__counter mono" data-faq-counter aria-live="polite">Question 01 of 05</span>
             <a class="link-arrow" href="faqs.html">All FAQs <svg><use href="#i-arrow"/></svg></a>
@@ -627,7 +741,7 @@
             <span class="book__via mono">Google Meet or Zoom</span>
           </div>
           <h3>Book an AI discovery call</h3>
-          <p class="book__who"><span class="book__avatar" aria-hidden="true">A</span><span><b>Ayesha Maryam</b>Chief Revenue Officer. Replies to every message herself.</span></p>
+          <p class="book__who"><span class="book__avatar" aria-hidden="true"><img src="assets/img/pages/ayesha-avatar.jpg" alt="" width="44" height="44" loading="lazy" /></span><span><b>Ayesha Maryam</b>Chief Revenue Officer. Replies to every message herself.</span></p>
           <ul class="book__list">
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>NDA signed before details, if you need one</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>A Micro-Founder joins, not a sales rep</li>

@@ -216,35 +216,53 @@
     <symbol id="t-mongodb" viewBox="0 0 24 24"><path d="M17.193 9.555c-1.264-5.58-4.252-7.414-4.573-8.115-.28-.394-.53-.954-.735-1.44-.036.495-.055.685-.523 1.184-.723.566-4.438 3.682-4.74 10.02-.282 5.912 4.27 9.435 4.888 9.884l.07.05A73.49 73.49 0 0111.91 24h.481c.114-1.032.284-2.056.51-3.07.417-.296.604-.463.85-.693a11.342 11.342 0 003.639-8.464c.01-.814-.103-1.662-.197-2.218zm-5.336 8.195s0-8.291.275-8.29c.213 0 .49 10.695.49 10.695-.381-.045-.765-1.76-.765-2.405z"/></symbol>
   </svg>
     <!-- ============ PAGE HERO ============ -->
-    <section class="page-hero section--dark" data-theme="dark">
+    <section class="page-hero sd-hero section--dark" data-theme="dark">
       <div class="page-hero__media" aria-hidden="true"><img class="page-hero__img" src="assets/img/pages/tech-server-room.jpg" alt="" /></div>
       <div class="page-hero__shade" aria-hidden="true"></div>
       <div class="page-hero__grid" aria-hidden="true"></div>
-      <div class="container">
-        <nav class="crumbs mono" aria-label="Breadcrumb" data-hero-fade><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="services.html">Services</a><span aria-hidden="true">/</span><span>Cloud, Data &amp; DevOps</span></nav>
-        <div class="hero__eyebrow" data-hero-fade><span class="sq"></span>Cloud, Data &amp; DevOps</div>
-        <h1 class="page-hero__title" data-hero-fade>A product isn’t finished <em>until it runs in production.</em></h1>
-        <div class="page-hero__row">
-          <p class="page-hero__lead" data-hero-fade>The infrastructure, data pipelines and release processes that keep a product running once real users arrive, planned alongside the product instead of rebuilt after launch.</p>
-          <div class="page-hero__actions" data-hero-fade><a class="btn btn--lime btn--lg" href="contact.html"><span class="btn__label">Get a free architecture design</span><span class="btn__icon"><svg><use href="#i-arrow"/></svg></span></a><a class="btn btn--ghost btn--lg" href="#services-list"><span class="btn__label">See cloud services</span><span class="btn__icon"><svg><use href="#i-arrow"/></svg></span></a></div>
+      <div class="container sd-hero__grid">
+        <div class="sd-hero__copy">
+          <nav class="crumbs mono" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="services.html">Services</a><span aria-hidden="true">/</span><span>Cloud, Data &amp; DevOps</span></nav>
+          <div class="hero__eyebrow"><span class="sq"></span>Cloud, Data &amp; DevOps</div>
+          <h1 class="page-hero__title">A product isn’t finished <em>until it runs in production.</em></h1>
+          <p class="page-hero__lead">The infrastructure, data pipelines and release processes that keep a product running once real users arrive, planned alongside the product instead of rebuilt after launch.</p>
+          <div class="page-hero__actions"><a class="btn btn--white btn--lg sd-hero__btn" href="#services-list"><span class="btn__label">See cloud services</span><span class="btn__icon"><svg><use href="#i-arrow"/></svg></span></a><a class="link-arrow" href="#book">Book a 30-min call <svg><use href="#i-arrow"/></svg></a></div>
+          <div class="page-hero__meta mono"><span><b>8</b> cloud &amp; data services</span><span><b>AWS · Azure · GCP</b></span><span><b>Infra</b> as code</span><span><b>Day 1</b> monitoring</span></div>
         </div>
-        
-        <div class="page-hero__meta mono" data-hero-fade><span><b>8</b> cloud &amp; data services</span><span><b>AWS · Azure · GCP</b></span><span><b>Infra</b> as code</span><span><b>Day 1</b> monitoring</span></div>
+        <aside class="sd-form-card" aria-labelledby="sd-form-title">
+          <span class="sd-form-card__kicker mono"><i></i>Free · No obligation</span>
+          <h2 id="sd-form-title">Get a free architecture design</h2>
+          <form class="sd-form" data-mailto="ayesha@inoveys.com" data-subject="Cloud, Data &amp; DevOps enquiry from inoveys.com" novalidate>
+            <input type="hidden" name="service" data-label="Service" value="Cloud, Data &amp; DevOps" />
+            <label class="sd-form__field"><span>Name</span><input name="name" data-label="Name" autocomplete="name" required /></label>
+            <label class="sd-form__field"><span>Work email</span><input name="email" type="email" data-label="Email" autocomplete="email" required /></label>
+            <label class="sd-form__field"><span>What are you building?</span><textarea name="building" rows="3" data-label="What are you building" placeholder="The problem, who it’s for, where you are today." required></textarea></label>
+            <button class="btn btn--lime btn--lg sd-form__btn" type="submit"><span class="btn__label">Send to Ayesha</span><span class="btn__icon"><svg><use href="#i-arrow"/></svg></span></button>
+            <p class="form__sent" hidden>Your email app should open with everything filled in. If it doesn’t, email <a href="mailto:ayesha@inoveys.com">ayesha@inoveys.com</a>.</p>
+          </form>
+          <p class="sd-form-card__note">A real reply from a real person, usually within one business day. NDA on request.</p>
+        </aside>
       </div>
     </section>
 
-    <!-- ============ OVERVIEW ============ -->
-    <section class="svc-intro section--white rounded-top" data-theme="light" id="overview" aria-label="Overview">
-      <div class="container svc-intro__grid">
-        <div class="svc-intro__label"><div class="label" data-reveal>Overview</div></div>
-          <ul class="svc-intro__points">
-            <li><span class="mono">01</span>Planned with the product</li>
-            <li><span class="mono">02</span>Releases that are boring</li>
-            <li><span class="mono">03</span>Costs you can predict</li>
-          </ul>
-        <div class="svc-intro__copy">
-          <p class="svc-intro__lead">Outages, slow releases and surprise cloud bills usually trace back to infrastructure <em>nobody designed on purpose.</em></p>
-          <p class="svc-intro__text">Your Micro-Founder plans hosting, data and delivery alongside the product, so it is ready for production at launch instead of rebuilt for it afterwards. Everything is defined as code, releases go out through automated pipelines, and monitoring tells you about a problem before your users do. When the data is clean and in one place, reporting and AI features become possible too.</p>
+    <!-- ============ OVERVIEW: logos + challenges ============ -->
+    <section class="sd-chal section--white rounded-top" data-theme="light" id="overview" aria-label="Overview">
+      <div class="container">
+        <div class="sd-chal__grid">
+          <figure class="sd-chal__media">
+            <img src="assets/img/services/cloud-rack.jpg" alt="" loading="lazy" />
+            <figcaption class="sd-chal__badge"><b>$400M</b><span>round closed by a client whose backend and AI infrastructure we worked on</span></figcaption>
+          </figure>
+          <div class="sd-chal__copy">
+            <div class="label" data-reveal>The problem we solve</div>
+            <h2 class="h2">Outages and surprise bills trace back to <em>infrastructure nobody designed.</em></h2>
+            <p class="sd-chal__text">Your Micro-Founder plans hosting, data and delivery alongside the product, so it is ready for production at launch instead of rebuilt for it afterwards. Everything is defined as code, releases go out through automated pipelines, and monitoring tells you about a problem before your users do. When the data is clean and in one place, reporting and AI features become possible too.</p>
+            <ul class="sd-chal__list">
+              <li><span class="sd-chal__n mono">01</span><div><h3>Releases that break things</h3><p>Manual deploys and missing tests, so every release is a risk and a late night.</p></div></li>
+              <li><span class="sd-chal__n mono">02</span><div><h3>Cloud bills that keep growing</h3><p>Oversized servers and idle resources nobody remembers turning on.</p></div></li>
+              <li><span class="sd-chal__n mono">03</span><div><h3>Data nobody trusts</h3><p>Three versions of the same number, and no single place to answer a simple question.</p></div></li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -429,6 +447,55 @@
             <a class="ai-card__link" href="contact.html">Discuss this service<span class="visually-hidden">: Cloud Security &amp; Monitoring</span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </article>
         </div>
+        <div class="sd-pill">
+          <p>Something keeps <span>breaking</span> in production? Let’s find out why.</p>
+          <a class="btn btn--ink btn--md" href="contact.html"><span class="btn__label">Get a free architecture design</span><span class="btn__icon"><svg><use href="#i-arrow"/></svg></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BENEFITS ============ -->
+    <section class="section section--white rounded-top" data-theme="light" id="benefits">
+      <div class="container">
+        <div class="section-head--split">
+          <div>
+            <div class="label" data-reveal><span class="label__idx">02</span>What it changes</div>
+            <h2 class="h2">Infrastructure that <em>stays out of the way.</em></h2>
+          </div>
+          <p class="body-lg muted">What a well-run platform gives your team: more time on the product, less time firefighting.</p>
+        </div>
+        <div class="sd-ben">
+          <article class="sd-ben__item">
+            <span class="sd-ben__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><circle cx="19" cy="12" r="2"/><path d="m6.6 10.8 3.8-3.6M6.6 13.2l3.8 3.6M13.6 7.2l3.8 3.6M13.6 16.8l3.8-3.6"/></svg></span>
+            <h3>Boring, frequent releases</h3>
+            <p>Automated pipelines so shipping becomes a non-event, several times a week.</p>
+          </article>
+          <article class="sd-ben__item">
+            <span class="sd-ben__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="16" height="6.5" rx="1.8"/><path d="M7.5 7.25h.01M7.5 16.75h.01M11 7.25h5.5M11 16.75h5.5"/></svg></span>
+            <h3>Uptime you can promise</h3>
+            <p>Redundancy, health checks and alerts designed in, not added after an outage.</p>
+          </article>
+          <article class="sd-ben__item">
+            <span class="sd-ben__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 17a8 8 0 1 1 15 0"/><path d="m12 13 3.5-4.5"/><circle cx="12" cy="13.5" r="1.3"/></svg></span>
+            <h3>Predictable spend</h3>
+            <p>Right-sized resources and monthly cost reviews, with no surprise invoices.</p>
+          </article>
+          <article class="sd-ben__item">
+            <span class="sd-ben__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7.5" ry="2.8"/><path d="M4.5 6v6c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8V6M4.5 12v6c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8v-6"/></svg></span>
+            <h3>One source of truth</h3>
+            <p>Clean pipelines and a warehouse your reports and dashboards agree on.</p>
+          </article>
+          <article class="sd-ben__item">
+            <span class="sd-ben__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12.2 2.3 2.3 4.4-4.6"/></svg></span>
+            <h3>Security reviews ready</h3>
+            <p>Access control, secrets and audit trails in place before anyone asks.</p>
+          </article>
+          <article class="sd-ben__item">
+            <span class="sd-ben__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5 14 9l5.5 2-5.5 2-2 5.5-2-5.5-5.5-2L10 9z"/><path d="M18.5 3.5v3M17 5h3"/></svg></span>
+            <h3>Ready for AI</h3>
+            <p>Clean, connected data that AI features can actually use.</p>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -437,7 +504,7 @@
       <div class="container">
         <div class="section-head--split">
           <div>
-            <div class="label" data-reveal><span class="label__idx">02</span>How we run it</div>
+            <div class="label" data-reveal><span class="label__idx">03</span>How we run it</div>
             <h2 class="h2">Design it once, <em>automate the rest.</em></h2>
           </div>
           <p class="body-lg muted">Five steps whether you are launching for the first time or moving off a setup that keeps breaking.</p>
@@ -488,7 +555,7 @@
       <div class="container">
         <div class="section-head--split">
           <div>
-            <div class="label" data-reveal><span class="label__idx">03</span>Technology</div>
+            <div class="label" data-reveal><span class="label__idx">04</span>Technology</div>
             <h2 class="h2">Infrastructure chosen for <em>your next 18 months.</em></h2>
           </div>
           <p class="body-lg muted">We work across the major clouds and pick the tools your team can run after us, matched to your compliance needs and budget.</p>
@@ -510,12 +577,23 @@
       </div>
     </section>
 
+    <!-- ============ IMAGE BANNER ============ -->
+    <section class="sd-banner section--dark rounded-top" data-theme="dark" aria-label="Talk to us">
+      <div class="sd-banner__media" aria-hidden="true"><img src="assets/img/services/cloud-datacenter.jpg" alt="" loading="lazy" /></div>
+      <div class="sd-banner__shade" aria-hidden="true"></div>
+      <div class="container sd-banner__inner">
+        <h2 class="h2">Planning a launch or a migration? <em>Plan the infrastructure first.</em></h2>
+        <p class="body-lg">Tell us what runs today and what keeps breaking. You get a target setup with cost and uptime estimates.</p>
+        <div class="sd-banner__actions"><a class="btn btn--lime btn--lg" href="contact.html"><span class="btn__label">Get a free architecture design</span><span class="btn__icon"><svg><use href="#i-arrow"/></svg></span></a><a class="btn btn--ghost btn--lg" href="#book"><span class="btn__label">Book a 30-min call</span><span class="btn__icon"><svg><use href="#i-arrow"/></svg></span></a></div>
+      </div>
+    </section>
+
     <!-- ============ WORK ============ -->
     <section class="section section--light rounded-top" data-theme="light" id="work">
       <div class="container">
         <div class="section-head--split">
           <div>
-            <div class="label" data-reveal><span class="label__idx">04</span>Infrastructure in production</div>
+            <div class="label" data-reveal><span class="label__idx">05</span>Infrastructure in production</div>
             <h2 class="h2">Ready for <em>what came next.</em></h2>
           </div>
           <div class="ai-work__aside">
@@ -523,44 +601,80 @@
             <a class="link-arrow" href="our-work.html">All case studies <svg><use href="#i-arrow"/></svg></a>
           </div>
         </div>
-        <div class="ai-work">
-          <article class="ai-work__card">
-            <div class="ai-work__img"><img src="assets/img/pages/tech-server-racks.jpg" alt="" loading="lazy" /></div>
-            <div class="ai-work__body">
-              <span class="ai-work__kind mono">Consumer privacy · Backend & AI infrastructure</span>
+        <div class="sd-cases">
+          <article class="sd-case">
+            <div class="sd-case__body">
+              <span class="sd-case__kind mono">Consumer privacy · Backend & AI infrastructure</span>
               <h3>Infrastructure ready for a $400M round.</h3>
               <p>We worked on Cloaked’s backend and AI infrastructure. We do not claim the work caused the round, only that the infrastructure was ready for what came after it.</p>
-              <span class="ai-work__brand">Cloaked</span>
+              <div class="sd-case__foot"><span class="sd-case__brand">Cloaked</span><a class="link-arrow" href="our-work.html">Read the case study <svg><use href="#i-arrow"/></svg></a></div>
             </div>
+            <div class="sd-case__img"><img src="assets/img/pages/tech-server-racks.jpg" alt="" loading="lazy" /></div>
           </article>
-          <article class="ai-work__card">
-            <div class="ai-work__img"><img src="assets/img/industries/enterprise.jpg" alt="" loading="lazy" /></div>
-            <div class="ai-work__body">
-              <span class="ai-work__kind mono">ERP · Multi-agent AI</span>
+          <article class="sd-case">
+            <div class="sd-case__body">
+              <span class="sd-case__kind mono">ERP · Multi-agent AI</span>
               <h3>Foundations that can grow.</h3>
               <p>Sales, purchasing, inventory and accounting data brought together, so multi-agent AI had something reliable to work on.</p>
-              <span class="ai-work__brand">Bloomstack</span>
+              <div class="sd-case__foot"><span class="sd-case__brand">Bloomstack</span><a class="link-arrow" href="our-work.html">Read the case study <svg><use href="#i-arrow"/></svg></a></div>
             </div>
+            <div class="sd-case__img"><img src="assets/img/industries/enterprise.jpg" alt="" loading="lazy" /></div>
           </article>
-          <article class="ai-work__card">
-            <div class="ai-work__img"><img src="assets/img/industries/nonprofit.jpg" alt="" loading="lazy" /></div>
-            <div class="ai-work__body">
-              <span class="ai-work__kind mono">Nonprofit · Donor intelligence</span>
+          <article class="sd-case">
+            <div class="sd-case__body">
+              <span class="sd-case__kind mono">Nonprofit · Donor intelligence</span>
               <h3>Fix the data first, then add the AI.</h3>
               <p>Donor history scattered across a CRM, gift records, notes and email, unified into one data layer before any assistant was built.</p>
-              <span class="ai-work__brand">Gratefully AI</span>
+              <div class="sd-case__foot"><span class="sd-case__brand">Gratefully AI</span><a class="link-arrow" href="our-work.html">Read the case study <svg><use href="#i-arrow"/></svg></a></div>
             </div>
+            <div class="sd-case__img"><img src="assets/img/services/gratefully-data-ai.jpg" alt="" loading="lazy" /></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ENGAGEMENT MODELS ============ -->
+    <section class="section section--white rounded-top" data-theme="light" id="engage">
+      <div class="container">
+        <div class="section-head--split">
+          <div>
+            <div class="label" data-reveal><span class="label__idx">06</span>Ways to engage</div>
+            <h2 class="h2">Three ways to <em>work together.</em></h2>
+          </div>
+          <p class="body-lg muted">Start small and prove the fit, hand us the whole product, or add one Micro-Founder to the team you already have.</p>
+        </div>
+        <div class="plans">
+          <article class="plan">
+            <div class="plan__top"><span class="plan__tag mono">Not sure yet</span><span class="plan__time mono">1–2 weeks</span></div>
+            <h3>Discovery Sprint</h3>
+            <p class="plan__best"><b>Best for</b> Founders with a real problem who need clarity before committing a build budget.</p>
+            <ul class="plan__list"><li><svg aria-hidden="true"><use href="#i-check"/></svg>Five-question workshop</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Scoped feature map</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Architecture outline</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Fixed build estimate</li></ul>
+            <a class="btn btn--ink btn--md" href="https://calendly.com/ayesha-inoveys/30min" target="_blank" rel="noopener"><span class="btn__label">Book a discovery call</span><span class="btn__icon"><svg><use href="#i-arrow"/></svg></span></a>
+          </article>
+          <article class="plan plan--featured">
+            <div class="plan__top"><span class="plan__tag mono">Most chosen</span><span class="plan__time mono">Scoped per project</span></div>
+            <h3>Build My Product</h3>
+            <p class="plan__best"><b>Best for</b> Teams who need a product designed, built and launched end to end by one accountable team.</p>
+            <ul class="plan__list"><li><svg aria-hidden="true"><use href="#i-check"/></svg>Dedicated micro-founder lead</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Design, build, QA & launch</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Sprint demos every two weeks</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Full code & IP ownership</li></ul>
+            <a class="btn btn--lime btn--md" href="contact.html"><span class="btn__label">Start a project</span><span class="btn__icon"><svg><use href="#i-arrow"/></svg></span></a>
+          </article>
+          <article class="plan">
+            <div class="plan__top"><span class="plan__tag mono">Have a team</span><span class="plan__time mono">Monthly</span></div>
+            <h3>Embed a Micro-Founder</h3>
+            <p class="plan__best"><b>Best for</b> Companies with an in-house team that needs senior judgment, not just more hands.</p>
+            <ul class="plan__list"><li><svg aria-hidden="true"><use href="#i-check"/></svg>Senior engineer or AI expert</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Joins your standups & tools</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Shapes scope, owns outcomes</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Flexible monthly arrangement</li></ul>
+            <a class="btn btn--ink btn--md" href="contact.html"><span class="btn__label">Talk about embedding</span><span class="btn__icon"><svg><use href="#i-arrow"/></svg></span></a>
           </article>
         </div>
       </div>
     </section>
 
     <!-- ============ FAQ ============ -->
-    <section class="section section--white rounded-top" data-theme="light" id="faq">
+    <section class="section section--light rounded-top" data-theme="light" id="faq">
       <div class="container">
         <div class="faq-page svc-faq">
           <div class="faq-page__aside">
-            <div class="label" data-reveal><span class="label__idx">05</span>Cloud questions</div>
+            <div class="label" data-reveal><span class="label__idx">07</span>Cloud questions</div>
             <h2 class="h2">Before you <em>move or scale.</em></h2>
             <span class="faq-page__counter mono" data-faq-counter aria-live="polite">Question 01 of 04</span>
             <a class="link-arrow" href="faqs.html">All FAQs <svg><use href="#i-arrow"/></svg></a>
@@ -608,7 +722,7 @@
             <span class="book__via mono">Google Meet or Zoom</span>
           </div>
           <h3>Book an infrastructure call</h3>
-          <p class="book__who"><span class="book__avatar" aria-hidden="true">A</span><span><b>Ayesha Maryam</b>Chief Revenue Officer. Replies to every message herself.</span></p>
+          <p class="book__who"><span class="book__avatar" aria-hidden="true"><img src="assets/img/pages/ayesha-avatar.jpg" alt="" width="44" height="44" loading="lazy" /></span><span><b>Ayesha Maryam</b>Chief Revenue Officer. Replies to every message herself.</span></p>
           <ul class="book__list">
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>NDA signed before details, if you need one</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>A Micro-Founder joins, not a sales rep</li>

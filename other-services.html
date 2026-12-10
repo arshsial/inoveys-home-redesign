@@ -198,35 +198,53 @@
 
   <main id="top">
     <!-- ============ PAGE HERO ============ -->
-    <section class="page-hero section--dark" data-theme="dark">
+    <section class="page-hero sd-hero section--dark" data-theme="dark">
       <div class="page-hero__media" aria-hidden="true"><img class="page-hero__img" src="assets/img/pages/tech-strategy-session.jpg" alt="" /></div>
       <div class="page-hero__shade" aria-hidden="true"></div>
       <div class="page-hero__grid" aria-hidden="true"></div>
-      <div class="container">
-        <nav class="crumbs mono" aria-label="Breadcrumb" data-hero-fade><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="services.html">Services</a><span aria-hidden="true">/</span><span>Other Services</span></nav>
-        <div class="hero__eyebrow" data-hero-fade><span class="sq"></span>Other Services</div>
-        <h1 class="page-hero__title" data-hero-fade>Beyond the build: <em>getting it in front of people.</em></h1>
-        <div class="page-hero__row">
-          <p class="page-hero__lead" data-hero-fade>Marketing, sales support and video editing for the products we build and the founders we work with. Tell us what you need and we will tell you honestly whether we are the right fit.</p>
-          <div class="page-hero__actions" data-hero-fade><a class="btn btn--lime btn--lg" href="contact.html"><span class="btn__label">Tell us what you need</span><span class="btn__icon"><svg><use href="#i-arrow"/></svg></span></a><a class="btn btn--ghost btn--lg" href="#services-list"><span class="btn__label">See the services</span><span class="btn__icon"><svg><use href="#i-arrow"/></svg></span></a></div>
+      <div class="container sd-hero__grid">
+        <div class="sd-hero__copy">
+          <nav class="crumbs mono" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="services.html">Services</a><span aria-hidden="true">/</span><span>Other Services</span></nav>
+          <div class="hero__eyebrow"><span class="sq"></span>Other Services</div>
+          <h1 class="page-hero__title">Beyond the build: <em>getting it in front of people.</em></h1>
+          <p class="page-hero__lead">Marketing, sales support and video editing for the products we build and the founders we work with. Tell us what you need and we will tell you honestly whether we are the right fit.</p>
+          <div class="page-hero__actions"><a class="btn btn--white btn--lg sd-hero__btn" href="#services-list"><span class="btn__label">See the services</span><span class="btn__icon"><svg><use href="#i-arrow"/></svg></span></a><a class="link-arrow" href="#book">Book a 30-min call <svg><use href="#i-arrow"/></svg></a></div>
+          <div class="page-hero__meta mono"><span><b>3</b> services</span><span><b>Launch</b> focused</span><span><b>1</b> point of contact</span><span><b>Honest</b> fit check</span></div>
         </div>
-        
-        <div class="page-hero__meta mono" data-hero-fade><span><b>3</b> services</span><span><b>Launch</b> focused</span><span><b>1</b> point of contact</span><span><b>Honest</b> fit check</span></div>
+        <aside class="sd-form-card" aria-labelledby="sd-form-title">
+          <span class="sd-form-card__kicker mono"><i></i>Free · No obligation</span>
+          <h2 id="sd-form-title">Tell us what you need</h2>
+          <form class="sd-form" data-mailto="ayesha@inoveys.com" data-subject="Other Services enquiry from inoveys.com" novalidate>
+            <input type="hidden" name="service" data-label="Service" value="Other Services" />
+            <label class="sd-form__field"><span>Name</span><input name="name" data-label="Name" autocomplete="name" required /></label>
+            <label class="sd-form__field"><span>Work email</span><input name="email" type="email" data-label="Email" autocomplete="email" required /></label>
+            <label class="sd-form__field"><span>What are you building?</span><textarea name="building" rows="3" data-label="What are you building" placeholder="The problem, who it’s for, where you are today." required></textarea></label>
+            <button class="btn btn--lime btn--lg sd-form__btn" type="submit"><span class="btn__label">Send to Ayesha</span><span class="btn__icon"><svg><use href="#i-arrow"/></svg></span></button>
+            <p class="form__sent" hidden>Your email app should open with everything filled in. If it doesn’t, email <a href="mailto:ayesha@inoveys.com">ayesha@inoveys.com</a>.</p>
+          </form>
+          <p class="sd-form-card__note">A real reply from a real person, usually within one business day. NDA on request.</p>
+        </aside>
       </div>
     </section>
 
-    <!-- ============ OVERVIEW ============ -->
-    <section class="svc-intro section--white rounded-top" data-theme="light" id="overview" aria-label="Overview">
-      <div class="container svc-intro__grid">
-        <div class="svc-intro__label"><div class="label" data-reveal>Overview</div></div>
-          <ul class="svc-intro__points">
-            <li><span class="mono">01</span>Built around your launch</li>
-            <li><span class="mono">02</span>One point of contact</li>
-            <li><span class="mono">03</span>We say if we are not the fit</li>
-          </ul>
-        <div class="svc-intro__copy">
-          <p class="svc-intro__lead">A product that nobody hears about does not get the chance to prove itself. <em>We help with the first customers too.</em></p>
-          <p class="svc-intro__text">Alongside engineering, we offer marketing, sales and video support for launches and early growth. It works best when it sits next to the product team: the people telling the story know exactly what was built and why. If what you need is outside what we do well, we will say so and point you elsewhere.</p>
+    <!-- ============ OVERVIEW: logos + challenges ============ -->
+    <section class="sd-chal section--white rounded-top" data-theme="light" id="overview" aria-label="Overview">
+      <div class="container">
+        <div class="sd-chal__grid">
+          <figure class="sd-chal__media">
+            <img src="assets/img/services/os-meeting.jpg" alt="" loading="lazy" />
+            <figcaption class="sd-chal__badge"><b>1</b><span>team that already knows what your product does</span></figcaption>
+          </figure>
+          <div class="sd-chal__copy">
+            <div class="label" data-reveal>The problem we solve</div>
+            <h2 class="h2">A good product still needs <em>people to hear about it.</em></h2>
+            <p class="sd-chal__text">Alongside engineering, we offer marketing, sales and video support for launches and early growth. It works best when it sits next to the product team: the people telling the story know exactly what was built and why. If what you need is outside what we do well, we will say so and point you elsewhere.</p>
+            <ul class="sd-chal__list">
+              <li><span class="sd-chal__n mono">01</span><div><h3>Launches nobody notices</h3><p>Months of building, then a quiet launch post and silence.</p></div></li>
+              <li><span class="sd-chal__n mono">02</span><div><h3>Sales without a clear story</h3><p>Every pitch explains the product differently, and prospects notice.</p></div></li>
+              <li><span class="sd-chal__n mono">03</span><div><h3>Demos that confuse</h3><p>Recordings that show every button instead of the one thing that matters.</p></div></li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -306,6 +324,55 @@
             <a class="ai-card__link" href="contact.html">Discuss this service<span class="visually-hidden">: Video Editing Services</span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </article>
         </div>
+        <div class="sd-pill">
+          <p>Launching <span>soon</span>? Let’s plan how people will find it.</p>
+          <a class="btn btn--ink btn--md" href="contact.html"><span class="btn__label">Get a free architecture design</span><span class="btn__icon"><svg><use href="#i-arrow"/></svg></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BENEFITS ============ -->
+    <section class="section section--white rounded-top" data-theme="light" id="benefits">
+      <div class="container">
+        <div class="section-head--split">
+          <div>
+            <div class="label" data-reveal><span class="label__idx">02</span>What it changes</div>
+            <h2 class="h2">What changes when the story <em>matches the product.</em></h2>
+          </div>
+          <p class="body-lg muted">Marketing, sales and video made by people who know exactly what was built and why.</p>
+        </div>
+        <div class="sd-ben">
+          <article class="sd-ben__item">
+            <span class="sd-ben__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10v4a1 1 0 0 0 1 1h2l6 4V5L7 9H5a1 1 0 0 0-1 1zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg></span>
+            <h3>A clear launch message</h3>
+            <p>One way of explaining the product, used everywhere.</p>
+          </article>
+          <article class="sd-ben__item">
+            <span class="sd-ben__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13.5 4.5c3-1.2 5.5-1 6-.5s.7 3-.5 6l-5.5 5.5-5-5z"/><path d="M8.5 10.5 5 10l-1.5 2.5 4 1M13.5 15.5l.5 3.5-2.5 1.5-1-4M5.5 18.5c0-1.5 1-2.5 2.5-2.5"/><circle cx="15" cy="9" r="1.3"/></svg></span>
+            <h3>Assets ready on time</h3>
+            <p>Copy, decks and videos lined up with your launch date, not after it.</p>
+          </article>
+          <article class="sd-ben__item">
+            <span class="sd-ben__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.5-3.3 3-5.3 6-5.3s5.5 2 6 5.3"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.3c2.4.2 4 1.8 4.5 4.6"/></svg></span>
+            <h3>One team that knows the product</h3>
+            <p>No briefing a new agency from scratch.</p>
+          </article>
+          <article class="sd-ben__item">
+            <span class="sd-ben__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 11 4-4 3.5 1.5L13 7l4 1 4 3"/><path d="m3 11 6.5 6.5a1.5 1.5 0 0 0 2.1 0L18 11M10 14l2 2M12.5 12.5l2 2"/></svg></span>
+            <h3>Early customers</h3>
+            <p>Outreach aimed at the people most likely to say yes first.</p>
+          </article>
+          <article class="sd-ben__item">
+            <span class="sd-ben__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/><path d="m10.5 10 3.5 2-3.5 2z"/></svg></span>
+            <h3>Content you can reuse</h3>
+            <p>Demos and explainers cut for your site, sales calls and social.</p>
+          </article>
+          <article class="sd-ben__item">
+            <span class="sd-ben__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="m7.5 15 3.5-4 3 2.5 5-6.5"/></svg></span>
+            <h3>Results you can measure</h3>
+            <p>Simple reporting on what worked, so the next round is better.</p>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -314,7 +381,7 @@
       <div class="container">
         <div class="section-head--split">
           <div>
-            <div class="label" data-reveal><span class="label__idx">02</span>How it runs</div>
+            <div class="label" data-reveal><span class="label__idx">03</span>How it runs</div>
             <h2 class="h2">Brief to launch, <em>then measure.</em></h2>
           </div>
           <p class="body-lg muted">A simple, repeatable rhythm whether it is a single video or a full launch campaign.</p>
@@ -360,12 +427,23 @@
       </div>
     </section>
 
+    <!-- ============ IMAGE BANNER ============ -->
+    <section class="sd-banner section--dark rounded-top" data-theme="dark" aria-label="Talk to us">
+      <div class="sd-banner__media" aria-hidden="true"><img src="assets/img/services/os-video.jpg" alt="" loading="lazy" /></div>
+      <div class="sd-banner__shade" aria-hidden="true"></div>
+      <div class="container sd-banner__inner">
+        <h2 class="h2">Launching something new? <em>Let’s get it seen.</em></h2>
+        <p class="body-lg">Tell us about the product and the launch date. We will tell you honestly what would help.</p>
+        <div class="sd-banner__actions"><a class="btn btn--lime btn--lg" href="contact.html"><span class="btn__label">Get a free architecture design</span><span class="btn__icon"><svg><use href="#i-arrow"/></svg></span></a><a class="btn btn--ghost btn--lg" href="#book"><span class="btn__label">Book a 30-min call</span><span class="btn__icon"><svg><use href="#i-arrow"/></svg></span></a></div>
+      </div>
+    </section>
+
     <!-- ============ FAQ ============ -->
-    <section class="section section--white rounded-top" data-theme="light" id="faq">
+    <section class="section section--light rounded-top" data-theme="light" id="faq">
       <div class="container">
         <div class="faq-page svc-faq">
           <div class="faq-page__aside">
-            <div class="label" data-reveal><span class="label__idx">03</span>Questions</div>
+            <div class="label" data-reveal><span class="label__idx">04</span>Questions</div>
             <h2 class="h2">Before you <em>ask for help.</em></h2>
             <span class="faq-page__counter mono" data-faq-counter aria-live="polite">Question 01 of 03</span>
             <a class="link-arrow" href="faqs.html">All FAQs <svg><use href="#i-arrow"/></svg></a>
@@ -409,7 +487,7 @@
             <span class="book__via mono">Google Meet or Zoom</span>
           </div>
           <h3>Book a call</h3>
-          <p class="book__who"><span class="book__avatar" aria-hidden="true">A</span><span><b>Ayesha Maryam</b>Chief Revenue Officer. Replies to every message herself.</span></p>
+          <p class="book__who"><span class="book__avatar" aria-hidden="true"><img src="assets/img/pages/ayesha-avatar.jpg" alt="" width="44" height="44" loading="lazy" /></span><span><b>Ayesha Maryam</b>Chief Revenue Officer. Replies to every message herself.</span></p>
           <ul class="book__list">
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>One point of contact throughout</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>A clear quote before any work</li>

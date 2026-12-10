@@ -1367,16 +1367,22 @@ function svcDetail(c) {
   const sec = [];
 
   sec.push(`
-    <!-- ============ OVERVIEW ============ -->
-    <section class="svc-intro section--white rounded-top" data-theme="light" id="overview" aria-label="Overview">
-      <div class="container svc-intro__grid">
-        <div class="svc-intro__label">${label("", "Overview")}</div>
-          <ul class="svc-intro__points">
-${c.points.map((p, i) => `            <li><span class="mono">${pad2(i + 1)}</span>${p}</li>`).join("\n")}
-          </ul>
-        <div class="svc-intro__copy">
-          <p class="svc-intro__lead">${c.introLead}</p>
-          <p class="svc-intro__text">${c.introText}</p>
+    <!-- ============ OVERVIEW: logos + challenges ============ -->
+    <section class="sd-chal section--white rounded-top" data-theme="light" id="overview" aria-label="Overview">
+      <div class="container">
+        <div class="sd-chal__grid">
+          <figure class="sd-chal__media">
+            <img src="${c.chal.img}" alt="" loading="lazy" />
+            <figcaption class="sd-chal__badge"><b>${c.chal.stat[0]}</b><span>${c.chal.stat[1]}</span></figcaption>
+          </figure>
+          <div class="sd-chal__copy">
+            ${label("", "The problem we solve")}
+            <h2 class="h2">${c.chal.h2}</h2>
+            <p class="sd-chal__text">${c.introText}</p>
+            <ul class="sd-chal__list">
+${c.chal.items.map(([t, d], i) => `              <li><span class="sd-chal__n mono">${pad2(i + 1)}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join("\n")}
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -1419,6 +1425,10 @@ ${c.services.map((s, i) => {
           </article>`;
 }).join("\n")}
         </div>
+        <div class="sd-pill">
+          <p>${c.pill}</p>
+          ${btn("Get a free architecture design", P.contact, "btn--ink btn--md")}
+        </div>
       </div>
     </section>
 `);
@@ -1435,6 +1445,28 @@ ${c.services.map((s, i) => {
           <p class="body-lg muted">${c.compare.p}</p>
         </div>
         ${compareTable(c.compare.head, c.compare.rows)}
+      </div>
+    </section>
+`);
+
+  sec.push(`
+    <!-- ============ BENEFITS ============ -->
+    <section class="section section--white rounded-top" data-theme="light" id="benefits">
+      <div class="container">
+        <div class="section-head--split">
+          <div>
+            ${label(idx(), "What it changes")}
+            <h2 class="h2">${c.ben.h2}</h2>
+          </div>
+          <p class="body-lg muted">${c.ben.p}</p>
+        </div>
+        <div class="sd-ben">
+${c.ben.items.map(([ic, t, d]) => `          <article class="sd-ben__item">
+            <span class="sd-ben__icon" aria-hidden="true"><svg viewBox="0 0 24 24">${IC[ic]}</svg></span>
+            <h3>${t}</h3>
+            <p>${d}</p>
+          </article>`).join("\n")}
+        </div>
       </div>
     </section>
 `);
@@ -1485,6 +1517,19 @@ ${c.stack.groups.map(([g, items]) => `          <div class="stack-group">
     </section>
 `);
 
+  sec.push(`
+    <!-- ============ IMAGE BANNER ============ -->
+    <section class="sd-banner section--dark rounded-top" data-theme="dark" aria-label="Talk to us">
+      <div class="sd-banner__media" aria-hidden="true"><img src="${c.banner.img}" alt="" loading="lazy" /></div>
+      <div class="sd-banner__shade" aria-hidden="true"></div>
+      <div class="container sd-banner__inner">
+        <h2 class="h2">${c.banner.h2}</h2>
+        <p class="body-lg">${c.banner.p}</p>
+        <div class="sd-banner__actions">${btn("Get a free architecture design", P.contact)}${btn("Book a 30-min call", "#book", "btn--ghost btn--lg")}</div>
+      </div>
+    </section>
+`);
+
   if (c.work) sec.push(`
     <!-- ============ WORK ============ -->
     <section class="section section--light rounded-top" data-theme="light" id="work">
@@ -1499,15 +1544,39 @@ ${c.stack.groups.map(([g, items]) => `          <div class="stack-group">
             ${linkArrow("All case studies", P.work)}
           </div>
         </div>
-        <div class="ai-work">
-${c.work.items.map(([nm, k, h, d, im]) => `          <article class="ai-work__card">
-            <div class="ai-work__img"><img src="${im}" alt="" loading="lazy" /></div>
-            <div class="ai-work__body">
-              <span class="ai-work__kind mono">${k}</span>
+        <div class="sd-cases">
+${c.work.items.map(([nm, k, h, d, im]) => `          <article class="sd-case">
+            <div class="sd-case__body">
+              <span class="sd-case__kind mono">${k}</span>
               <h3>${h}</h3>
               <p>${d}</p>
-              <span class="ai-work__brand">${nm}</span>
+              <div class="sd-case__foot"><span class="sd-case__brand">${nm}</span>${linkArrow("Read the case study", P.work)}</div>
             </div>
+            <div class="sd-case__img"><img src="${im}" alt="" loading="lazy" /></div>
+          </article>`).join("\n")}
+        </div>
+      </div>
+    </section>
+`);
+
+  if (c.plans !== false) sec.push(`
+    <!-- ============ ENGAGEMENT MODELS ============ -->
+    <section class="section section--white rounded-top" data-theme="light" id="engage">
+      <div class="container">
+        <div class="section-head--split">
+          <div>
+            ${label(idx(), "Ways to engage")}
+            <h2 class="h2">Three ways to <em>work together.</em></h2>
+          </div>
+          <p class="body-lg muted">Start small and prove the fit, hand us the whole product, or add one Micro-Founder to the team you already have.</p>
+        </div>
+        <div class="plans">
+${plans.map((p) => `          <article class="plan${p.featured ? " plan--featured" : ""}">
+            <div class="plan__top"><span class="plan__tag mono">${p.tag}</span><span class="plan__time mono">${p.time}</span></div>
+            <h3>${p.name}</h3>
+            <p class="plan__best"><b>Best for</b> ${p.best}</p>
+            <ul class="plan__list">${p.inc.map((x) => `<li><svg aria-hidden="true"><use href="#i-check"/></svg>${x}</li>`).join("")}</ul>
+            ${p.href.startsWith("http") ? `<a class="btn ${p.featured ? "btn--lime" : "btn--ink"} btn--md" href="${p.href}" target="_blank" rel="noopener"><span class="btn__label">${p.cta}</span>${ARROW}</a>` : btn(p.cta, p.href, `${p.featured ? "btn--lime" : "btn--ink"} btn--md`)}
           </article>`).join("\n")}
         </div>
       </div>
@@ -1517,7 +1586,7 @@ ${c.work.items.map(([nm, k, h, d, im]) => `          <article class="ai-work__ca
   const url = "https://inoveys.com/" + c.file.replace(/\.html$/, "");
   sec.push(`
     <!-- ============ FAQ ============ -->
-    <section class="section section--white rounded-top" data-theme="light" id="faq">
+    <section class="section section--light rounded-top" data-theme="light" id="faq">
       <div class="container">
         <div class="faq-page svc-faq">
           <div class="faq-page__aside">
@@ -1560,7 +1629,7 @@ ${c.book.steps.map(([b, t], i) => `            <li><span class="mono">${pad2(i +
             <span class="book__via mono">Google Meet or Zoom</span>
           </div>
           <h3>${c.book.card}</h3>
-          <p class="book__who"><span class="book__avatar" aria-hidden="true">A</span><span><b>Ayesha Maryam</b>Chief Revenue Officer. Replies to every message herself.</span></p>
+          <p class="book__who"><span class="book__avatar" aria-hidden="true"><img src="assets/img/pages/ayesha-avatar.jpg" alt="" width="44" height="44" loading="lazy" /></span><span><b>Ayesha Maryam</b>Chief Revenue Officer. Replies to every message herself.</span></p>
           <ul class="book__list">
 ${(c.book.list || ["NDA signed before details, if you need one", "A Micro-Founder joins, not a sales rep", "No obligation to build with us"]).map((x) => `            <li><svg aria-hidden="true"><use href="#i-check"/></svg>${x}</li>`).join("\n")}
           </ul>
@@ -1574,16 +1643,42 @@ ${(c.book.list || ["NDA signed before details, if you need one", "A Micro-Founde
     </section>
 `);
 
+  const heroHtml = `    <!-- ============ PAGE HERO ============ -->
+    <section class="page-hero sd-hero section--dark" data-theme="dark">
+      <div class="page-hero__media" aria-hidden="true"><img class="page-hero__img" src="${c.image}" alt="" /></div>
+      <div class="page-hero__shade" aria-hidden="true"></div>
+      <div class="page-hero__grid" aria-hidden="true"></div>
+      <div class="container sd-hero__grid">
+        <div class="sd-hero__copy">
+          <nav class="crumbs mono" aria-label="Breadcrumb"><a href="${P.home}">Home</a><span aria-hidden="true">/</span><a href="${P.services}">Services</a><span aria-hidden="true">/</span><span>${amp(c.name)}</span></nav>
+          <div class="hero__eyebrow"><span class="sq"></span>${amp(c.name)}</div>
+          <h1 class="page-hero__title">${c.heroTitle}</h1>
+          <p class="page-hero__lead">${c.lead}</p>
+          <div class="page-hero__actions">${btn(c.heroCta2, "#services-list", "btn--white btn--lg sd-hero__btn")}${linkArrow("Book a 30-min call", "#book")}</div>
+          <div class="page-hero__meta mono">${c.meta}</div>
+        </div>
+        <aside class="sd-form-card" aria-labelledby="sd-form-title">
+          <span class="sd-form-card__kicker mono"><i></i>Free · No obligation</span>
+          <h2 id="sd-form-title">${c.heroCta || "Get a free architecture design"}</h2>
+          <form class="sd-form" data-mailto="${EMAIL}" data-subject="${amp(c.name)} enquiry from inoveys.com" novalidate>
+            <input type="hidden" name="service" data-label="Service" value="${amp(c.name)}" />
+            <label class="sd-form__field"><span>Name</span><input name="name" data-label="Name" autocomplete="name" required /></label>
+            <label class="sd-form__field"><span>Work email</span><input name="email" type="email" data-label="Email" autocomplete="email" required /></label>
+            <label class="sd-form__field"><span>${c.formQ || "What are you building?"}</span><textarea name="building" rows="3" data-label="What are you building" placeholder="The problem, who it’s for, where you are today." required></textarea></label>
+            <button class="btn btn--lime btn--lg sd-form__btn" type="submit"><span class="btn__label">Send to Ayesha</span>${ARROW}</button>
+            <p class="form__sent" hidden>Your email app should open with everything filled in. If it doesn’t, email <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
+          </form>
+          <p class="sd-form-card__note">A real reply from a real person, usually within one business day. NDA on request.</p>
+        </aside>
+      </div>
+    </section>
+`;
   return page({
     file: c.file, active: "services", bodyClass: "page--sd", title: c.title, description: c.desc,
-    body: sprite + hero({
-      crumb: `<a href="${P.services}">Services</a><span aria-hidden="true">/</span><span>${amp(c.name)}</span>`, eyebrow: amp(c.name),
-      title: c.heroTitle, lead: c.lead, image: c.image,
-      actions: btn(c.heroCta || "Get a free architecture design", P.contact) + btn(c.heroCta2, "#services-list", "btn--ghost btn--lg"),
-      meta: c.meta,
-    }) + sec.join(""),
+    body: sprite + heroHtml + sec.join(""),
   });
 }
+
 
 /* ---------- icons (24px stroke) ---------- */
 const IC = {
@@ -1620,11 +1715,96 @@ const IC = {
   film: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/><path d="m10.5 10 3.5 2-3.5 2z"/>',
 };
 
+/* Per-page content for the Cubix-style sections: challenges, benefits, banner, pill. */
+const SIMG = (n) => `assets/img/services/${n}.jpg`;
+const SD_EXTRA = {
+  ai: {
+    chal: { img: SIMG("ai-robot"), stat: ["+47%", "patient satisfaction on an AI-assisted EMR we redesigned"],
+      h2: "Most AI projects fail on the decision, <em>not the model.</em>",
+      items: [["AI added where rules would do", "Features that cost more to run and explain than the simple logic they replaced."],
+        ["Answers nobody can trust", "Models reading messy, scattered data, so every reply has to be checked by hand."],
+        ["Demos that never reach production", "Prototypes that impress in a meeting but have no evaluation, guardrails or monitoring."]] },
+    pill: "Have an <span>AI</span> idea? Let’s decide where it fits before anyone builds it.",
+    ben: { h2: "What AI done properly <em>changes for you.</em>", p: "The point is not to have AI. It is what your team and your customers get from it.",
+      items: [["flow", "Less manual work", "Repetitive reading, sorting and updating handled by agents your team can supervise."],
+        ["chat", "Faster answers for customers", "Support and sales questions resolved in seconds, with a person one click away."],
+        ["chart", "Decisions backed by your data", "Answers grounded in your own documents and records, with sources shown."],
+        ["gauge", "Costs you can predict", "Model choice, caching and limits planned up front, so the bill does not surprise you."],
+        ["shield", "Risks kept in check", "Guardrails, logging and human review built in before anything reaches users."],
+        ["refresh", "Models you can swap", "Built so a better or cheaper model can replace today’s without a rewrite."]] },
+    banner: { img: SIMG("ai-team-screen"), h2: "Not sure where AI fits? <em>Ask a Micro-Founder.</em>", p: "Bring the idea as it is today. In one call we will tell you where AI helps, where it does not, and what it would take." },
+  },
+  sw: {
+    chal: { img: SIMG("sw-team-coding"), stat: ["2 months → 2 weeks", "time to hire after we rebuilt a hiring platform"],
+      h2: "Most rebuilds start with a foundation <em>nobody chose on purpose.</em>",
+      items: [["Legacy systems that slow every change", "Old code nobody wants to touch, so every new feature takes longer than the last."],
+        ["Disconnected tools and spreadsheets", "Data copied between systems by hand, with errors that surface at the worst time."],
+        ["Products that do not scale", "Auth, billing and data models that worked for ten users and buckle at ten thousand."]] },
+    pill: "Have a <span>software</span> idea? Let’s decide what version one needs.",
+    ben: { h2: "Software built for <em>how you actually work.</em>", p: "What changes when software is shaped around your business instead of the other way round.",
+      items: [["blocks", "Work that fits your process", "Built around your rules and workflows, not the limits of an off-the-shelf tool."],
+        ["plug", "Connected systems", "Payments, CRM, ERP and messaging talking to each other, without copy and paste."],
+        ["layers", "Room to scale", "Foundations ready for more users, features and teams without a rebuild."],
+        ["gauge", "Lower running costs", "Fewer overlapping tools and less manual work to keep things moving."],
+        ["shield", "Security built in", "Roles, audit trails and data protection designed in from the first sprint."],
+        ["target", "Code you fully own", "Your repository from day one and full IP on hand-over. No lock-in."]] },
+    banner: { img: SIMG("sw-developers"), h2: "Have a product in mind? <em>Let’s scope version one.</em>", p: "Tell us what you are building or fixing. We will tell you what belongs in version one and what can wait." },
+  },
+  cloud: {
+    chal: { img: SIMG("cloud-rack"), stat: ["$400M", "round closed by a client whose backend and AI infrastructure we worked on"],
+      h2: "Outages and surprise bills trace back to <em>infrastructure nobody designed.</em>",
+      items: [["Releases that break things", "Manual deploys and missing tests, so every release is a risk and a late night."],
+        ["Cloud bills that keep growing", "Oversized servers and idle resources nobody remembers turning on."],
+        ["Data nobody trusts", "Three versions of the same number, and no single place to answer a simple question."]] },
+    pill: "Something keeps <span>breaking</span> in production? Let’s find out why.",
+    ben: { h2: "Infrastructure that <em>stays out of the way.</em>", p: "What a well-run platform gives your team: more time on the product, less time firefighting.",
+      items: [["pipeline", "Boring, frequent releases", "Automated pipelines so shipping becomes a non-event, several times a week."],
+        ["server", "Uptime you can promise", "Redundancy, health checks and alerts designed in, not added after an outage."],
+        ["gauge", "Predictable spend", "Right-sized resources and monthly cost reviews, with no surprise invoices."],
+        ["db", "One source of truth", "Clean pipelines and a warehouse your reports and dashboards agree on."],
+        ["shield", "Security reviews ready", "Access control, secrets and audit trails in place before anyone asks."],
+        ["spark", "Ready for AI", "Clean, connected data that AI features can actually use."]] },
+    banner: { img: SIMG("cloud-datacenter"), h2: "Planning a launch or a migration? <em>Plan the infrastructure first.</em>", p: "Tell us what runs today and what keeps breaking. You get a target setup with cost and uptime estimates." },
+  },
+  mf: {
+    chal: { img: SIMG("mf-team"), stat: ["1", "project at a time for every Micro-Founder"],
+      h2: "Hiring adds capacity. <em>It rarely adds judgment.</em>",
+      items: [["Senior hires take months", "By the time the right person starts, the roadmap has already moved on."],
+        ["Contractors wait for tickets", "Work gets done, but nobody asks whether it is the right work."],
+        ["Decisions without an owner", "Scope, architecture and trade-offs decided by whoever is in the meeting."]] },
+    pill: "Need someone to <span>own</span> the outcome? Let’s find the right Micro-Founder.",
+    ben: { h2: "What a Micro-Founder <em>brings to your team.</em>", p: "Founder judgment inside your team, on terms that flex with your roadmap.",
+      items: [["compass", "Senior judgment from week one", "Someone who has made these calls on their own products, in your standups."],
+        ["target", "Clear ownership", "One person accountable for an agreed outcome, reporting against it openly."],
+        ["bolt", "Flexible capacity", "Scale up or down month to month as the roadmap changes."],
+        ["gauge", "No recruitment cost", "No agency fees, no notice periods, no months of interviews."],
+        ["doc", "Knowledge stays with you", "Decisions written down and your engineers mentored along the way."],
+        ["chat", "Direct access", "You talk to the person doing the work, not an account manager."]] },
+    banner: { img: SIMG("mf-workshop"), h2: "Need judgment, not just hands? <em>Meet a Micro-Founder.</em>", p: "Tell us about your product and team. We will suggest a match, and you meet them before deciding anything." },
+  },
+  os: {
+    chal: { img: SIMG("os-meeting"), stat: ["1", "team that already knows what your product does"],
+      h2: "A good product still needs <em>people to hear about it.</em>",
+      items: [["Launches nobody notices", "Months of building, then a quiet launch post and silence."],
+        ["Sales without a clear story", "Every pitch explains the product differently, and prospects notice."],
+        ["Demos that confuse", "Recordings that show every button instead of the one thing that matters."]] },
+    pill: "Launching <span>soon</span>? Let’s plan how people will find it.",
+    ben: { h2: "What changes when the story <em>matches the product.</em>", p: "Marketing, sales and video made by people who know exactly what was built and why.",
+      items: [["megaphone", "A clear launch message", "One way of explaining the product, used everywhere."],
+        ["rocket", "Assets ready on time", "Copy, decks and videos lined up with your launch date, not after it."],
+        ["people", "One team that knows the product", "No briefing a new agency from scratch."],
+        ["handshake", "Early customers", "Outreach aimed at the people most likely to say yes first."],
+        ["film", "Content you can reuse", "Demos and explainers cut for your site, sales calls and social."],
+        ["chart", "Results you can measure", "Simple reporting on what worked, so the next round is better."]] },
+    banner: { img: SIMG("os-video"), h2: "Launching something new? <em>Let’s get it seen.</em>", p: "Tell us about the product and the launch date. We will tell you honestly what would help." },
+  },
+};
+
 const BOOK_STEPS = [["You describe the problem", "Users, constraints and what success looks like."], ["We think it through with you", "What to build first, what can wait, what it takes."], ["You get a free architecture design", "Within a few days, before any code is written."]];
 
 /* ================= AI DEVELOPMENT ================= */
 const aiDev = svcDetail({
-  file: "ai-development.html", name: "AI Development", title: "AI Development Services",
+  file: "ai-development.html", ...SD_EXTRA.ai, name: "AI Development", title: "AI Development Services",
   desc: "AI development services from Inoveys: AI agents, LLM apps, RAG, chatbots, voice AI, workflow automation, document AI and computer vision, led by a Micro-Founder who decides where AI fits before building it.",
   heroTitle: "AI where it earns its place, <em>not where it’s fashionable.</em>",
   lead: "Agents, LLM features, intelligent search and automation, designed together with the data they draw from and the guardrails that keep them honest.",
@@ -1664,7 +1844,7 @@ const aiDev = svcDetail({
     ] },
   work: { label: "AI we have shipped", h2: "The decision behind <em>each AI product.</em>", p: "Every case started with a question about what the AI should do, before a line of code.",
     items: [
-      ["Gratefully AI", "Nonprofit · Donor intelligence", "Fix the data first, then add the AI.", "Donor history was scattered across a CRM, gift records, notes and email. We built the data layer before the assistant, so its advice could be trusted.", "assets/img/industries/nonprofit.jpg"],
+      ["Gratefully AI", "Nonprofit · Donor intelligence", "Fix the data first, then add the AI.", "Donor history was scattered across a CRM, gift records, notes and email. We built the data layer before the assistant, so its advice could be trusted.", "assets/img/services/gratefully-data-ai.jpg"],
       ["Revora", "Conversational commerce · AI agents", "An agent that does not repeat itself.", "AI conversations across WhatsApp, Instagram and online stores, built to hold a brand’s voice and remember what the customer already said.", "assets/img/industries/ecommerce.jpg"],
       ["Bloomstack", "ERP · Multi-agent AI", "From “what should the AI do?” to a working system.", "Multi-agent AI for sales, purchasing, inventory and accounting, built on foundations that can grow.", "assets/img/industries/enterprise.jpg"],
     ] },
@@ -1682,7 +1862,7 @@ const aiDev = svcDetail({
 
 /* ================= SOFTWARE DEVELOPMENT ================= */
 const softwareDev = svcDetail({
-  file: "software-development.html", name: "Software Development", title: "Software Development Services",
+  file: "software-development.html", ...SD_EXTRA.sw, name: "Software Development", title: "Software Development Services",
   desc: "Custom software, web apps, SaaS products and MVPs from Inoveys, built on foundations decided up front and led by a Micro-Founder from first call to launch.",
   heroTitle: "Foundation decisions are <em>the expensive ones to redo.</em>",
   lead: "Custom software, SaaS products and MVPs built for how your business works, not only for a launch date. We settle the foundations first, then build what version one actually needs.",
@@ -1738,7 +1918,7 @@ const softwareDev = svcDetail({
 
 /* ================= CLOUD, DATA & DEVOPS ================= */
 const cloudDev = svcDetail({
-  file: "cloud-data-devops.html", name: "Cloud, Data & DevOps", title: "Cloud, Data & DevOps Services",
+  file: "cloud-data-devops.html", ...SD_EXTRA.cloud, name: "Cloud, Data & DevOps", title: "Cloud, Data & DevOps Services",
   desc: "Cloud architecture, DevOps, data engineering, analytics and MLOps from Inoveys: the infrastructure and pipelines that keep a product reliable once real users arrive.",
   heroTitle: "A product isn’t finished <em>until it runs in production.</em>",
   lead: "The infrastructure, data pipelines and release processes that keep a product running once real users arrive, planned alongside the product instead of rebuilt after launch.",
@@ -1778,7 +1958,7 @@ const cloudDev = svcDetail({
     items: [
       ["Cloaked", "Consumer privacy · Backend & AI infrastructure", "Infrastructure ready for a $400M round.", "We worked on Cloaked’s backend and AI infrastructure. We do not claim the work caused the round, only that the infrastructure was ready for what came after it.", "assets/img/pages/tech-server-racks.jpg"],
       ["Bloomstack", "ERP · Multi-agent AI", "Foundations that can grow.", "Sales, purchasing, inventory and accounting data brought together, so multi-agent AI had something reliable to work on.", "assets/img/industries/enterprise.jpg"],
-      ["Gratefully AI", "Nonprofit · Donor intelligence", "Fix the data first, then add the AI.", "Donor history scattered across a CRM, gift records, notes and email, unified into one data layer before any assistant was built.", "assets/img/industries/nonprofit.jpg"],
+      ["Gratefully AI", "Nonprofit · Donor intelligence", "Fix the data first, then add the AI.", "Donor history scattered across a CRM, gift records, notes and email, unified into one data layer before any assistant was built.", "assets/img/services/gratefully-data-ai.jpg"],
     ] },
   faq: { label: "Cloud questions", h2: "Before you <em>move or scale.</em>", items: [
     ["Which cloud should we use?", "The one that fits your compliance needs, your team’s skills and the credits you already have. We work across AWS, Azure and Google Cloud and will tell you honestly if a simpler platform like Vercel is enough."],
@@ -1793,7 +1973,7 @@ const cloudDev = svcDetail({
 
 /* ================= MICRO-FOUNDERS ================= */
 const microFounders = svcDetail({
-  file: "micro-founders.html", name: "Micro-Founders", title: "Hire Micro-Founders",
+  file: "micro-founders.html", ...SD_EXTRA.mf, name: "Micro-Founders", title: "Hire Micro-Founders",
   desc: "Embed a Micro-Founder in your team: an experienced builder who runs their own products, joins your standups and owns outcomes like a co-founder, on a flexible monthly arrangement.",
   heroTitle: "Capacity is easy to add. <em>Judgment is not.</em>",
   lead: "Experienced builders who run their own products join your team and think like product owners from day one. They weigh in on scope when it matters and own outcomes the way the rest of your team does.",
@@ -1848,7 +2028,7 @@ const microFounders = svcDetail({
 
 /* ================= OTHER SERVICES ================= */
 const otherServices = svcDetail({
-  file: "other-services.html", name: "Other Services", title: "Marketing, Sales & Video Services",
+  file: "other-services.html", ...SD_EXTRA.os, plans: false, name: "Other Services", title: "Marketing, Sales & Video Services",
   desc: "Beyond the build: marketing, sales and video editing services from Inoveys to help a new product reach its first customers.",
   heroTitle: "Beyond the build: <em>getting it in front of people.</em>",
   lead: "Marketing, sales support and video editing for the products we build and the founders we work with. Tell us what you need and we will tell you honestly whether we are the right fit.",
