@@ -214,6 +214,10 @@
   };
   var STORE_KEY = "inoveys-chat-v1", RL_KEY = "inoveys-chat-rl";
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* Pages one folder down (e.g. ai-development/*.html) set <html data-root="../">, so knowledge-base links
+     like "contact.html" still resolve from the site root. */
+  var SITE_ROOT = document.documentElement.getAttribute("data-root") || "";
+  function siteHref(h) { return SITE_ROOT && h && !/^(?:[a-z][a-z0-9+.-]*:|#|\/)/i.test(h) ? SITE_ROOT + h : h; }
 
   function store(kind) { try { var s = window[kind]; var k = "__t"; s.setItem(k, k); s.removeItem(k); return s; } catch (e) { return null; } }
   var ss = store("sessionStorage"), ls = store("localStorage");
@@ -307,7 +311,7 @@
 
     var note = el("p", "chat__note");
     note.appendChild(document.createTextNode("Answers come from Inoveys' published information. Need a person? "));
-    var noteLink = el("a", null, "Contact Ayesha"); noteLink.href = C.page || "contact.html";
+    var noteLink = el("a", null, "Contact Ayesha"); noteLink.href = siteHref(C.page || "contact.html");
     note.appendChild(noteLink);
 
     panel.appendChild(head); panel.appendChild(log); panel.appendChild(form); panel.appendChild(note);
@@ -336,7 +340,7 @@
 
     function linkNode(l) {
       var a = el("a", "chat__link", l[0]);
-      a.href = l[1];
+      a.href = siteHref(l[1]);
       if (/^https?:/i.test(l[1])) { a.target = "_blank"; a.rel = "noopener"; }
       return a;
     }
