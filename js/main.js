@@ -53,8 +53,8 @@
   var ticking = false;
   var heroStage = $(".hero__stage");
   var isHome = body.classList.contains("home");
-  // Home and Services keep text still: no split-line or fade-up reveals on headings and copy.
-  var calmText = isHome || body.classList.contains("page--services");
+  // Every page keeps text still: no entrance animation, split-line, word-scrub or fade-up reveals on headings and copy.
+  var calmText = true;
   var lastScrollY = window.scrollY;
   var scrollStopTimer = null;
 
@@ -188,6 +188,18 @@
       });
     }
     syncCounter();
+  }
+
+  // FAQ page: highlight the topic whose group is on screen
+  var faqTopics = $$(".faq-topics a");
+  if (faqTopics.length && "IntersectionObserver" in window) {
+    var topicIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        faqTopics.forEach(function (a) { a.classList.toggle("is-active", a.getAttribute("href") === "#" + en.target.id); });
+      });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    $$(".faq-group").forEach(function (g) { topicIo.observe(g); });
   }
 
   // Services: process timeline fills as you scroll, lighting each phase
@@ -543,7 +555,7 @@
       });
 
       // Word-by-word scrub
-      $$("[data-scrub-words]").forEach(function (el) {
+      if (!calmText) $$("[data-scrub-words]").forEach(function (el) {
         SplitText.create(el, {
           type: "words", autoSplit: true,
           onSplit: function (self) {

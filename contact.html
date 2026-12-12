@@ -197,71 +197,83 @@
   </div>
 
   <main id="top">
-    <!-- ============ PAGE HERO ============ -->
-    <section class="page-hero section--dark" data-theme="dark">
-      <div class="page-hero__media" aria-hidden="true"><img class="page-hero__img" src="assets/img/pages/contact-hero-table-two-chairs.png" alt="" /></div>
-      <div class="page-hero__shade" aria-hidden="true"></div>
-      <div class="page-hero__grid" aria-hidden="true"></div>
-      <div class="container">
-        <nav class="crumbs mono" aria-label="Breadcrumb" data-hero-fade><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Contact</span></nav>
-        <div class="hero__eyebrow" data-hero-fade><span class="sq"></span>Let's talk</div>
-        <h1 class="page-hero__title" data-hero-fade>Great ideas start with <em>one conversation.</em></h1>
-        <div class="page-hero__row">
-          <p class="page-hero__lead" data-hero-fade>We're a young company with an old-fashioned belief: the work should speak for the promise, not the other way around. Whether you're validating an idea, building an AI-native product or scaling something that already works, we'll think it through with you before writing any code.</p>
-          
+    <!-- ============ CONTACT HERO (light) ============ -->
+    <section class="ct-hero" data-theme="light">
+      <div class="ct-hero__bg" aria-hidden="true"><img src="assets/img/pages/contact-white-desk.jpg" alt="" /></div>
+      <div class="container ct-hero__grid">
+        <div class="ct-hero__copy">
+          <nav class="crumbs mono" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Contact</span></nav>
+          <div class="hero__eyebrow"><span class="sq"></span>Let's talk</div>
+          <h1 class="ct-hero__title">Great ideas start with <em>one conversation.</em></h1>
+          <p class="ct-hero__lead">Tell us what you're building, whether it's an idea, an AI-native product or something that already works and needs to scale. We think it through with you before anyone writes code.</p>
+          <div class="ct-ways">
+            <a class="ct-way" href="#message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18.5V7a2.5 2.5 0 0 1 2.5-2.5h11A2.5 2.5 0 0 1 20 7v7a2.5 2.5 0 0 1-2.5 2.5H8z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/></svg><span><b>Send a message</b><small>About two minutes</small></span><svg class="ct-way__go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="ct-way ct-way--ink" href="https://calendly.com/ayesha-inoveys/30min" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span><b>Book a 30-min call</b><small>Pick a time that suits you</small></span><svg class="ct-way__go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="ct-way" href="https://wa.me/923484947699" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9.2 8.6c.2 2.6 2.2 4.8 4.9 5.4l1.1-1.2 1.6.8-.4 1.6c-3.8.2-7.6-3.4-7.6-7.4l1.6-.4.8 1.6z"/></svg><span><b>WhatsApp</b><small>+92 348 4947699</small></span><svg class="ct-way__go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
         </div>
-        
-        
+        <aside class="ct-person" aria-label="Who you'll talk to">
+          <div class="ct-person__photo">
+            <img src="assets/img/pages/the-people-ayesha-maryam.png" alt="Ayesha Maryam, Chief Revenue Officer at Inoveys" />
+            <span class="ct-person__badge mono"><i></i>Reads every message</span>
+          </div>
+          <div class="ct-person__body">
+            <b class="ct-person__name">Ayesha Maryam</b>
+            <span class="ct-person__role">Chief Revenue Officer · your first conversation</span>
+            <div class="ct-reach">
+              <a href="mailto:ayesha@inoveys.com"><span class="ct-reach__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span><span><small>Email</small>ayesha@inoveys.com</span></a>
+              <a href="tel:+923484947699"><span class="ct-reach__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><span><small>Phone / WhatsApp</small>+92 348 4947699</span></a>
+              <a href="https://www.linkedin.com/in/ayeshamaryam/" target="_blank" rel="noopener"><span class="ct-reach__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 8v.01M11.5 16v-3.2a2.2 2.2 0 0 1 4.4 0V16M11.5 10.5V16"/></svg></span><span><small>LinkedIn</small>Message her there, no pitch required</span></a>
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <!-- ============ CONTACT ============ -->
-    <section class="section section--light rounded-top" data-theme="light" id="reach-out">
-      <div class="container contact-grid">
-        <aside class="contact-card" data-reveal>
-          <div class="contact-card__who">
-            <span class="contact-card__avatar"><img src="assets/img/pages/the-people-ayesha-maryam.png" alt="" /><i></i></span>
-            <div><b>Ayesha Maryam</b><span>Chief Revenue Officer</span></div>
+    <!-- ============ WHAT HAPPENS NEXT ============ -->
+    <section class="section section--dark rounded-top ct-next" data-theme="dark" id="reach-out">
+      <div class="container">
+        <div class="section-head--split">
+          <div>
+            <div class="label" data-reveal><span class="label__idx">01</span>What happens next</div>
+            <h2 class="h2">A real reply, <em>not a sales sequence.</em></h2>
           </div>
-          <p>Ayesha reads every message herself. Here's how to reach her directly:</p>
-          <div class="reach">
-            <div class="reach__item">
-              <span class="reach__icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span>
-              <div><small>Email</small><a href="mailto:ayesha@inoveys.com">ayesha@inoveys.com</a></div>
-              <button class="copy-btn" type="button" data-copy="ayesha@inoveys.com"><span class="copy-label">Copy</span></button>
-            </div>
-            <div class="reach__item">
-              <span class="reach__icon"><svg viewBox="0 0 24 24"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>
-              <div><small>Phone / WhatsApp</small><a href="tel:+923484947699">+92 348 4947699</a></div>
-              <button class="copy-btn" type="button" data-copy="+92 348 4947699"><span class="copy-label">Copy</span></button>
-            </div>
-          </div>
-          <div class="contact-card__book">
-            <h3>Rather just pick a time?</h3>
-            <p>Book a 30-minute call straight into Ayesha's calendar. No form, no back-and-forth over email.</p>
-            <a class="btn btn--ink btn--md" href="https://calendly.com/ayesha-inoveys/30min" target="_blank" rel="noopener"><span class="btn__label">Book a call with Ayesha</span><span class="btn__icon"><svg><use href="#i-arrow"/></svg></span></a>
-          </div>
-          <p class="contact-card__li">Prefer LinkedIn? <a href="https://www.linkedin.com/in/ayeshamaryam/" target="_blank" rel="noopener">Drop a message anytime</a>, even if you just want to talk something through. No pitch required.</p>
-        </aside>
+          <p class="body-lg muted">Three simple steps from your first message to a plan you can act on.</p>
+        </div>
+        <ol class="ct-steps3">
+          <li><span class="mono">01</span><h3>You tell us the problem</h3><p>A few lines is enough: who it is for, what is in the way, where you are today.</p></li>
+          <li><span class="mono">02</span><h3>Ayesha replies herself</h3><p>Usually within one business day, with questions rather than a deck.</p></li>
+          <li><span class="mono">03</span><h3>You get a free plan</h3><p>After a short call, a free architecture design: what to build first and what can wait.</p></li>
+        </ol>
+      </div>
+    </section>
 
-        <div class="form-card" data-reveal>
-          <h2>Tell us what you're building.</h2>
-          <p>A few lines is enough. We'll come back with questions, not a sales deck.</p>
+    <section class="section section--light rounded-top ct-main" data-theme="light">
+      <div class="container">
+        <div class="form-card ct-form" id="message">
+          <div class="ct-form__head">
+            <h2>Tell us what you're building.</h2>
+            <p>A few lines is enough. Rough answers are fine.</p>
+          </div>
           <form class="form" data-mailto="ayesha@inoveys.com" data-subject="New project enquiry from inoveys.com" novalidate>
-            <fieldset class="field field--full">
-              <legend>How would you like to work with us?</legend>
-              <div class="chips">
-                <label><input type="radio" name="path" value="build-my-product" data-label="Path" checked /><span>Build my product</span></label>
-                <label><input type="radio" name="path" value="embed-a-micro-founder" data-label="Path" /><span>Embed a micro-founder</span></label>
-                <label><input type="radio" name="path" value="not-sure" data-label="Path" /><span>Not sure yet</span></label>
+            <fieldset class="field field--full ct-part">
+              <legend><span class="ct-part__n mono">01</span>How would you like to work with us?</legend>
+              <div class="ct-opts">
+                <label class="ct-opt"><input type="radio" name="path" value="build-my-product" data-label="Path" checked /><span class="ct-opt__box"><span class="ct-opt__tick" aria-hidden="true"></span><b>Build my product</b><small>A Micro-Founder leads the whole build</small></span></label>
+                <label class="ct-opt"><input type="radio" name="path" value="embed-a-micro-founder" data-label="Path" /><span class="ct-opt__box"><span class="ct-opt__tick" aria-hidden="true"></span><b>Embed a Micro-Founder</b><small>Senior judgement inside your team</small></span></label>
+                <label class="ct-opt"><input type="radio" name="path" value="free-architecture-design" data-label="Path" /><span class="ct-opt__box"><span class="ct-opt__tick" aria-hidden="true"></span><b>Free architecture design</b><small>Know what to build first</small></span></label>
+                <label class="ct-opt"><input type="radio" name="path" value="not-sure" data-label="Path" /><span class="ct-opt__box"><span class="ct-opt__tick" aria-hidden="true"></span><b>Not sure yet</b><small>We will work it out together</small></span></label>
               </div>
             </fieldset>
-            <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" data-label="Name" autocomplete="name" required /></div>
-            <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" data-label="Email" autocomplete="email" required /></div>
+            <p class="ct-part__title field--full"><span class="ct-part__n mono">02</span>About you</p>
+            <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" data-label="Name" autocomplete="name" placeholder="Your name" required /></div>
+            <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" data-label="Email" autocomplete="email" placeholder="you@company.com" required /></div>
+            <div class="field field--full"><label for="c-site">Company website <small>(optional)</small></label><input id="c-site" name="website" type="url" data-label="Website" placeholder="https://" /></div>
+            <p class="ct-part__title field--full"><span class="ct-part__n mono">03</span>The product</p>
             <div class="field field--full"><label for="c-what">What are you building?</label><textarea id="c-what" name="building" data-label="What are you building" placeholder="The problem, who it's for, and where you are today." required></textarea></div>
-            <fieldset class="field field--full">
-              <legend>Budget range <small>(rough is fine)</small></legend>
-              <div class="chips">
+            <fieldset class="field field--full ct-part ct-part--budget">
+              <legend><span class="ct-part__n mono">04</span>Budget range <small>(rough is fine)</small></legend>
+              <div class="ct-seg">
                 <label><input type="radio" name="budget" value="Under $25k" data-label="Budget" /><span>Under $25k</span></label>
                 <label><input type="radio" name="budget" value="$25k–$75k" data-label="Budget" /><span>$25k–$75k</span></label>
                 <label><input type="radio" name="budget" value="$75k–$150k" data-label="Budget" /><span>$75k–$150k</span></label>
@@ -269,9 +281,8 @@
                 <label><input type="radio" name="budget" value="Not sure yet" data-label="Budget" checked /><span>Not sure yet</span></label>
               </div>
             </fieldset>
-            <div class="field field--full"><label for="c-site">Website <small>(optional)</small></label><input id="c-site" name="website" type="url" data-label="Website" placeholder="https://" /></div>
             <div class="form__foot">
-              <p class="form__note">No sales sequence. No auto-reply drip campaign. A real reply, from a real person, usually within one business day.</p>
+              <p class="form__note">No auto-reply drip. A real reply from a real person, usually within one business day.</p>
               <button class="btn btn--lime btn--lg" type="submit"><span class="btn__label">Send to Ayesha</span><span class="btn__icon"><svg><use href="#i-arrow"/></svg></span></button>
             </div>
             <p class="form__sent" hidden>Your email app should open with everything filled in. If it doesn't, email <a href="mailto:ayesha@inoveys.com">ayesha@inoveys.com</a> directly.</p>

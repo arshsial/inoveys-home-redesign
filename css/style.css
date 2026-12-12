@@ -166,7 +166,8 @@ section { position: relative; }
 .btn--lime { --btn-bg: var(--lime); --btn-fg: var(--lime-ink); --btn-icon-bg: var(--lime-ink); --btn-icon-fg: var(--lime); --btn-hover: var(--white); }
 .btn--ink { --btn-bg: var(--ink); --btn-fg: var(--fg-dark); --btn-icon-bg: var(--lime); --btn-icon-fg: var(--lime-ink); --btn-hover: var(--ink-4); }
 .btn--ghost { --btn-fg: var(--fg); --btn-bd: var(--line); --btn-hover: var(--fg); padding: 8px 26px; }
-.btn--ghost .btn__icon { --btn-icon-bg: var(--surface-2); }
+.btn--ghost .btn__icon { --btn-icon-bg: rgba(128, 136, 150, .2); --btn-icon-fg: currentColor; transition: background-color .4s, color .4s; }
+.btn--ghost:hover .btn__icon { --btn-icon-bg: var(--lime); --btn-icon-fg: var(--lime-ink); }
 .btn--ghost:has(.btn__icon) { padding-right: 8px; }
 .btn--ghost:hover { color: var(--bg); border-color: var(--fg); }
 .btn--sm { min-height: 44px; padding-left: 18px; font-size: 14px; }
@@ -175,6 +176,7 @@ section { position: relative; }
 .btn--lg { min-height: 60px; font-size: 16px; padding-left: 28px; }
 .btn--lg .btn__icon { width: 44px; height: 44px; }
 .btn--ghost.btn--lg { padding: 8px 30px; }
+.btn--ghost.btn--lg:has(.btn__icon) { padding-right: 8px; }
 .btn--xl { min-height: 72px; font-size: 18px; padding-left: 34px; }
 .btn--xl .btn__icon { width: 56px; height: 56px; }
 .btn--xl .btn__icon svg { width: 20px; height: 20px; }
