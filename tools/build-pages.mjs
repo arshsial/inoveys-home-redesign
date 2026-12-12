@@ -132,9 +132,9 @@ const subHref = (c, label) => c.dir ? `${c.dir}/${slugify(label)}.html` : pageOr
 
 function header(active) {
   const nav = [["who", "Who We Are"], ["services", "Services"], ["build", "What We Build"], ["how", "How We Work"], ["work", "Our Work"], ["people", "The People"]];
-  const res = [["faqs", "FAQs", "Answers to what founders ask first", '<path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm-.1 4.8c-1.7 0-3.1 1-3.4 2.6a1 1 0 0 0 2 .4c.1-.6.7-1 1.4-1 .9 0 1.5.6 1.5 1.3 0 .5-.2.8-.9 1.3-.9.6-1.6 1.4-1.6 2.6v.2a1 1 0 0 0 2 0V14c0-.4.2-.6.8-1 .9-.6 1.7-1.4 1.7-2.8 0-1.9-1.6-3.4-3.5-3.4zM12 16.2a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5z"/>'],
-               ["blog", "Blog", "Notes on building AI products", '<path fill-rule="evenodd" d="M6 2h7.2c.5 0 1 .2 1.4.6l4.8 4.8c.4.4.6.9.6 1.4V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm2 11a1 1 0 1 0 0 2h8a1 1 0 1 0 0-2H8zm0 4a1 1 0 1 0 0 2h5a1 1 0 1 0 0-2H8zm5-13.2V8a1 1 0 0 0 1 1h4.2L13 3.8z"/>'],
-               ["careers", "Careers", "Join a senior, founder-led team", '<path fill-rule="evenodd" d="M9 3h6a2 2 0 0 1 2 2v1h3a2 2 0 0 1 2 2v3a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a2 2 0 0 1 2-2h3V5a2 2 0 0 1 2-2zm0 2v1h6V5H9z"/><path d="M2 14.6c0-.3.3-.6.6-.6H10v.8c0 .7.5 1.2 1.2 1.2h1.6c.7 0 1.2-.5 1.2-1.2V14h7.4c.3 0 .6.3.6.6V19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4.4z"/>']];
+  const res = [["faqs", "FAQs", "Answers to what founders ask first", '<path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm-.1 4.8c-1.7 0-3.1 1-3.4 2.6a1 1 0 0 0 2 .4c.1-.6.7-1 1.4-1 .9 0 1.5.6 1.5 1.3 0 .5-.2.8-.9 1.3-.9.6-1.6 1.4-1.6 2.6v.2a1 1 0 0 0 2 0V14c0-.4.2-.6.8-1 .9-.6 1.7-1.4 1.7-2.8 0-1.9-1.6-3.4-3.5-3.4zM12 16.2a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5z"/>', "assets/img/pages/faq-explaining.jpg"],
+               ["blog", "Blog", "Notes on building AI products", '<path fill-rule="evenodd" d="M6 2h7.2c.5 0 1 .2 1.4.6l4.8 4.8c.4.4.6.9.6 1.4V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm2 11a1 1 0 1 0 0 2h8a1 1 0 1 0 0-2H8zm0 4a1 1 0 1 0 0 2h5a1 1 0 1 0 0-2H8zm5-13.2V8a1 1 0 0 0 1 1h4.2L13 3.8z"/>', "assets/img/pages/blog-writing.jpg"],
+               ["careers", "Careers", "Join a senior, founder-led team", '<path fill-rule="evenodd" d="M9 3h6a2 2 0 0 1 2 2v1h3a2 2 0 0 1 2 2v3a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a2 2 0 0 1 2-2h3V5a2 2 0 0 1 2-2zm0 2v1h6V5H9z"/><path d="M2 14.6c0-.3.3-.6.6-.6H10v.8c0 .7.5 1.2 1.2 1.2h1.6c.7 0 1.2-.5 1.2-1.2V14h7.4c.3 0 .6.3.6.6V19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4.4z"/>', "assets/img/pages/tech-team-office.jpg"]];
   const isRes = ["faqs", "blog", "careers"].includes(active);
   const cur = (k) => (k === active ? ' is-active" aria-current="page' : "");
   return `  <!-- Header -->
@@ -175,17 +175,35 @@ ${MEGA_TECH.map((t) => `                  <li>${t}</li>`).join("\n")}
           </div>
         </div>
 ${nav.filter(([k]) => k !== "who" && k !== "services").map(([k, t]) => `        <a class="nav__link${cur(k)}" href="${P[k]}"><span data-text="${t}">${t}</span></a>`).join("\n")}
-        <div class="nav__drop" data-dropdown>
+        <div class="nav__drop nav__drop--mega nav__drop--res" data-dropdown>
           <button class="nav__link nav__drop-btn${isRes ? " is-active" : ""}" type="button" aria-expanded="false" aria-controls="nav-resources" aria-haspopup="true">
             <span data-text="Resources">Resources</span>
             <svg class="nav__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
-          <div class="nav__menu" id="nav-resources">
-${res.map(([k, t, d, icon]) => `            <a class="nav__menu-item" href="${P[k]}"${k === active ? ' aria-current="page"' : ""}>
-              <span class="nav__menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24">${icon}</svg></span>
-              <span class="nav__menu-text"><b>${t}</b><small>${d}</small></span>
-              <svg class="nav__menu-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
-            </a>`).join("\n")}
+          <div class="nav__menu mega mega--res" id="nav-resources">
+            <div class="mega__wrap mega__wrap--res container">
+              <div class="res-intro">
+                <p class="mega__eyebrow">Resources</p>
+                <p class="res-intro__title">Everything founders ask us, written down.</p>
+                <p class="res-intro__text">Straight answers, build notes from real projects, and open roles on a senior team.</p>
+              </div>
+              <div class="res-cards">
+${res.map(([k, t, d, icon, img]) => `                <a class="res-card" href="${P[k]}"${k === active ? ' aria-current="page"' : ""}>
+                  <span class="res-card__media"><img src="${img}" alt="" loading="lazy" decoding="async"></span>
+                  <span class="res-card__body"><b>${t} <svg aria-hidden="true"><use href="#i-arrow"/></svg></b><small>${d}</small></span>
+                </a>`).join("\n")}
+              </div>
+              <aside class="mega__aside">
+                <p class="mega__aside-title">Also useful</p>
+                <ul class="res-links">
+                  <li><a href="${P.work}">Our Work</a></li>
+                  <li><a href="${P.how}">How We Work</a></li>
+                  <li><a href="${P.people}">The People</a></li>
+                  <li><a href="${P.contact}">Contact</a></li>
+                </ul>
+                <a class="mega__cta" href="${CALENDLY}"><small>Have a question we missed?</small><b>Book a free 30-minute call</b><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              </aside>
+            </div>
           </div>
         </div>
       </nav>
