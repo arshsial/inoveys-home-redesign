@@ -21,7 +21,7 @@
 // ------------------------------------------------------------
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const P = {
@@ -61,7 +61,7 @@ const btn = (label, href, cls = "btn--lime btn--lg") => `<a class="btn ${cls}" h
 const linkArrow = (label, href) => `<a class="link-arrow" href="${href}">${label} <svg><use href="#i-arrow"/></svg></a>`;
 const label = (idx, text) => `<div class="label" data-reveal>${idx ? `<span class="label__idx">${idx}</span>` : ""}${text}</div>`;
 const n2 = (n) => String(n).padStart(2, "0");
-const FAQ_SOURCES = []; // filled by svcDetail / subDetail, read by the FAQ page
+const FAQ_SOURCES = []; // filled by svcDetail and docPage, read by the FAQ page
 
 /* ---------------- shared chrome ---------------- */
 
@@ -72,10 +72,10 @@ const SERVICE_MENU = [
   { id: "ai-development", dir: "ai-development", title: "AI Development", short: "Intelligent agents, LLM applications and AI-powered automation.", href: "services.html#ai",
     icon: '<path fill-rule="evenodd" d="M9 2.5a1 1 0 0 1 1 1V5h4V3.5a1 1 0 1 1 2 0V5h1a2 2 0 0 1 2 2v1h1.5a1 1 0 1 1 0 2H19v4h1.5a1 1 0 1 1 0 2H19v1a2 2 0 0 1-2 2h-1v1.5a1 1 0 1 1-2 0V19h-4v1.5a1 1 0 1 1-2 0V19H7a2 2 0 0 1-2-2v-1H3.5a1 1 0 1 1 0-2H5v-4H3.5a1 1 0 1 1 0-2H5V7a2 2 0 0 1 2-2h1V3.5a1 1 0 0 1 1-1zM9.5 9.5v5h5v-5h-5z"/>',
     subs: ["AI Agent Development", "Generative AI & LLM Development", "RAG & Knowledge Systems", "AI Chatbot Development", "Voice AI & Conversational AI", "AI Workflow Automation", "Document AI & OCR", "Computer Vision & Machine Learning"] },
-  { id: "software-development", title: "Software Development", short: "Custom, scalable software built around real business needs.", href: "services.html#web",
+  { id: "software-development", dir: "software-development", title: "Software Development", short: "Custom, scalable software built around real business needs.", href: "services.html#web",
     icon: '<path fill-rule="evenodd" d="M3 6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6zm2 3v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9H5z"/><path d="M10.3 11.3a1 1 0 0 1 0 1.4L9 14l1.3 1.3a1 1 0 1 1-1.4 1.4l-2-2a1 1 0 0 1 0-1.4l2-2a1 1 0 0 1 1.4 0zm3.4 0a1 1 0 0 1 1.4 0l2 2a1 1 0 0 1 0 1.4l-2 2a1 1 0 1 1-1.4-1.4L15 14l-1.3-1.3a1 1 0 0 1 0-1.4z"/>',
     subs: ["Custom Software Development", "Web Application Development", "SaaS Product Development", "MVP Development", "Frontend Development", "Backend & API Development", "Third-Party API Integrations", "Software Modernization"] },
-  { id: "cloud-data-devops", title: "Cloud, Data & DevOps", short: "Reliable infrastructure, data pipelines and production-ready systems.", href: "services.html#cloud",
+  { id: "cloud-data-devops", dir: "cloud-data-devops", title: "Cloud, Data & DevOps", short: "Reliable infrastructure, data pipelines and production-ready systems.", href: "services.html#cloud",
     icon: '<path d="M12.5 4a6.5 6.5 0 0 1 6.2 4.6A5.5 5.5 0 0 1 17.5 20H7A6 6 0 0 1 5.9 8.1 6.5 6.5 0 0 1 12.5 4z"/>',
     subs: ["Cloud Architecture & Deployment", "DevOps & CI/CD", "AWS, Azure & GCP Solutions", "Data Engineering & ETL", "Data Analytics & BI", "MLOps & LLMOps", "Kubernetes & Containerization", "Cloud Security & Monitoring"] },
   { id: "micro-founders", title: "Micro-Founders", short: "A senior engineer or AI expert embedded in your team.", href: "how-we-work.html#models",
@@ -128,7 +128,20 @@ const slugify = (t) => t.toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]
 const pageOr = (file, fallback) => (fs.existsSync(path.join(ROOT, file)) ? file : fallback);
 const catPage = (c) => (c.id === "others" ? "other-services.html" : c.id + ".html");
 const catHref = (c) => pageOr(catPage(c), c.href);
-const subHref = (c, label) => c.dir ? `${c.dir}/${slugify(label)}.html` : pageOr(slugify(label) + ".html", fs.existsSync(path.join(ROOT, catPage(c))) ? catPage(c) + "#" + slugify(label) : c.href);
+/* sub-service file names follow the content docs' URL slugs (inoveys.com/services/<dir>/<slug>/) */
+const SUB_SLUG = {
+  "Generative AI & LLM Development": "generative-ai-llm-development", "RAG & Knowledge Systems": "rag-knowledge-systems",
+  "Voice AI & Conversational AI": "voice-ai-conversational-ai", "Document AI & OCR": "document-ai-ocr",
+  "Computer Vision & Machine Learning": "computer-vision-machine-learning",
+  "SaaS Product Development": "saas-development", "Frontend Development": "frontend", "Backend & API Development": "backend-api",
+  "Third-Party API Integrations": "api-integrations",
+  "Cloud Architecture & Deployment": "cloud-architecture", "DevOps & CI/CD": "devops-cicd", "AWS, Azure & GCP Solutions": "aws-azure-gcp",
+  "Data Engineering & ETL": "data-engineering", "Data Analytics & BI": "analytics-bi", "MLOps & LLMOps": "mlops-llmops",
+  "Kubernetes & Containerization": "kubernetes", "Cloud Security & Monitoring": "cloud-security",
+};
+const subSlug = (label) => SUB_SLUG[label] || slugify(label);
+const hasDoc = (c, label) => fs.existsSync(path.join(ROOT, "tools/content", c.dir, subSlug(label) + ".mjs"));
+const subHref = (c, label) => c.dir && hasDoc(c, label) ? `${c.dir}/${subSlug(label)}.html` : pageOr(slugify(label) + ".html", fs.existsSync(path.join(ROOT, catPage(c))) ? catPage(c) + "#" + slugify(label) : c.href);
 
 function header(active) {
   const nav = [["who", "Who We Are"], ["services", "Services"], ["build", "What We Build"], ["how", "How We Work"], ["work", "Our Work"], ["people", "The People"]];
@@ -1502,7 +1515,7 @@ function homeSymbols(ids) {
 const pad2 = (n) => String(n).padStart(2, "0");
 const initials = (n) => n.replace(/[^A-Za-z0-9 ]/g, "").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
 
-/* ---------- service-page sections shared by svcDetail (main services) and subDetail (sub-services) ---------- */
+/* ---------- service-page sections shared by svcDetail (main services) and docPage (doc pages) ---------- */
 function sdHero(c, crumbs, eyebrow, target) {
   return `    <!-- ============ PAGE HERO ============ -->
     <section class="page-hero sd-hero section--dark" data-theme="dark">
@@ -1519,7 +1532,7 @@ function sdHero(c, crumbs, eyebrow, target) {
           <div class="page-hero__meta mono">${c.meta}</div>
         </div>
         <aside class="sd-form-card" aria-labelledby="sd-form-title">
-          <span class="sd-form-card__kicker mono"><i></i>Free · No obligation</span>
+          <span class="sd-form-card__kicker mono"><i></i>${c.formKicker || "Free · No obligation"}</span>
           <h2 id="sd-form-title">${c.heroCta || "Get a free architecture design"}</h2>
           <form class="sd-form" data-mailto="${EMAIL}" data-subject="${amp(c.name)} enquiry from inoveys.com" novalidate>
             <input type="hidden" name="service" data-label="Service" value="${amp(c.name)}" />
@@ -1529,7 +1542,7 @@ function sdHero(c, crumbs, eyebrow, target) {
             <button class="btn btn--lime btn--lg sd-form__btn" type="submit"><span class="btn__label">Send to Ayesha</span>${ARROW}</button>
             <p class="form__sent" hidden>Your email app should open with everything filled in. If it doesn’t, email <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
           </form>
-          <p class="sd-form-card__note">A real reply from a real person, usually within one business day. NDA on request.</p>
+          <p class="sd-form-card__note">${c.formNote || "A real reply from a real person, usually within one business day. NDA on request."}</p>
         </aside>
       </div>
     </section>
@@ -1548,7 +1561,7 @@ function sdProcess(c, idx) {
           </div>
           <p class="body-lg muted">${c.proc.p}</p>
         </div>
-        <ol class="tl" data-tl>
+${c.proc.lead || ""}        <ol class="tl" data-tl>
           <span class="tl__track" aria-hidden="true"><span class="tl__fill"></span></span>
 ${c.proc.steps.map(([t, w, d, o], i) => `          <li class="tl__step">
             <span class="tl__dot" aria-hidden="true"></span>
@@ -1649,11 +1662,11 @@ ${c.book.steps.map(([b, t], i) => `            <li><span class="mono">${pad2(i +
             <span class="book__via mono">Google Meet or Zoom</span>
           </div>
           <h3>${c.book.card}</h3>
-          <p class="book__who"><span class="book__avatar" aria-hidden="true"><img src="assets/img/pages/ayesha-avatar.jpg" alt="" width="44" height="44" loading="lazy" /></span><span><b>Ayesha Maryam</b>Chief Revenue Officer. Replies to every message herself.</span></p>
+          <p class="book__who"><span class="book__avatar" aria-hidden="true"><img src="assets/img/pages/ayesha-avatar.jpg" alt="" width="44" height="44" loading="lazy" /></span><span><b>Ayesha Maryam</b>${c.book.who || "Chief Revenue Officer. Replies to every message herself."}</span></p>
           <ul class="book__list">
 ${(c.book.list || ["NDA signed before details, if you need one", "A Micro-Founder joins, not a sales rep", "No obligation to build with us"]).map((x) => `            <li><svg aria-hidden="true"><use href="#i-check"/></svg>${x}</li>`).join("\n")}
           </ul>
-          <a class="btn btn--lime btn--lg book__btn" href="${CALENDLY}" target="_blank" rel="noopener"><span class="btn__label">Pick a time</span>${ARROW}</a>
+          <a class="btn btn--lime btn--lg book__btn" href="${CALENDLY}" target="_blank" rel="noopener"><span class="btn__label">${c.book.btn || "Pick a time"}</span>${ARROW}</a>
           <div class="book__alt">
             <a href="mailto:${EMAIL}">${EMAIL}</a>
             <a href="tel:${PHONE_TEL}">${PHONE}</a>
@@ -1708,7 +1721,7 @@ ${c.chal.items.map(([t, d], i) => `              <li><span class="sd-chal__n mon
         </div>
         <div class="ai-grid${svcCount === 3 ? " ai-grid--3" : ""}">
 ${c.services.map((s, i) => {
-  const more = c.subDir ? `${c.subDir}/${slugify(s.t)}.html` : pageOr(slugify(s.t) + ".html", "");
+  const more = c.subDir ? `${c.subDir}/${subSlug(s.t)}.html` : pageOr(slugify(s.t) + ".html", "");
   return `          <article class="ai-card" id="${slugify(s.t)}">
             <header class="ai-card__head">
               <span class="ai-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24">${s.icon}</svg></span>
@@ -1885,54 +1898,6 @@ const IC = {
 /* Per-page content for the Cubix-style sections: challenges, benefits, banner, pill. */
 const SIMG = (n) => `assets/img/services/${n}.jpg`;
 const SD_EXTRA = {
-  ai: {
-    chal: { img: SIMG("ai-robot"), stat: ["+47%", "patient satisfaction on an AI-assisted EMR we redesigned"],
-      h2: "Most AI projects fail on the decision, <em>not the model.</em>",
-      items: [["AI added where rules would do", "Features that cost more to run and explain than the simple logic they replaced."],
-        ["Answers nobody can trust", "Models reading messy, scattered data, so every reply has to be checked by hand."],
-        ["Demos that never reach production", "Prototypes that impress in a meeting but have no evaluation, guardrails or monitoring."]] },
-    pill: "Have an <span>AI</span> idea? Let’s decide where it fits before anyone builds it.",
-    ben: { h2: "What AI done properly <em>changes for you.</em>", p: "The point is not to have AI. It is what your team and your customers get from it.",
-      items: [["flow", "Less manual work", "Repetitive reading, sorting and updating handled by agents your team can supervise."],
-        ["chat", "Faster answers for customers", "Support and sales questions resolved in seconds, with a person one click away."],
-        ["chart", "Decisions backed by your data", "Answers grounded in your own documents and records, with sources shown."],
-        ["gauge", "Costs you can predict", "Model choice, caching and limits planned up front, so the bill does not surprise you."],
-        ["shield", "Risks kept in check", "Guardrails, logging and human review built in before anything reaches users."],
-        ["refresh", "Models you can swap", "Built so a better or cheaper model can replace today’s without a rewrite."]] },
-    banner: { img: SIMG("ai-team-screen"), h2: "Not sure where AI fits? <em>Ask a Micro-Founder.</em>", p: "Bring the idea as it is today. In one call we will tell you where AI helps, where it does not, and what it would take." },
-  },
-  sw: {
-    chal: { img: IMG.processBoard, stat: ["2 months → 2 weeks", "time to hire after we rebuilt a hiring platform"],
-      h2: "Most rebuilds start with a foundation <em>nobody chose on purpose.</em>",
-      items: [["Legacy systems that slow every change", "Old code nobody wants to touch, so every new feature takes longer than the last."],
-        ["Disconnected tools and spreadsheets", "Data copied between systems by hand, with errors that surface at the worst time."],
-        ["Products that do not scale", "Auth, billing and data models that worked for ten users and buckle at ten thousand."]] },
-    pill: "Have a <span>software</span> idea? Let’s decide what version one needs.",
-    ben: { h2: "Software built for <em>how you actually work.</em>", p: "What changes when software is shaped around your business instead of the other way round.",
-      items: [["blocks", "Work that fits your process", "Built around your rules and workflows, not the limits of an off-the-shelf tool."],
-        ["plug", "Connected systems", "Payments, CRM, ERP and messaging talking to each other, without copy and paste."],
-        ["layers", "Room to scale", "Foundations ready for more users, features and teams without a rebuild."],
-        ["gauge", "Lower running costs", "Fewer overlapping tools and less manual work to keep things moving."],
-        ["shield", "Security built in", "Roles, audit trails and data protection designed in from the first sprint."],
-        ["target", "Code you fully own", "Your repository from day one and full IP on hand-over. No lock-in."]] },
-    banner: { img: SIMG("sw-developers"), h2: "Have a product in mind? <em>Let’s scope version one.</em>", p: "Tell us what you are building or fixing. We will tell you what belongs in version one and what can wait." },
-  },
-  cloud: {
-    chal: { img: SIMG("cloud-rack"), stat: ["$400M", "round closed by a client whose backend and AI infrastructure we worked on"],
-      h2: "Outages and surprise bills trace back to <em>infrastructure nobody designed.</em>",
-      items: [["Releases that break things", "Manual deploys and missing tests, so every release is a risk and a late night."],
-        ["Cloud bills that keep growing", "Oversized servers and idle resources nobody remembers turning on."],
-        ["Data nobody trusts", "Three versions of the same number, and no single place to answer a simple question."]] },
-    pill: "Something keeps <span>breaking</span> in production? Let’s find out why.",
-    ben: { h2: "Infrastructure that <em>stays out of the way.</em>", p: "What a well-run platform gives your team: more time on the product, less time firefighting.",
-      items: [["pipeline", "Boring, frequent releases", "Automated pipelines so shipping becomes a non-event, several times a week."],
-        ["server", "Uptime you can promise", "Redundancy, health checks and alerts designed in, not added after an outage."],
-        ["gauge", "Predictable spend", "Right-sized resources and monthly cost reviews, with no surprise invoices."],
-        ["db", "One source of truth", "Clean pipelines and a warehouse your reports and dashboards agree on."],
-        ["shield", "Security reviews ready", "Access control, secrets and audit trails in place before anyone asks."],
-        ["spark", "Ready for AI", "Clean, connected data that AI features can actually use."]] },
-    banner: { img: SIMG("cloud-datacenter"), h2: "Planning a launch or a migration? <em>Plan the infrastructure first.</em>", p: "Tell us what runs today and what keeps breaking. You get a target setup with cost and uptime estimates." },
-  },
   mf: {
     chal: { img: SIMG("mf-team"), stat: ["1", "project at a time for every Micro-Founder"],
       h2: "Hiring adds capacity. <em>It rarely adds judgment.</em>",
@@ -1966,177 +1931,6 @@ const SD_EXTRA = {
     banner: { img: SIMG("os-video"), h2: "Launching something new? <em>Let’s get it seen.</em>", p: "Tell us about the product and the launch date. We will tell you honestly what would help." },
   },
 };
-
-const BOOK_STEPS = [["You describe the problem", "Users, constraints and what success looks like."], ["We think it through with you", "What to build first, what can wait, what it takes."], ["You get a free architecture design", "Within a few days, before any code is written."]];
-
-/* ================= AI DEVELOPMENT ================= */
-const aiDev = svcDetail({
-  file: "ai-development.html", subDir: "ai-development", ...SD_EXTRA.ai, name: "AI Development", title: "AI Development Services",
-  desc: "AI development services from Inoveys: AI agents, LLM apps, RAG, chatbots, voice AI, workflow automation, document AI and computer vision, led by a Micro-Founder who decides where AI fits before building it.",
-  heroTitle: "AI where it earns its place, <em>not where it’s fashionable.</em>",
-  lead: "Agents, LLM features, intelligent search and automation, designed together with the data they draw from and the guardrails that keep them honest.",
-  image: IMG.roadFork, heroCta2: "See AI services",
-  meta: `<span><b>8</b> AI services</span><span><b>1</b> Micro-Founder lead</span><span><b>Evals</b> before launch</span><span><b>100%</b> code ownership</span>`,
-  points: ["Decide where AI fits", "Data and guardrails first", "Measured, not guessed"],
-  introLead: "Most AI projects fail on the decision, not the model. We work out where AI <em>makes your product better</em>, and where it only makes it more complicated.",
-  introText: "Your Micro-Founder maps the jobs in your product, checks the data behind each one and prototypes the AI against real examples before anything is built at scale. The AI layer, the data it reads and the limits it works within are designed as one system, so what ships is accurate, affordable to run and easy to explain to your users and your board.",
-  svcH2: "Eight AI services, <em>one way of deciding.</em>",
-  svcP: "Each one starts with the same question: what should the AI do, and what should it never do? Pick the one closest to your idea, or bring the idea and we will tell you which fits.",
-  services: [
-    { t: "AI Agent Development", icon: IC.agent, text: "Agents that plan a task, call your tools and APIs, and finish the job, with a person approving the steps that matter.", uses: ["Sales and support agents", "Multi-step back-office tasks", "Agents inside your CRM or ERP"], tags: ["LangGraph", "MCP", "Tool calling"] },
-    { t: "Generative AI & LLM Development", icon: IC.spark, text: "LLM features built into your product: drafting, summarising, classifying and reasoning, with prompts, versions and costs under control.", uses: ["Copilots inside your app", "Content and report generation", "Fine-tuning where it pays off"], tags: ["OpenAI", "Claude", "Gemini"] },
-    { t: "RAG & Knowledge Systems", icon: IC.doc, text: "Answers grounded in your own documents, policies and data, with sources shown so your team can check every reply.", uses: ["Internal knowledge assistants", "Search across docs and tickets", "Policy and compliance Q&A"], tags: ["Vector DBs", "pgvector", "Citations"] },
-    { t: "AI Chatbot Development", icon: IC.chat, text: "Support and sales bots that resolve the question instead of deflecting it, and hand over to a person with the full context.", uses: ["Website and in-app support", "WhatsApp and Instagram sales", "Lead qualification"], tags: ["WhatsApp API", "Handover", "Analytics"] },
-    { t: "Voice AI & Conversational AI", icon: IC.mic, text: "Voice agents that answer calls, book appointments and follow up, with natural turn-taking and a clean path to a human.", uses: ["Inbound call handling", "Booking and reminders", "Outbound follow-ups"], tags: ["LiveKit", "Speech-to-text", "Telephony"] },
-    { t: "AI Workflow Automation", icon: IC.flow, text: "Repetitive back-office work handled end to end: reading inputs, deciding the next step and updating the systems you already use.", uses: ["Invoice and order processing", "Email triage and routing", "Reporting that writes itself"], tags: ["Temporal", "n8n", "Webhooks"] },
-    { t: "Document AI & OCR", icon: IC.scan, text: "Extract, classify and verify data from invoices, IDs, contracts and forms, with confidence scores and review queues.", uses: ["KYC and onboarding checks", "Invoice and receipt capture", "Contract clause extraction"], tags: ["OCR", "Vision LLMs", "Review queue"] },
-    { t: "Computer Vision & Machine Learning", icon: IC.eye, text: "Image, video and predictive models trained on your data and run in production, monitored so accuracy does not quietly drift.", uses: ["Visual inspection and counting", "Forecasting and scoring", "Recommendation engines"], tags: ["PyTorch", "scikit-learn", "MLOps"] },
-  ],
-  proc: { label: "How we build AI", h2: "Prove it on your data, <em>then build it.</em>",
-    p: "Five steps on every AI engagement. The first two often change the plan, and that is the point: it is cheaper to change a plan than a model in production.",
-    steps: [
-      ["Map", "Week 1", "We list the jobs in your product and mark where AI helps, where rules are enough and where it adds risk.", "AI opportunity map"],
-      ["Data", "Week 1–2", "We check the data each AI feature would draw from. If it is not ready, fixing it comes first.", "Data readiness check"],
-      ["Prototype & evaluate", "Week 2–4", "A working prototype is tested against real examples you give us, so quality is a number, not a feeling.", "Evaluation set + score"],
-      ["Build with guardrails", "Sprints", "The AI layer, its data and its limits are built as one system, with logging and a human in the loop.", "Production AI feature"],
-      ["Monitor & improve", "Ongoing", "We track answers, cost and drift after launch and improve the model, prompts and data together.", "Monthly quality report"],
-    ] },
-  stack: { h2: "The AI stack follows <em>the problem.</em>", p: "We pick models and tools for what each feature needs: accuracy, speed, cost and where your data is allowed to go. These are the ones we reach for most.",
-    groups: [
-      ["Models", [["t-openai", "OpenAI", "#412991"], ["t-claude", "Claude", "#D97757"], ["t-gemini", "Gemini", "#4285F4"], ["t-huggingface", "Open-source models", "#FF9D00"]]],
-      ["Agents and orchestration", [["t-langchain", "LangChain", "#1C3C3C"], ["t-langgraph", "LangGraph", "#1C3C3C"], ["t-mcp", "Model Context Protocol", "#191919"], ["t-agent", "AI agents", "#557000"], ["t-temporal", "Temporal", "#141414"]]],
-      ["Retrieval and data", [["t-rag", "RAG pipelines", "#6366F1"], ["t-vector", "Vector databases", "#0EA5E9"], ["t-postgresql", "PostgreSQL + pgvector", "#4169E1"], ["t-elasticsearch", "Elasticsearch", "#005571"], ["t-supabase", "Supabase", "#3ECF8E"]]],
-      ["Machine learning and voice", [["t-pytorch", "PyTorch", "#EE4C2C"], ["t-tensorflow", "TensorFlow", "#FF6F00"], ["t-scikitlearn", "scikit-learn", "#F7931E"], ["t-livekit", "LiveKit", "#1F1F1F"]]],
-      ["Shipping it", [["t-python", "Python", "#3776AB"], ["t-nodedotjs", "Node.js", "#5FA04E"], ["t-docker", "Docker", "#2496ED"], ["t-amazonwebservices", "AWS", "#232F3E"], ["t-googlecloud", "Google Cloud", "#4285F4"]]],
-    ] },
-  work: { label: "AI we have shipped", h2: "The decision behind <em>each AI product.</em>", p: "Every case started with a question about what the AI should do, before a line of code.",
-    items: [
-      ["Gratefully AI", "Nonprofit · Donor intelligence", "Fix the data first, then add the AI.", "Donor history was scattered across a CRM, gift records, notes and email. We built the data layer before the assistant, so its advice could be trusted.", "assets/img/services/gratefully-data-ai.jpg"],
-      ["Revora", "Conversational commerce · AI agents", "An agent that does not repeat itself.", "AI conversations across WhatsApp, Instagram and online stores, built to hold a brand’s voice and remember what the customer already said.", "assets/img/industries/ecommerce.jpg"],
-      ["Bloomstack", "ERP · Multi-agent AI", "From “what should the AI do?” to a working system.", "Multi-agent AI for sales, purchasing, inventory and accounting, built on foundations that can grow.", "assets/img/industries/enterprise.jpg"],
-    ] },
-  faq: { label: "AI questions", h2: "Before you <em>build with AI.</em>", items: [
-    ["How do you decide if my product needs AI at all?", "We start with the job, not the model. In the free architecture design we go through what your users need done and mark each part: AI helps here, simple rules are enough there, AI adds risk here. Sometimes the honest answer is less AI than you planned."],
-    ["Which models do you use?", "OpenAI, Claude, Gemini or an open-source model, chosen per task by quality, cost, speed and privacy. We build so the model can be swapped later without rewriting your product."],
-    ["Is our data safe?", "An NDA is signed before any real conversation. Your data stays in your own cloud where possible, is never used to train public models, and access is limited to the people who need it."],
-    ["How do we know the AI works before launch?", "We build an evaluation set from real examples you give us and score every version against it. Guardrails, logging and a human review step go in before anything reaches your users."],
-    ["How long does an AI project take and what does it cost?", "A first working AI feature usually takes 4 to 12 weeks. After the free architecture design you get a fixed scope and estimate. The quote is the price, with no hidden charges."],
-  ] },
-  book: { h2: "Talk through your AI idea <em>with a Micro-Founder.</em>", p: "A free 30-minute call. Bring the idea as you understand it today. You leave knowing where AI fits, what to build first and roughly what it takes.",
-    steps: [["You describe the problem", "Users, data and what success looks like."], ["We map where AI fits", "And where simple rules would do the job better."], ["You get a free architecture design", "Within a few days, before any code is written."]],
-    card: "Book an AI discovery call" },
-});
-
-/* ================= SOFTWARE DEVELOPMENT ================= */
-const softwareDev = svcDetail({
-  file: "software-development.html", ...SD_EXTRA.sw, name: "Software Development", title: "Software Development Services",
-  desc: "Custom software, web apps, SaaS products and MVPs from Inoveys, built on foundations decided up front and led by a Micro-Founder from first call to launch.",
-  heroTitle: "Foundation decisions are <em>the expensive ones to redo.</em>",
-  lead: "Custom software, SaaS products and MVPs built for how your business works, not only for a launch date. We settle the foundations first, then build what version one actually needs.",
-  image: IMG.whoHero, heroCta2: "See software services",
-  meta: `<span><b>8</b> software services</span><span><b>2-week</b> sprint demos</span><span><b>1</b> Micro-Founder lead</span><span><b>100%</b> code ownership</span>`,
-  points: ["Foundations before features", "Version one, scoped on purpose", "Built to be handed over"],
-  introLead: "Most rebuilds start with a foundation nobody chose on purpose. We decide <em>infrastructure, auth, billing and data</em> before the first screen is built.",
-  introText: "Your Micro-Founder works out what the product has to do for its first real users, what can leave version one on purpose and which early decisions would be expensive to change later. For products that already exist, we map what is load-bearing before touching any code. You see working software every two weeks, and you own all of it.",
-  svcH2: "Eight ways we build software, <em>one set of foundations.</em>",
-  svcP: "From a first MVP to a ten-year-old system that needs a new life. Pick the one closest to where your product is today, or tell us and we will point you to it.",
-  services: [
-    { t: "Custom Software Development", icon: IC.blocks, text: "Software shaped around how your business actually runs, instead of bending your process to fit an off-the-shelf tool.", uses: ["Internal tools and portals", "Operations and workflow systems", "Replacing spreadsheet processes"], tags: ["TypeScript", "Python", "PostgreSQL"] },
-    { t: "Web Application Development", icon: IC.browser, text: "Fast, secure web applications, from customer portals to full platforms, with roles, permissions and admin built in.", uses: ["Customer and partner portals", "Marketplaces and booking apps", "Dashboards and admin panels"], tags: ["React", "Next.js", "Node.js"] },
-    { t: "SaaS Product Development", icon: IC.layers, text: "Multi-tenant products with sign-up, billing, roles and usage limits designed in from day one, not bolted on at scale.", uses: ["B2B SaaS platforms", "Subscription billing and plans", "Team accounts and permissions"], tags: ["Stripe", "Multi-tenant", "RBAC"] },
-    { t: "MVP Development", icon: IC.rocket, text: "A launchable first version scoped to test the real idea, with the foundations ready for what comes after it works.", uses: ["Investor-ready first versions", "Pilot products for early customers", "Validating a new product line"], tags: ["Scoping", "Next.js", "Supabase"] },
-    { t: "Frontend Development", icon: IC.screen, text: "Interfaces that feel instant and stay consistent, built from a design system your team can keep extending.", uses: ["Design systems and components", "Complex forms and data tables", "Performance and accessibility fixes"], tags: ["React", "Tailwind", "TypeScript"] },
-    { t: "Backend & API Development", icon: IC.server, text: "Secure APIs, business logic and data models that hold up as users, features and integrations grow.", uses: ["REST and GraphQL APIs", "Auth, roles and audit trails", "Background jobs and queues"], tags: ["Node.js", "Python", "GraphQL"] },
-    { t: "Third-Party API Integrations", icon: IC.plug, text: "Payments, CRMs, ERPs and messaging wired into one system, with retries and monitoring so data does not quietly go missing.", uses: ["Payment and billing providers", "CRM and ERP sync", "Email, SMS and WhatsApp"], tags: ["Webhooks", "REST", "OAuth"] },
-    { t: "Software Modernization", icon: IC.refresh, text: "Legacy systems moved to a modern, AI-ready stack in steps, without stopping the business that depends on them.", uses: ["Codebase audits and rescue", "Monolith to modular services", "Database and hosting migration"], tags: ["Audit", "Refactor", "Migration"] },
-  ],
-  proc: { label: "How we build software", h2: "Decide the foundations, <em>then ship in sprints.</em>",
-    p: "The same five phases on every software engagement, so you always know where you are, what comes next and what you will have in hand.",
-    steps: [
-      ["Discover", "Week 1–2", "Five questions answered with you: users, problem, success metric, what to build now and what can wait.", "A scope you can defend"],
-      ["Foundations", "Week 2–3", "Infrastructure, authentication, billing and data architecture decided before the first feature.", "Architecture design"],
-      ["Design", "Week 2–5", "Flows and UI tested with real users before they become expensive code.", "Clickable prototype"],
-      ["Build", "2-week sprints", "Working software every sprint, demoed to you live, with code in your repository from day one.", "Working product, every sprint"],
-      ["Launch & support", "Go-live", "Testing, security checks and a rehearsed release, then we stay to monitor and improve.", "Production release"],
-    ] },
-  stack: { h2: "The stack follows <em>the product.</em>", p: "Chosen for what the product needs and what your team can maintain after us, not for what is trending this quarter.",
-    groups: [
-      ["Frontend", [["t-react", "React", "#087EA4"], ["t-nextdotjs", "Next.js", "#000000"], ["t-typescript", "TypeScript", "#3178C6"], ["t-tailwind", "Tailwind CSS", "#06B6D4"], ["t-angular", "Angular", "#DD0031"], ["t-vuedotjs", "Vue.js", "#4FC08D"]]],
-      ["Backend", [["t-nodedotjs", "Node.js", "#5FA04E"], ["t-python", "Python", "#3776AB"], ["t-dotnet", ".NET", "#512BD4"], ["t-graphql", "GraphQL", "#E10098"], ["t-laravel", "Laravel", "#FF2D20"]]],
-      ["Mobile", [["t-flutter", "Flutter", "#02569B"], ["t-react", "React Native", "#087EA4"], ["t-swift", "Swift", "#F05138"], ["t-kotlin", "Kotlin", "#7F52FF"]]],
-      ["Data", [["t-postgresql", "PostgreSQL", "#4169E1"], ["t-mongodb", "MongoDB", "#47A248"], ["t-redis", "Redis", "#DC382D"], ["t-supabase", "Supabase", "#3ECF8E"], ["t-firebase", "Firebase", "#DD2C00"]]],
-    ] },
-  work: { label: "Software we have shipped", h2: "Built for the room <em>it is used in.</em>", p: "Each product started with how people actually work, then the software was shaped around it.",
-    items: [
-      ["Aesthetics EMR", "Healthcare · EMR platform", "Software that fits the room it is used in.", "An EMR platform redesigned around how providers work between patients. Patient satisfaction rose 47%.", "assets/img/work-emr.jpg"],
-      ["Accounting software", "Fintech · Accounting", "Finance workflows, rebuilt rather than patched.", "Accounting software rebuilt around its real workflow, with 30% less manual labour for the team using it.", "assets/img/out-accounting.jpg"],
-      ["Hiring platform", "HR tech · Recruitment", "Screening built around the recruiter’s first look.", "A matching and screening pipeline rebuilt so time to hire fell from two months to two weeks.", "assets/img/out-hiring.jpg"],
-    ] },
-  faq: { label: "Software questions", h2: "Before you <em>start building.</em>", items: [
-    ["Can you take over a project another team started?", "Yes. We audit what is there, map what is load-bearing and tell you honestly what to keep, what to fix and what to replace, before quoting anything."],
-    ["Who owns the code?", "You do, from the first commit. Code lives in your repository, and full IP transfers on hand-over. No lock-in, no buyout fee."],
-    ["How long does an MVP take?", "Most MVPs take 6 to 12 weeks once the scope is agreed. The free architecture design tells you what belongs in version one and what can wait."],
-    ["How involved do I need to be?", "About an hour a week: a sprint demo every two weeks and quick decisions when they matter. You talk to your Micro-Founder directly throughout."],
-    ["How do you price a software project?", "After the architecture design you get a fixed scope and estimate. The quote is the price, with no hidden charges."],
-  ] },
-  book: { h2: "Talk through your product <em>with a Micro-Founder.</em>", p: "A free 30-minute call about what you are building or fixing. You leave knowing what version one needs, which foundations matter and roughly what it takes.",
-    steps: BOOK_STEPS, card: "Book a software discovery call" },
-});
-
-/* ================= CLOUD, DATA & DEVOPS ================= */
-const cloudDev = svcDetail({
-  file: "cloud-data-devops.html", ...SD_EXTRA.cloud, name: "Cloud, Data & DevOps", title: "Cloud, Data & DevOps Services",
-  desc: "Cloud architecture, DevOps, data engineering, analytics and MLOps from Inoveys: the infrastructure and pipelines that keep a product reliable once real users arrive.",
-  heroTitle: "A product isn’t finished <em>until it runs in production.</em>",
-  lead: "The infrastructure, data pipelines and release processes that keep a product running once real users arrive, planned alongside the product instead of rebuilt after launch.",
-  image: IMG.blueprint, heroCta2: "See cloud services",
-  meta: `<span><b>8</b> cloud &amp; data services</span><span><b>AWS · Azure · GCP</b></span><span><b>Infra</b> as code</span><span><b>Day 1</b> monitoring</span>`,
-  points: ["Planned with the product", "Releases that are boring", "Costs you can predict"],
-  introLead: "Outages, slow releases and surprise cloud bills usually trace back to infrastructure <em>nobody designed on purpose.</em>",
-  introText: "Your Micro-Founder plans hosting, data and delivery alongside the product, so it is ready for production at launch instead of rebuilt for it afterwards. Everything is defined as code, releases go out through automated pipelines, and monitoring tells you about a problem before your users do. When the data is clean and in one place, reporting and AI features become possible too.",
-  svcH2: "Eight cloud and data services, <em>one reliable foundation.</em>",
-  svcP: "Whether it is a first deployment, a migration off a fragile setup or data your team cannot trust yet. Pick the closest one, or tell us what keeps breaking.",
-  services: [
-    { t: "Cloud Architecture & Deployment", icon: IC.cloud, text: "Infrastructure designed for the load you will have in eighteen months, with uptime and cost both on the plan from day one.", uses: ["First production deployment", "High-availability setups", "Multi-environment staging"], tags: ["Terraform", "AWS", "Vercel"] },
-    { t: "DevOps & CI/CD", icon: IC.pipeline, text: "Automated pipelines that test, build and ship every change safely, so releasing becomes a non-event.", uses: ["Automated test and deploy", "Preview environments per change", "Rollbacks in one step"], tags: ["GitHub Actions", "Jenkins", "Docker"] },
-    { t: "AWS, Azure & GCP Solutions", icon: IC.globe, text: "Setup, migration and tuning on the major clouds, matched to your compliance needs and the credits you already have.", uses: ["Cloud-to-cloud migration", "Serverless and managed services", "Credits and cost reviews"], tags: ["AWS", "Azure", "Google Cloud"] },
-    { t: "Data Engineering & ETL", icon: IC.db, text: "Clean pipelines that move data from every source into one place your team and your AI features can trust.", uses: ["Warehouse and lake setup", "Source system syncs", "Data quality checks"], tags: ["Snowflake", "dbt", "Airflow"] },
-    { t: "Data Analytics & BI", icon: IC.chart, text: "Dashboards and reports your team actually opens, built on agreed metrics instead of three versions of the truth.", uses: ["Executive and ops dashboards", "Self-serve reporting", "Event and product analytics"], tags: ["Metabase", "Power BI", "SQL"] },
-    { t: "MLOps & LLMOps", icon: IC.gauge, text: "Deploy, monitor and improve models in production, with versioning, evaluation and cost tracking for every release.", uses: ["Model serving and scaling", "Prompt and model versioning", "Quality and cost monitoring"], tags: ["MLflow", "Evals", "Observability"] },
-    { t: "Kubernetes & Containerization", icon: IC.box, text: "Portable, scalable workloads on Docker and Kubernetes, without the operational overhead taking over your team.", uses: ["Containerizing existing apps", "Managed Kubernetes clusters", "Autoscaling and scheduling"], tags: ["Docker", "Kubernetes", "Helm"] },
-    { t: "Cloud Security & Monitoring", icon: IC.shield, text: "Access control, secrets, alerts and audit trails from day one, so security reviews and incidents are not a scramble.", uses: ["Logging, metrics and alerts", "Access and secrets management", "Security reviews and fixes"], tags: ["IAM", "Grafana", "OWASP"] },
-  ],
-  proc: { label: "How we run it", h2: "Design it once, <em>automate the rest.</em>",
-    p: "Five steps whether you are launching for the first time or moving off a setup that keeps breaking.",
-    steps: [
-      ["Audit", "Week 1", "We review what runs today: hosting, data flows, releases, costs and the incidents that keep coming back.", "Infrastructure report"],
-      ["Architecture", "Week 1–2", "A target setup sized for your next eighteen months, with cost and uptime estimates attached.", "Architecture design"],
-      ["Automate", "Week 2–4", "Infrastructure as code, CI/CD pipelines and environments, so nothing depends on one person’s laptop.", "Pipelines + IaC"],
-      ["Migrate & launch", "Planned window", "Data and services moved in rehearsed steps, with rollback ready at every stage.", "Zero-surprise cutover"],
-      ["Operate", "Ongoing", "Monitoring, on-call and monthly cost reviews, with fixes made before they become incidents.", "Monthly health report"],
-    ] },
-  stack: { h2: "Infrastructure chosen for <em>your next 18 months.</em>", p: "We work across the major clouds and pick the tools your team can run after us, matched to your compliance needs and budget.",
-    groups: [
-      ["Cloud", [["t-amazonwebservices", "AWS", "#232F3E"], ["t-azure", "Microsoft Azure", "#0078D4"], ["t-googlecloud", "Google Cloud", "#4285F4"], ["t-vercel", "Vercel", "#000000"]]],
-      ["Delivery", [["t-docker", "Docker", "#2496ED"], ["t-kubernetes", "Kubernetes", "#326CE5"], ["t-terraform", "Terraform", "#844FBA"], ["t-githubactions", "GitHub Actions", "#2088FF"], ["t-jenkins", "Jenkins", "#D24939"], ["t-nginx", "NGINX", "#009639"]]],
-      ["Data", [["t-postgresql", "PostgreSQL", "#4169E1"], ["t-snowflake", "Snowflake", "#29B5E8"], ["t-amazondynamodb", "DynamoDB", "#4053D6"], ["t-redis", "Redis", "#DC382D"], ["t-elasticsearch", "Elasticsearch", "#005571"], ["t-mongodb", "MongoDB", "#47A248"]]],
-    ] },
-  work: { label: "Infrastructure in production", h2: "Ready for <em>what came next.</em>", p: "Foundations that held when the product, the users or the funding grew.",
-    items: [
-      ["Cloaked", "Consumer privacy · Backend & AI infrastructure", "Infrastructure ready for a $400M round.", "We worked on Cloaked’s backend and AI infrastructure. We do not claim the work caused the round, only that the infrastructure was ready for what came after it.", "assets/img/pages/tech-server-racks.jpg"],
-      ["Bloomstack", "ERP · Multi-agent AI", "Foundations that can grow.", "Sales, purchasing, inventory and accounting data brought together, so multi-agent AI had something reliable to work on.", "assets/img/industries/enterprise.jpg"],
-      ["Gratefully AI", "Nonprofit · Donor intelligence", "Fix the data first, then add the AI.", "Donor history scattered across a CRM, gift records, notes and email, unified into one data layer before any assistant was built.", "assets/img/services/gratefully-data-ai.jpg"],
-    ] },
-  faq: { label: "Cloud questions", h2: "Before you <em>move or scale.</em>", items: [
-    ["Which cloud should we use?", "The one that fits your compliance needs, your team’s skills and the credits you already have. We work across AWS, Azure and Google Cloud and will tell you honestly if a simpler platform like Vercel is enough."],
-    ["Can you migrate us without downtime?", "In most cases, yes. We move data and services in rehearsed steps with rollback ready, and schedule the final cutover for your quietest window."],
-    ["Will our cloud bill go down?", "Often. Most setups we audit are oversized or paying for idle resources. You get a cost estimate with the architecture design, and monthly reviews after launch."],
-    ["Do you offer ongoing support?", "Yes. Monitoring, on-call and a monthly health and cost report, on a monthly arrangement you can stop at any time."],
-  ] },
-  book: { h2: "Talk through your infrastructure <em>with a Micro-Founder.</em>", p: "A free 30-minute call about what runs today and what keeps breaking. You leave knowing what to fix first and roughly what it takes.",
-    steps: [["You describe the setup", "Where it runs, what breaks and what it costs."], ["We find the weak points", "Releases, data, security and spend."], ["You get a free architecture design", "A target setup with cost and uptime estimates."]],
-    card: "Book an infrastructure call", image: IMG.servers },
-});
 
 /* ================= MICRO-FOUNDERS ================= */
 const microFounders = svcDetail({
@@ -2248,87 +2042,141 @@ Object.assign(IC, {
   tag: '<path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1l8 8a1.5 1.5 0 0 1 0 2.1l-6.9 6.9a1.5 1.5 0 0 1-2.1 0z"/><circle cx="8" cy="8" r="1.4"/>',
 });
 
-const IND = (n) => `assets/img/industries/${n}.jpg`;
-const AI_SUB_DIR = "ai-development";
-/* real case studies only: shown on the sub-pages they genuinely relate to */
-const CASE = {
-  bloomstack: ["Bloomstack", "ERP · Multi-agent AI", "From “what should the AI do?” to a working system.", "They arrived without a clear direction for the AI. We settled that first, then designed an orchestrator that routes work to specialised agents, with evaluation and monitoring built in.", IND("enterprise")],
-  revora: ["Revora", "Conversational commerce · AI agents", "An agent that does not repeat itself.", "AI conversations across WhatsApp, Instagram, Messenger, web chat and email, with message buffering, no duplicate replies and memory that survives the handover between AI and human agents.", IND("ecommerce")],
-  gratefully: ["Gratefully AI", "Nonprofit · Donor intelligence", "Fix the data first, then add the AI.", "Donor history was scattered across a CRM, gift records, notes and email. We built the data layer and a retrieval layer not tied to one AI provider, then outreach drafts a person approves.", "assets/img/services/gratefully-data-ai.jpg"],
-  suuvo: ["suuvo", "Consumer app · Computer vision", "Computer vision that ships as a native app feature.", "Computer vision had to work inside a consumer app, not as a lab demo. We integrated a vision pipeline directly into the native mobile experience.", "assets/img/services/ai-team-screen.jpg"],
-};
-const STACK_MODELS = ["Models", [["t-openai", "OpenAI", "#412991"], ["t-claude", "Claude", "#D97757"], ["t-gemini", "Gemini", "#4285F4"], ["t-huggingface", "Open-source models", "#FF9D00"]]];
-const STACK_SHIP = ["Shipping it", [["t-python", "Python", "#3776AB"], ["t-nodedotjs", "Node.js", "#5FA04E"], ["t-docker", "Docker", "#2496ED"], ["t-amazonwebservices", "AWS", "#232F3E"], ["t-googlecloud", "Google Cloud", "#4285F4"]]];
-const SUB_BOOK = (topic) => ({ h2: `Talk through your ${topic} <em>with a Micro-Founder.</em>`, p: "A free 30-minute call. Bring the idea as you understand it today. You leave knowing whether it is worth building, what to build first and roughly what it takes.",
-  steps: [["You describe the problem", "Users, data and what success looks like."], ["We tell you honestly if it fits", "And where something simpler would do the job better."], ["You get a free architecture design", "Within a few days, before any code is written."]], card: "Book a discovery call" });
-
 /* Make a page that lives one folder down work: every relative href/src gets the prefix. */
 const rebase = (html, pre) => html
   .replace(/(\s(?:href|src|poster)=")(?!https?:|mailto:|tel:|#|\/|data:|\.\.\/)([^"]+)"/g, `$1${pre}$2"`)
   .replace('<html lang="en">', `<html lang="en" data-root="${pre}">`);
 
-function subDetail(parent, c) {
-  const all = parent.subs;
-  const logoIds = [...new Set(c.stack.groups.flatMap(([, items]) => items.map(([id]) => id).filter(Boolean)))];
+/* ================================================================
+   DOC PAGES: service pages written from the content docs (Google Drive, "Inoveys Website Sitemap").
+   One template for a service hub and its sub-pages. Content lives in tools/content/<dir>/*.mjs and
+   uses the docs' own URLs (/our-work/, /services/.../); route() maps them to the local files.
+   ================================================================ */
+const ROUTES = {
+  "/": P.home, "/services/": P.services, "/our-work/": P.work, "/methodology/": P.how, "/resources/faqs/": P.faqs,
+  "/contact/": P.contact, "/hire-micro-founders/": "micro-founders.html",
+  "/services/ai-development/": "ai-development.html", "/services/software-development/": "software-development.html",
+  "/services/cloud-data-devops/": "cloud-data-devops.html",
+};
+function route(u) {
+  const [p, hash] = u.split("#");
+  if (ROUTES[p]) return ROUTES[p] + (hash ? "#" + hash : "");
+  const m = p.match(/^\/services\/(?:[a-z0-9-]+\/)?([a-z0-9-]+)\/$/);
+  if (m) for (const cat of SERVICE_MENU) for (const s of cat.subs) {
+    const label = Array.isArray(s) ? s[0] : s;
+    if (subSlug(label) === m[1]) return subHref(cat, label);
+  }
+  throw new Error("content links to an unknown page: " + u);
+}
+const resolveLinks = (html) => html.replace(/href="(\/[^"]*)"/g, (_, u) => `href="${route(u)}"`);
+
+/* tool chips from the docs -> logo tiles (sprite id from index.html, brand colour); unknown names get initials */
+const TECH = {
+  "OpenAI": ["t-openai", "#412991"], "Claude": ["t-claude", "#D97757"], "Gemini": ["t-gemini", "#4285F4"], "Anthropic": ["t-anthropic", "#191919"],
+  "PyTorch": ["t-pytorch", "#EE4C2C"], "TensorFlow": ["t-tensorflow", "#FF6F00"], "scikit-learn": ["t-scikitlearn", "#F7931E"], "Hugging Face": ["t-huggingface", "#FF9D00"],
+  "LangChain": ["t-langchain", "#1C3C3C"], "LangGraph": ["t-langgraph", "#1C3C3C"], "Model Context Protocol (MCP)": ["t-mcp", "#191919"], "MCP": ["t-mcp", "#191919"], "Temporal": ["t-temporal", "#141414"],
+  "RAG": ["t-rag", "#6366F1"], "Vector databases": ["t-vector", "#0EA5E9"], "PostgreSQL": ["t-postgresql", "#4169E1"], "Redis": ["t-redis", "#FF4438"],
+  "MongoDB": ["t-mongodb", "#47A248"], "Supabase": ["t-supabase", "#3ECF8E"], "Elasticsearch": ["t-elasticsearch", "#005571"], "Snowflake": ["t-snowflake", "#29B5E8"],
+  "LiveKit": ["t-livekit", "#1F1F1F"], "Python (FastAPI, Django)": ["t-python", "#3776AB"], "Python": ["t-python", "#3776AB"], "Node.js": ["t-nodedotjs", "#5FA04E"],
+  "NestJS": [null, "#E0234E"], "AWS": ["t-amazonwebservices", "#232F3E"], "Google Cloud": ["t-googlecloud", "#4285F4"], "Azure": ["t-azure", "#0078D4"],
+  "Docker": ["t-docker", "#2496ED"], "Kubernetes": ["t-kubernetes", "#326CE5"], "React": ["t-react", "#61DAFB"], "Next.js": ["t-nextdotjs", "#000000"],
+};
+const techGroups = (groups) => groups.map(([g, items]) => [g, items.map((nm) => { const [id, col] = TECH[nm] || [null, undefined]; return [id, nm, col]; })]);
+
+/* "8 AI services" -> <b>8</b> AI services; the first word is bold, like the other service pages */
+const stripHtml = (items) => items.map((s) => { const [a, ...b] = s.split(" "); return `<span><b>${a}</b>${b.length ? " " + b.join(" ") : ""}</span>`; }).join("");
+
+/* "Read the case study" jumps to that client's section on Our Work; clients without one land on the case list */
+const CASE_ANCHOR = { Cloaked: "cloaked", "Gratefully AI": "gratefully", Suuvo: "suuvo", Revora: "revora", Bloomstack: "bloomstack" };
+const caseHref = (client) => `${P.work}#${CASE_ANCHOR[client.replace(/ \(.*\)$/, "")] || "cases"}`;
+/* The photo each case uses on Our Work; clients without a case there get the closest match */
+const CASE_IMG = { Cloaked: "assets/img/pages/case-cloaked-privacy.jpg", "Gratefully AI": "assets/img/services/gratefully-data-ai.jpg", Suuvo: "assets/img/pages/case-suuvo-camera.jpg", Revora: "assets/img/industries/ecommerce.jpg", Bloomstack: "assets/img/pages/tech-strategy-session.jpg", PuppyPad: "assets/img/pages/work-product-dashboard.jpg", Lemmata: "assets/img/svc-internal-business-products.jpg", InfosecAgent: "assets/img/work-kyc.jpg" };
+const caseImg = (client) => CASE_IMG[client.replace(/ \(.*\)$/, "")];
+
+function docPage(parent, c) {
+  const hub = !c.parentName;                       // the hub page has no parent service
+  const file = hub ? catPage(parent) : `${parent.dir}/${c.slug}.html`;
+  if (c.faq) FAQ_SOURCES.push({ name: c.name, file, items: c.faq.items, sub: !hub });
+  const proc = { ...c.how, lead: `        <div class="sub-lead">
+          <div class="sub-lead__copy">
+            <span class="sub-lead__label mono">Who leads it</span>
+            <h3>${c.how.lead.h3}</h3>
+            <p>${c.how.lead.p}</p>
+          </div>
+          <ol class="sub-lead__qs">
+${c.how.lead.qs.map(([q, a], i) => `            <li><span class="mono">${pad2(i + 1)}</span><div><b>${q}</b>${a}</div></li>`).join("\n")}
+          </ol>
+        </div>
+`, label: "How we build" };
+  const stack = { label: "Technology", h2: c.tech.h2, p: c.tech.p, groups: techGroups(c.tech.groups) };
+  const page_c = { ...c, proc, stack, faq: { label: "Questions", ...c.faq }, book: { card: "Pick a time", btn: "Book a discovery call", who: "Chief Revenue Officer. Reads every message herself.", list: ["No hidden charges", "You talk to the people building it"], ...c.book },
+    formKicker: "Start here", formNote: "Ayesha reads every message herself.", meta: stripHtml(c.strip) };
+  const logoIds = [...new Set(stack.groups.flatMap(([, items]) => items.map(([id]) => id).filter(Boolean)))];
   const sprite = `  <svg width="0" height="0" style="position:absolute" aria-hidden="true">\n${homeSymbols(logoIds)}\n  </svg>\n`;
   let n = 0;
   const idx = () => pad2(++n);
-  const file = `${parent.dir}/${slugify(c.name)}.html`;
-  if (c.faq) FAQ_SOURCES.push({ name: c.name, file, items: c.faq.items, sub: true });
   const sec = [];
 
   sec.push(`
     <!-- ============ WHAT IT IS ============ -->
     <section class="sub-def section--light rounded-top" data-theme="light" id="overview">
-      <div class="container sub-def__grid">
-        <div class="sub-def__copy">
-          ${label("", c.def.label || "What it is")}
-          <h2 class="h2">${c.def.h2}</h2>
-${c.def.p.map((t) => `          <p class="sub-def__text">${t}</p>`).join("\n")}
-          <ul class="sub-def__facts mono">${c.def.facts.map(([b, s]) => `<li><b>${b}</b><span>${s}</span></li>`).join("")}</ul>
+      <div class="container">
+        <div class="sub-def__grid">
+          <div class="sub-def__copy">
+            ${label("", "What it is")}
+            <h2 class="h2">${c.def.h2}</h2>
+${c.def.p.map((t) => `            <p class="sub-def__text">${t}</p>`).join("\n")}
+          </div>
+          <aside class="sub-fit" aria-label="Is it a fit?">
+            <div class="sub-fit__yes">
+              <h3 class="sub-fit__title mono">A good fit when</h3>
+              <ul>${c.def.fit.map((x) => `<li><svg aria-hidden="true"><use href="#i-check"/></svg><span>${x}</span></li>`).join("")}</ul>
+            </div>
+            <div class="sub-fit__no">
+              <h3 class="sub-fit__title mono">Probably not, if</h3>
+              <ul>${c.def.notFit.map((x) => `<li><span class="sub-fit__x" aria-hidden="true">×</span><span>${x}</span></li>`).join("")}</ul>
+            </div>
+          </aside>
         </div>
-        <aside class="sub-fit" aria-label="Is it a fit?">
-          <div class="sub-fit__yes">
-            <h3 class="sub-fit__title mono">A good fit when</h3>
-            <ul>${c.def.fit.map((x) => `<li><svg aria-hidden="true"><use href="#i-check"/></svg>${x}</li>`).join("")}</ul>
-          </div>
-          <div class="sub-fit__no">
-            <h3 class="sub-fit__title mono">Probably not, if</h3>
-            <ul>${c.def.notFit.map((x) => `<li><span aria-hidden="true">×</span>${x}</li>`).join("")}</ul>
-          </div>
-        </aside>
+        <div class="sub-stats">
+${c.def.stats.map(([v, t, src]) => `          <div class="sub-stat"><b>${v}</b><p>${t}</p><small class="mono">Source: ${src}</small></div>`).join("\n")}
+        </div>
+        <p class="sub-stats__note">${c.def.note}</p>
       </div>
     </section>
 `);
 
   sec.push(`
-    <!-- ============ WHAT WE BUILD ============ -->
+    <!-- ============ 01 WHAT WE BUILD ============ -->
     <section class="section section--white rounded-top" data-theme="light" id="capabilities">
       <div class="container">
         <div class="section-head--split">
           <div>
             ${label(idx(), "What we build")}
-            <h2 class="h2">${c.caps.h2}</h2>
+            <h2 class="h2">${c.build.h2}</h2>
           </div>
-          <p class="body-lg muted">${c.caps.p}</p>
+          <p class="body-lg muted">${c.build.p}</p>
         </div>
-        <div class="sd-ben">
-${c.caps.items.map(([ic, t, d]) => `          <article class="sd-ben__item">
+        <div class="sd-ben${c.build.items.length === 8 ? " sd-ben--4" : ""}">
+${c.build.items.map(([ic, t, d, href, tag]) => `          <article class="sd-ben__item">
             <span class="sd-ben__icon" aria-hidden="true"><svg viewBox="0 0 24 24">${IC[ic]}</svg></span>
-            <h3>${t}</h3>
+            ${tag ? `<span class="sd-ben__tag mono">${tag}</span>` : ""}
+            <h3>${href ? `<a class="sd-ben__link" href="${href}">${amp(t)}</a>` : amp(t)}</h3>
             <p>${d}</p>
+            ${href ? `<span class="sd-ben__more" aria-hidden="true">${amp(t)} <svg><use href="#i-arrow"/></svg></span>` : ""}
           </article>`).join("\n")}
         </div>
-        <div class="sd-pill">
-          <p>${c.pill}</p>
-          ${btn("Get a free architecture design", P.contact, "btn--ink btn--md")}
-        </div>
+        ${c.build.note ? `<p class="sub-note">${c.build.note}</p>` : ""}
+        ${c.build.cta ? `<div class="sd-pill">
+          <p>${c.build.cta}</p>
+          ${btn("Get a free architecture design", "/contact/", "btn--ink btn--md")}
+        </div>` : ""}
       </div>
     </section>
 `);
 
   sec.push(`
-    <!-- ============ USE CASES BY INDUSTRY ============ -->
+    <!-- ============ 02 WHERE IT WORKS ============ -->
     <section class="section section--light rounded-top" data-theme="light" id="use-cases">
       <div class="container">
         <div class="section-head--split">
@@ -2339,8 +2187,8 @@ ${c.caps.items.map(([ic, t, d]) => `          <article class="sd-ben__item">
           <p class="body-lg muted">${c.uses.p}</p>
         </div>
         <div class="sub-uses">
-${c.uses.items.map(([im, ind, t, d]) => `          <article class="sub-use">
-            <div class="sub-use__img"><img src="${im}" alt="" loading="lazy" /><span class="sub-use__ind mono">${ind}</span></div>
+${c.uses.items.map(([im, tag, t, d]) => `          <article class="sub-use">
+            <div class="sub-use__img"><img src="${im}" alt="" loading="lazy" /><span class="sub-use__ind mono">${tag}</span></div>
             <div class="sub-use__body">
               <h3>${t}</h3>
               <p>${d}</p>
@@ -2351,17 +2199,17 @@ ${c.uses.items.map(([im, ind, t, d]) => `          <article class="sub-use">
     </section>
 `);
 
-  sec.push(sdProcess(c, idx));
+  sec.push(sdProcess(page_c, idx));
 
   sec.push(`
-    <!-- ============ WHAT YOU GET ============ -->
+    <!-- ============ 04 WHAT YOU GET ============ -->
     <section class="section section--light rounded-top" data-theme="light" id="deliverables">
       <div class="container sub-get">
         <div class="sub-get__head">
           ${label(idx(), "What you get")}
           <h2 class="h2">${c.get.h2}</h2>
           <p class="body-lg muted">${c.get.p}</p>
-          ${linkArrow("How we work", P.how)}
+          ${linkArrow(c.get.link || "How we work", "/methodology/")}
         </div>
         <ul class="sub-get__list">
 ${c.get.items.map(([t, d], i) => `          <li><span class="sub-get__n mono">${pad2(i + 1)}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join("\n")}
@@ -2370,10 +2218,10 @@ ${c.get.items.map(([t, d], i) => `          <li><span class="sub-get__n mono">${
     </section>
 `);
 
-  sec.push(sdStack(c, idx));
+  sec.push(sdStack(page_c, idx));
 
-  if (c.work) sec.push(`
-    <!-- ============ PROOF ============ -->
+  sec.push(`
+    <!-- ============ 06 FROM OUR WORK ============ -->
     <section class="section section--light rounded-top" data-theme="light" id="work">
       <div class="container">
         <div class="section-head--split">
@@ -2383,464 +2231,95 @@ ${c.get.items.map(([t, d], i) => `          <li><span class="sub-get__n mono">${
           </div>
           <div class="ai-work__aside">
             <p class="body-lg muted">${c.work.p}</p>
-            ${linkArrow("All case studies", P.work)}
+            ${linkArrow("All case studies", "/our-work/")}
           </div>
         </div>
-        <div class="sd-cases">
-${c.work.items.map(([nm, k, h, d, im]) => `          <article class="sd-case">
-            <div class="sd-case__body">
-              <span class="sd-case__kind mono">${k}</span>
-              <h3>${h}</h3>
-              <p>${d}</p>
-              <div class="sd-case__foot"><span class="sd-case__brand">${nm}</span>${linkArrow("Read the case study", P.work)}</div>
-            </div>
-            <div class="sd-case__img"><img src="${im}" alt="" loading="lazy" /></div>
+        <div class="sub-cases">
+${c.work.items.map(([tag, t, d, client]) => `          <article class="sub-case">
+            ${caseImg(client) ? `<div class="sub-case__img"><img src="${caseImg(client)}" alt="" loading="lazy" /></div>` : ""}
+            <span class="sub-case__tag mono">${tag}</span>
+            <h3>${t}</h3>
+            <p>${d}</p>
+            <div class="sub-case__foot"><span class="sd-case__brand">${client}</span>${linkArrow("Read the case study", caseHref(client))}</div>
           </article>`).join("\n")}
         </div>
       </div>
     </section>
 `);
 
-  sec.push(sdBanner(c));
+  sec.push(sdBanner(page_c));
 
-  const rel = all.filter((s) => s !== c.name);
+  const m = c.more;
   sec.push(`
-    <!-- ============ RELATED SERVICES ============ -->
+    <!-- ============ 07 ${hub ? "BEYOND AI" : "MORE FROM " + amp(parent.title).toUpperCase()} ============ -->
     <section class="section section--white rounded-top" data-theme="light" id="related">
       <div class="container">
         <div class="section-head--split">
           <div>
-            ${label(idx(), "Related services")}
-            <h2 class="h2">More from <em>${amp(parent.title)}.</em></h2>
+            ${label(idx(), m.label)}
+            <h2 class="h2">${m.h2}</h2>
           </div>
-          <p class="body-lg muted">Most AI products combine two or three of these. Your Micro-Founder decides the mix with you, so you only build what the product needs.</p>
+          <p class="body-lg muted">${m.p}</p>
         </div>
         <div class="sub-rel">
-${rel.map((s) => `          <a class="sub-rel__card" href="${parent.dir}/${slugify(s)}.html">
-            <span class="sub-rel__icon" aria-hidden="true"><svg viewBox="0 0 24 24">${IC[AI_SUB_ICON[s]]}</svg></span>
-            <h3>${amp(s)}</h3>
-            <p>${SUB_DESC[s] || ""}</p>
+${m.items.map(([ic, t, d, href]) => `          <a class="sub-rel__card" href="${href}">
+            <span class="sub-rel__icon" aria-hidden="true"><svg viewBox="0 0 24 24">${IC[ic]}</svg></span>
+            <h3>${amp(t)}</h3>
+            <p>${d}</p>
             <span class="sub-rel__go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
           </a>`).join("\n")}
-          <a class="sub-rel__card sub-rel__card--all" href="${catPage(parent)}">
+          <a class="sub-rel__card sub-rel__card--all" href="${m.dark.href}">
             <span class="sub-rel__kicker mono">Overview</span>
-            <h3>All ${amp(parent.title)} services</h3>
-            <p>How we decide where AI fits, and the eight ways we build it.</p>
+            <h3>${m.dark.h3}</h3>
+            ${m.dark.p ? `<p>${m.dark.p}</p>` : ""}
             <span class="sub-rel__go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
           </a>
         </div>
+        ${m.note ? `<p class="sub-note">${m.note}</p>` : ""}
       </div>
     </section>
 `);
 
-  sec.push(sdFaq(c, idx, "https://inoveys.com/" + file.replace(/\.html$/, "")));
-  sec.push(sdBook(c));
+  sec.push(sdFaq(page_c, idx, "https://inoveys.com" + (hub ? `/services/${parent.dir}/` : `/services/${parent.dir}/${c.slug}/`)));
+  sec.push(sdBook(page_c));
 
-  const heroHtml = sdHero(c, `<a href="${P.services}">Services</a><span aria-hidden="true">/</span><a href="${catPage(parent)}">${amp(parent.title)}</a><span aria-hidden="true">/</span><span>${amp(c.name)}</span>`, amp(parent.title), "#capabilities");
-  const html = page({ file, active: "services", bodyClass: "page--sd page--sub", title: c.title, description: c.desc, body: sprite + heroHtml + sec.join("") });
-  return [file, rebase(html, "../")];
+  const crumbs = hub
+    ? `<a href="${P.services}">Services</a><span aria-hidden="true">/</span><span>${amp(c.name)}</span>`
+    : `<a href="${P.services}">Services</a><span aria-hidden="true">/</span><a href="${catPage(parent)}">${amp(parent.title)}</a><span aria-hidden="true">/</span><span>${amp(c.name)}</span>`;
+  const heroHtml = sdHero(page_c, crumbs, amp(c.name), "#capabilities");
+  const html = resolveLinks(page({ file, active: "services", bodyClass: "page--sd page--sub", title: c.title, description: c.desc, body: sprite + heroHtml + sec.join("") }));
+  return [file, hub ? html : rebase(html, "../")];
 }
 
-const AI_SUB_ICON = { "AI Agent Development": "agent", "Generative AI & LLM Development": "spark", "RAG & Knowledge Systems": "doc", "AI Chatbot Development": "chat", "Voice AI & Conversational AI": "mic", "AI Workflow Automation": "flow", "Document AI & OCR": "scan", "Computer Vision & Machine Learning": "eye" };
-
-const AI_SUBS = [
-  /* ---------- AI Agent Development ---------- */
-  {
-    name: "AI Agent Development", title: "AI Agent Development Services",
-    desc: "AI agent development from Inoveys: agents that plan tasks, use your tools and APIs and finish the job, with human approval on the steps that matter. Led by a Micro-Founder.",
-    heroTitle: "Agents that finish the job, <em>with a person on the steps that matter.</em>",
-    lead: "We design AI agents that plan a task, call your tools and APIs and report back, with clear limits on what they may do alone and a human approving anything that carries real risk.",
-    image: "assets/img/services/ai-robot.jpg", heroCta2: "See what we build",
-    meta: `<span><b>Tool</b> calling</span><span><b>Human</b> approval</span><span><b>Evals</b> before launch</span><span><b>100%</b> code ownership</span>`,
-    formQ: "What should the agent do?",
-    def: { h2: "An agent is software that <em>decides the next step.</em>",
-      p: ["A chatbot answers. An agent acts: it reads a goal, breaks it into steps, calls the tools it is allowed to use, checks the result and keeps going until the task is done or it needs a person.",
-        "That makes agents powerful and easy to get wrong. Most of our work is deciding what each agent may do on its own, what it must ask about, and how you can see every step it took."],
-      facts: [["Typical first agent", "4–10 weeks"], ["Runs on", "your tools and APIs"], ["Oversight", "approval queue + logs"]],
-      fit: ["A task has several steps across two or more systems", "People spend hours on work that follows a pattern but needs judgment", "You can describe what “done” looks like", "There is a safe place to start, with low risk if a step is wrong"],
-      notFit: ["A fixed rule or a simple script would do the same job", "Nobody can say what a correct result is", "Every single step carries legal or financial risk"] },
-    caps: { h2: "Agents built for <em>real workflows.</em>", p: "Each agent is designed around one job, the tools it needs and the limits it works within.",
-      items: [["agent", "Task agents", "Single-purpose agents that take a request, use the right tools and return a finished result."],
-        ["route", "Multi-agent systems", "An orchestrator that routes work to specialised agents, so each one stays small and testable."],
-        ["plug", "Tool and API integration", "Agents connected to your CRM, ERP, inbox, database and internal APIs through controlled tool calls."],
-        ["people", "Human-in-the-loop approval", "Risky steps such as payments, emails to customers or record changes wait for a person to approve."],
-        ["layers", "Memory and context", "Agents that remember what happened earlier in a task and across sessions, without leaking data between users."],
-        ["chart", "Tracing and evaluation", "Every step, tool call and decision logged, and scored against real examples before and after launch."]] },
-    pill: "Have a task you want an <span>agent</span> to handle? Let’s check it is the right one first.",
-    uses: { h2: "Where agents <em>earn their place.</em>", p: "The best first agents take over work that is repetitive, multi-step and easy to check.",
-      items: [[IND("manufacturing"), "ERP & operations", "Purchasing and inventory follow-ups", "Agents that chase supplier replies, update orders and flag stock issues for a person to decide."],
-        [IND("food"), "Retail & e-commerce", "Order and returns handling", "Look up the order, check the policy, start the return and reply, with exceptions sent to your team."],
-        [IND("saas"), "SaaS", "Customer onboarding", "Set up accounts, import data and walk new customers through the first steps inside your product."],
-        [IND("logistics"), "Logistics", "Shipment exception handling", "Spot delayed shipments, contact the carrier and update the customer before they have to ask."]] },
-    proc: { label: "How we build agents", h2: "Small, supervised, <em>then trusted.</em>", p: "Agents earn autonomy step by step. We start narrow, measure, and widen what the agent may do only when the numbers support it.",
-      steps: [["Pick the task", "Week 1", "We choose one task with a clear result, low risk and enough volume to matter.", "Agent brief"],
-        ["Map tools and limits", "Week 1–2", "We list every tool the agent needs and decide what it may do alone and what needs approval.", "Permission map"],
-        ["Prototype & evaluate", "Week 2–4", "A working agent runs against real past cases so its accuracy is measured, not assumed.", "Evaluation score"],
-        ["Ship with oversight", "Sprints", "The agent goes live with an approval queue, full logging and a clear way to stop it.", "Production agent"],
-        ["Widen carefully", "Ongoing", "As results hold up, approval moves to sampling and the agent takes on more of the task.", "Monthly agent report"]] },
-    get: { h2: "Everything you need to <em>run it yourself.</em>", p: "You own the code, the prompts and the evaluation set from day one.",
-      items: [["Working agent in production", "Deployed in your cloud, connected to your tools."], ["Permission map", "What the agent can do alone, what needs approval, and why."], ["Evaluation set", "Real examples with expected results, used to test every change."], ["Approval and audit view", "Where your team approves steps and reviews what the agent did."], ["Cost and usage tracking", "Model spend per task, with limits so the bill stays predictable."], ["Runbook and hand-over", "How to update, pause or extend the agent, written for your team."]] },
-    stack: { h2: "Agent tools chosen <em>for the task.</em>", p: "We pick frameworks and models by reliability, cost and where your data may go.",
-      groups: [STACK_MODELS, ["Agents and orchestration", [["t-langchain", "LangChain", "#1C3C3C"], ["t-langgraph", "LangGraph", "#1C3C3C"], ["t-mcp", "Model Context Protocol", "#191919"], ["t-temporal", "Temporal", "#141414"]]], ["Memory and data", [["t-postgresql", "PostgreSQL", "#4169E1"], ["t-redis", "Redis", "#FF4438"], ["t-vector", "Vector databases", "#0EA5E9"]]], STACK_SHIP] },
-    work: { h2: "Agents we have <em>designed and shipped.</em>", p: "Both started with the question of what the AI should do, before any code.", items: [CASE.bloomstack, CASE.revora] },
-    banner: { img: "assets/img/services/ai-team-screen.jpg", h2: "Not sure a task suits an agent? <em>Ask a Micro-Founder.</em>", p: "Describe the task as your team does it today. We will tell you if an agent fits, and what it should never do on its own." },
-    faq: { label: "Agent questions", h2: "Before you <em>build an agent.</em>", items: [
-      ["What is the difference between an AI agent and a chatbot?", "A chatbot answers questions. An agent takes actions: it calls tools, updates systems and works through several steps to finish a task. That is why agents need clear permissions, logging and human approval on risky steps."],
-      ["Can the agent make mistakes?", "Yes, like any person or system. We reduce that with narrow tasks, an evaluation set built from your real cases, and approval on any step that carries risk. Every action is logged so you can see exactly what happened."],
-      ["Which systems can an agent connect to?", "Anything with an API or a database you allow it to use: CRMs, ERPs, email, calendars, ticketing tools and internal services. Each connection is a controlled tool with its own limits."],
-      ["Do we need multiple agents?", "Usually not at first. We start with one agent doing one job well. Multi-agent systems make sense when tasks are clearly separate, and we design them so each agent can be tested alone."],
-      ["How long does it take and what does it cost?", "A first production agent usually takes 4 to 10 weeks. After the free architecture design you get a fixed scope and estimate, with no hidden charges."]] },
-    book: SUB_BOOK("agent idea"),
-  },
-
-  /* ---------- Generative AI & LLM Development ---------- */
-  {
-    name: "Generative AI & LLM Development", title: "Generative AI & LLM Development Services",
-    desc: "Generative AI and LLM development from Inoveys: copilots, drafting, summarising and classification built into your product, with prompts, versions and costs under control.",
-    heroTitle: "LLM features your users trust <em>and your budget survives.</em>",
-    lead: "We build generative AI into your product: drafting, summarising, classifying and reasoning, with evaluation, guardrails and cost limits designed in from the first prototype.",
-    image: "assets/img/pages/tech-circuit-board.jpg", heroCta2: "See what we build",
-    meta: `<span><b>Any</b> model</span><span><b>Evals</b> before launch</span><span><b>Cost</b> limits built in</span><span><b>100%</b> code ownership</span>`,
-    formQ: "What should the AI write or decide?",
-    def: { h2: "Generative AI is easy to demo <em>and hard to ship.</em>",
-      p: ["A large language model can draft, summarise, classify and explain. Getting it to do that reliably, inside your product, for every user and at a cost that makes sense, is the real work.",
-        "We treat prompts as code, choose the model per task, and test every version against real examples, so quality is a number you can track rather than a feeling."],
-      facts: [["Typical first feature", "4–8 weeks"], ["Models", "OpenAI, Claude, Gemini, open-source"], ["Quality", "measured on your examples"]],
-      fit: ["Your users write, read or sort a lot of text", "A first draft would save hours, with a person finishing it", "You have real examples of good output", "You want to keep the option of switching models later"],
-      notFit: ["Every answer must be 100% correct with no review", "The task is a simple lookup or calculation", "There is no way to tell a good result from a bad one"] },
-    caps: { h2: "Generative features <em>inside your product.</em>", p: "Built into the screens and workflows your users already know, not bolted on beside them.",
-      items: [["spark", "In-app copilots", "Assistants that help users write, search and act inside your product, with context from their own data."],
-        ["doc", "Drafting and summaries", "Reports, emails, notes and summaries drafted in your tone, ready for a person to check and send."],
-        ["tag", "Classification and extraction", "Sort tickets, tag content and pull structured fields out of free text, at scale."],
-        ["layers", "Prompt and version management", "Prompts stored, versioned and tested like code, so a change never breaks production quietly."],
-        ["gauge", "Cost and latency control", "The right model per task, caching and limits, so speed and spend stay predictable."],
-        ["refresh", "Fine-tuning where it pays", "Fine-tuned or smaller models only when the numbers show they beat a well-built prompt."]] },
-    pill: "Have a <span>generative AI</span> feature in mind? Let’s test it on your examples first.",
-    uses: { h2: "Where generative AI <em>saves real time.</em>", p: "The strongest use cases turn a blank page into a good first draft.",
-      items: [[IND("saas"), "SaaS", "A copilot inside the product", "Users ask for what they need in plain language and the product drafts it, using their own data."],
-        [IND("legal"), "Legal", "First drafts and clause summaries", "Summaries of long documents and first drafts of standard letters, always checked by a lawyer."],
-        [IND("media"), "Media & marketing", "Content variations at scale", "Product descriptions, ad copy and social posts drafted in the brand’s voice for an editor to approve."],
-        [IND("nonprofit"), "Nonprofit", "Personal outreach drafts", "Donor letters drafted from each supporter’s history, approved by a person before they go out."]] },
-    proc: { label: "How we build LLM features", h2: "Examples first, <em>model second.</em>", p: "We define what good output looks like before choosing a model, so every decision after that can be measured.",
-      steps: [["Collect examples", "Week 1", "You share real inputs and the outputs you would be happy with. This becomes the evaluation set.", "Evaluation set"],
-        ["Compare models", "Week 1–2", "We test several models and prompts on those examples for quality, speed and cost.", "Model comparison"],
-        ["Prototype in the product", "Week 2–4", "A working feature inside your real screens, tested by a few users.", "Working prototype"],
-        ["Ship with guardrails", "Sprints", "Input and output checks, logging, limits and a clear fallback when the model is unsure.", "Production feature"],
-        ["Monitor & improve", "Ongoing", "We watch quality and cost after launch and improve prompts, models and data together.", "Monthly quality report"]] },
-    get: { h2: "A feature you can <em>measure and maintain.</em>", p: "Nothing about the AI layer is a black box to your team.",
-      items: [["Production LLM feature", "Built into your product and deployed in your cloud."], ["Evaluation set and scores", "Real examples and how each version performed on them."], ["Versioned prompts", "Stored in your repository with a history of every change."], ["Guardrails and fallbacks", "What happens when input is unsafe or the model is unsure."], ["Cost dashboard", "Spend per feature and per user, with alerts and limits."], ["Hand-over notes", "How to update prompts, swap models and run the evaluations."]] },
-    stack: { h2: "Models chosen <em>per task.</em>", p: "We build so the model can be swapped later without rewriting your product.",
-      groups: [STACK_MODELS, ["Frameworks", [["t-langchain", "LangChain", "#1C3C3C"], ["t-anthropic", "Anthropic SDK", "#191919"], ["t-huggingface", "Hugging Face", "#FF9D00"], ["t-pytorch", "PyTorch", "#EE4C2C"]]], ["Data", [["t-postgresql", "PostgreSQL", "#4169E1"], ["t-redis", "Redis (caching)", "#FF4438"], ["t-supabase", "Supabase", "#3ECF8E"]]], STACK_SHIP] },
-    work: { h2: "Generative AI <em>people actually use.</em>", p: "Outreach drafts that a person approves, built on data that was fixed first.", items: [CASE.gratefully] },
-    banner: { img: "assets/img/services/ai-team-screen.jpg", h2: "Wondering if an LLM can do it? <em>Bring five examples.</em>", p: "Show us five real inputs and the outputs you want. In one call we will tell you how close a model can get." },
-    faq: { label: "LLM questions", h2: "Before you <em>add generative AI.</em>", items: [
-      ["Which model should we use?", "It depends on the task. We compare models on your own examples for quality, speed, cost and privacy, then pick per feature. The product is built so you can switch later."],
-      ["How do you stop the AI from making things up?", "By grounding it in your data where facts matter, checking outputs against rules, showing sources, and keeping a person in the loop for anything important. We also measure how often it is wrong on real examples."],
-      ["Will our data be used to train public models?", "No. We use provider settings and agreements that exclude your data from training, and keep data in your own cloud where possible. An NDA is signed before any real data is shared."],
-      ["Do we need to fine-tune a model?", "Rarely at first. A well-built prompt with good examples usually gets most of the way. We fine-tune only when tests show it is cheaper or better for your case."],
-      ["How long does it take and what does it cost?", "A first feature usually takes 4 to 8 weeks. Model running costs are estimated up front. After the free architecture design you get a fixed scope and quote."]] },
-    book: SUB_BOOK("generative AI idea"),
-  },
-
-  /* ---------- RAG & Knowledge Systems ---------- */
-  {
-    name: "RAG & Knowledge Systems", title: "RAG & Knowledge System Development",
-    desc: "RAG and knowledge systems from Inoveys: AI answers grounded in your own documents, policies and data, with sources shown so every reply can be checked.",
-    heroTitle: "Answers from your own knowledge, <em>with the source attached.</em>",
-    lead: "We build retrieval-augmented generation (RAG) systems that answer questions from your documents, tickets and data, show where each answer came from, and say so when they do not know.",
-    image: "assets/img/pages/tech-server-room.jpg", heroCta2: "See what we build",
-    meta: `<span><b>Sources</b> on every answer</span><span><b>Access</b> rules respected</span><span><b>Evals</b> before launch</span><span><b>100%</b> code ownership</span>`,
-    formQ: "What should people be able to ask?",
-    def: { h2: "RAG lets AI answer from <em>what your company knows.</em>",
-      p: ["A language model on its own only knows what it was trained on. Retrieval-augmented generation first finds the relevant parts of your documents and data, then asks the model to answer using only those.",
-        "Most of the quality comes from the unglamorous parts: cleaning the content, splitting it well, keeping it up to date and making sure people only see what they are allowed to see."],
-      facts: [["Typical first system", "4–8 weeks"], ["Sources", "docs, wikis, tickets, databases"], ["Answers", "always with citations"]],
-      fit: ["People spend time searching for answers that already exist somewhere", "Knowledge is spread across documents, wikis and tools", "Answers must be traceable to a source", "Your content changes and the answers need to keep up"],
-      notFit: ["The information is not written down anywhere yet", "A simple keyword search already works well", "The source documents conflict and nobody owns them"] },
-    caps: { h2: "Knowledge systems <em>people can trust.</em>", p: "Built so every answer can be checked, and every user only sees what they are allowed to.",
-      items: [["search", "Internal knowledge assistants", "Ask a question in plain language and get an answer from your policies, guides and past work."],
-        ["doc", "Document and ticket search", "Search by meaning across documents, tickets and email, not only by matching keywords."],
-        ["db", "Data ingestion pipelines", "Content pulled from Drive, Notion, Confluence, SharePoint, CRMs and databases, kept in sync."],
-        ["lock", "Permission-aware retrieval", "Answers respect the same access rules as the source systems, user by user."],
-        ["check", "Citations and confidence", "Every answer links to its sources, and the system says clearly when it does not know."],
-        ["chart", "Answer quality tracking", "Retrieval and answer quality measured on real questions, before and after launch."]] },
-    pill: "Is your <span>knowledge</span> scattered across ten tools? Let’s make it answerable.",
-    uses: { h2: "Where grounded answers <em>matter most.</em>", p: "Teams that answer the same questions every day from documents that keep changing.",
-      items: [[IND("enterprise"), "Enterprise", "Policy and HR assistant", "Staff ask about leave, expenses or procedures and get the answer with a link to the current policy."],
-        [IND("saas"), "SaaS", "Support knowledge base", "Agents and customers get answers from docs and past tickets, with the source shown."],
-        [IND("legal"), "Legal & compliance", "Regulation and contract Q&A", "Questions answered from contracts and regulations, with the exact clause cited."],
-        [IND("nonprofit"), "Nonprofit", "Donor and programme history", "Fundraisers ask about a supporter’s history and get answers drawn from every system."]] },
-    proc: { label: "How we build RAG", h2: "Clean the knowledge, <em>then make it answerable.</em>", p: "Retrieval quality decides answer quality. We spend the early weeks on content and search, not on the chat screen.",
-      steps: [["Audit the sources", "Week 1", "We list where the knowledge lives, who owns it, how often it changes and who may see it.", "Source map"],
-        ["Collect real questions", "Week 1–2", "Questions people actually ask, with the right answers, become the evaluation set.", "Question set"],
-        ["Build retrieval", "Week 2–4", "Ingestion, chunking, search and ranking tuned until the right passages come back.", "Retrieval score"],
-        ["Build the answer layer", "Sprints", "Grounded answers with citations, access rules and an honest “I don’t know”.", "Production assistant"],
-        ["Keep it current", "Ongoing", "Sync jobs, feedback buttons and monthly quality checks as content changes.", "Monthly quality report"]] },
-    get: { h2: "A knowledge system <em>you can keep running.</em>", p: "Built on your infrastructure, with no lock-in to one AI provider.",
-      items: [["Knowledge assistant", "Web, Slack, Teams or in-app, wherever your people already work."], ["Ingestion pipelines", "Connectors that keep content in sync with its sources."], ["Search index", "Vector and keyword search tuned on your content."], ["Access control", "Permissions mirrored from your source systems."], ["Evaluation set", "Real questions and answers used to test every change."], ["Admin and feedback view", "See what people ask, where answers fail, and fix the gaps."]] },
-    stack: { h2: "Retrieval built on <em>proven tools.</em>", p: "Chosen for your data size, privacy rules and the systems you already run.",
-      groups: [STACK_MODELS, ["Retrieval and search", [["t-rag", "RAG pipelines", "#6366F1"], ["t-vector", "Vector databases", "#0EA5E9"], ["t-postgresql", "PostgreSQL + pgvector", "#4169E1"], ["t-elasticsearch", "Elasticsearch", "#005571"]]], ["Orchestration", [["t-langchain", "LangChain", "#1C3C3C"], ["t-supabase", "Supabase", "#3ECF8E"], ["t-temporal", "Temporal", "#141414"]]], STACK_SHIP] },
-    work: { h2: "Answers built on <em>data that was fixed first.</em>", p: "A retrieval layer not tied to one AI provider, on top of a cleaned data layer.", items: [CASE.gratefully] },
-    banner: { img: "assets/img/pages/tech-server-racks.jpg", h2: "Have documents nobody can find? <em>Let’s make them answer.</em>", p: "Tell us where your knowledge lives and what people ask. We will tell you what a reliable assistant would take." },
-    faq: { label: "RAG questions", h2: "Before you <em>build a knowledge assistant.</em>", items: [
-      ["What is RAG in simple terms?", "Retrieval-augmented generation means the AI first searches your own content for the relevant passages, then writes an answer using only those passages, with links back to them."],
-      ["Will it make things up?", "It is designed not to. Answers are grounded in retrieved sources, citations are shown, and when nothing relevant is found the assistant says so instead of guessing. We measure this on real questions before launch."],
-      ["Can people see documents they should not?", "No. Retrieval follows the same permissions as your source systems, so each user only gets answers from content they are allowed to read."],
-      ["Which sources can it read?", "Common ones include Google Drive, SharePoint, Confluence, Notion, help centres, ticketing tools, CRMs, PDFs and databases. Anything with an export or an API can usually be connected."],
-      ["How long does it take and what does it cost?", "A first assistant usually takes 4 to 8 weeks, depending on how many sources and how clean they are. After the free architecture design you get a fixed scope and quote."]] },
-    book: SUB_BOOK("knowledge assistant idea"),
-  },
-
-  /* ---------- AI Chatbot Development ---------- */
-  {
-    name: "AI Chatbot Development", title: "AI Chatbot Development Services",
-    desc: "AI chatbot development from Inoveys: support and sales chatbots for your website, app, WhatsApp and Instagram that resolve questions and hand over to a person with full context.",
-    heroTitle: "Chatbots that resolve the question, <em>not deflect it.</em>",
-    lead: "Support and sales chatbots for your website, app, WhatsApp and Instagram that answer from your own information, take simple actions and hand over to a person with the whole conversation attached.",
-    image: "assets/img/pages/chat-phone.jpg", heroCta2: "See what we build",
-    meta: `<span><b>Web</b> + WhatsApp + Instagram</span><span><b>Human</b> handover</span><span><b>Multi</b>-language</span><span><b>100%</b> code ownership</span>`,
-    formQ: "Where would the chatbot help most?",
-    def: { h2: "A good chatbot is measured by <em>questions resolved.</em>",
-      p: ["Most chatbots frustrate people because they guess, loop or refuse to let you reach a human. A useful one answers from your real policies and data, does simple things like checking an order, and knows when to pass the conversation on.",
-        "We design the conversation, the knowledge behind it and the handover together, then measure how many conversations end with the customer’s problem actually solved."],
-      facts: [["Typical launch", "4–8 weeks"], ["Channels", "web, app, WhatsApp, Instagram"], ["Handover", "full context to your team"]],
-      fit: ["Your team answers the same questions many times a day", "Customers expect replies outside office hours", "Answers depend on order, booking or account data", "You sell or support in more than one language"],
-      notFit: ["Most conversations need a specialist’s judgment", "You get only a handful of messages a week", "There is nobody to pick up the conversations the bot hands over"] },
-    caps: { h2: "Chatbots built around <em>your customers.</em>", p: "Designed for the questions people really ask, on the channels they already use.",
-      items: [["chat", "Website and in-app chat", "A chat widget that answers from your help content and account data, styled to your brand."],
-        ["phone", "WhatsApp and Instagram bots", "Sales and support on the messaging apps your customers prefer, through the official APIs."],
-        ["handshake", "Lead qualification", "Ask the right questions, score the lead and book a call or pass it to sales."],
-        ["people", "Human handover", "Hand over to an agent with the full conversation and context, so nobody repeats themselves."],
-        ["translate", "Multi-language support", "Reply in the customer’s language, including mixed languages such as Roman Urdu and English."],
-        ["chart", "Conversation analytics", "See what people ask, where the bot fails and how many conversations end resolved."]] },
-    pill: "Answering the same <span>questions</span> all day? Let’s see how many a chatbot could resolve.",
-    uses: { h2: "Where chatbots <em>pay for themselves.</em>", p: "High message volume, repeat questions and answers that live in your own systems.",
-      items: [[IND("food"), "Retail & e-commerce", "Order status and returns", "Where is my order, can I return this, what size should I pick, answered in seconds on WhatsApp."],
-        [IND("hospitality"), "Hospitality", "Bookings and guest questions", "Availability, booking changes and local questions handled around the clock."],
-        [IND("education"), "Education", "Admissions enquiries", "Programme, fee and deadline questions answered, with qualified applicants passed to admissions."],
-        [IND("real-estate"), "Real estate", "Lead qualification", "Budget, area and timing collected from every enquiry, with viewings booked for serious buyers."]] },
-    proc: { label: "How we build chatbots", h2: "Real questions first, <em>then the bot.</em>", p: "We start from your actual conversation history, so the chatbot is designed for what customers really ask.",
-      steps: [["Read the conversations", "Week 1", "We go through past chats, emails and tickets to find the questions worth automating.", "Question map"],
-        ["Design the flows", "Week 1–2", "What the bot answers, what it does, and exactly when it hands over to a person.", "Conversation design"],
-        ["Build & test", "Week 2–5", "The bot answers from your content and systems, tested against real past questions.", "Resolution score"],
-        ["Launch on your channels", "Sprints", "Live on web, app or WhatsApp, often to a share of traffic first.", "Live chatbot"],
-        ["Review & improve", "Ongoing", "Weekly review of failed conversations, new answers added, resolution rate tracked.", "Monthly chatbot report"]] },
-    get: { h2: "A chatbot your team <em>can manage.</em>", p: "Your team can see every conversation and update the answers without a developer.",
-      items: [["Live chatbot", "On the channels you choose, in your brand’s voice."], ["Knowledge connection", "Answers drawn from your help content and data."], ["Handover setup", "Connected to your helpdesk or inbox, with full context."], ["Admin view", "Review conversations, fix answers and see what is trending."], ["Analytics", "Resolution rate, handover rate and top unanswered questions."], ["Training for your team", "How to update content and handle handovers well."]] },
-    stack: { h2: "Built on the <em>official channels.</em>", p: "We use official messaging APIs and models chosen for speed, cost and language quality.",
-      groups: [STACK_MODELS, ["Channels", [[null, "WhatsApp Business API", "#25D366"], [null, "Instagram Messaging", "#E4405F"], [null, "Messenger", "#0866FF"], [null, "Web chat widget", "#05060A"]]], ["Knowledge and data", [["t-rag", "RAG pipelines", "#6366F1"], ["t-postgresql", "PostgreSQL", "#4169E1"], ["t-redis", "Redis", "#FF4438"]]], STACK_SHIP] },
-    work: { h2: "Conversations <em>at real scale.</em>", p: "Thousands of conversations across channels, without duplicate replies.", items: [CASE.revora] },
-    banner: { img: "assets/img/services/os-sales.jpg", h2: "Wondering what a chatbot could handle? <em>Send us a week of chats.</em>", p: "Share a sample of real conversations. We will tell you how many a well-built bot could resolve, and which it should not touch." },
-    faq: { label: "Chatbot questions", h2: "Before you <em>launch a chatbot.</em>", items: [
-      ["Can the chatbot work on WhatsApp and Instagram?", "Yes. We use the official WhatsApp Business API and Instagram messaging, along with web and in-app chat. One bot can answer on several channels with the same knowledge."],
-      ["What happens when the chatbot cannot answer?", "It hands over to a person in your helpdesk or inbox, with the full conversation attached, so the customer never has to repeat themselves. You decide when that happens."],
-      ["Can it answer in Urdu, Arabic or other languages?", "Yes. Modern models handle many languages, including mixed ones like Roman Urdu with English. We test quality in each language you need before launch."],
-      ["Can it look up orders or bookings?", "Yes, if your system has an API. The bot can check order status, bookings or account details, with limits on what it may change without a person."],
-      ["How long does it take and what does it cost?", "A first chatbot usually launches in 4 to 8 weeks. Messaging and model costs are estimated up front, and after the free architecture design you get a fixed scope and quote."]] },
-    book: SUB_BOOK("chatbot idea"),
-  },
-
-  /* ---------- Voice AI & Conversational AI ---------- */
-  {
-    name: "Voice AI & Conversational AI", title: "Voice AI & Conversational AI Development",
-    desc: "Voice AI development from Inoveys: voice agents that answer calls, book appointments and follow up, with natural turn-taking and a clean handover to a person.",
-    heroTitle: "Voice agents that sound natural <em>and know when to pass the call on.</em>",
-    lead: "We build voice agents that answer inbound calls, book appointments and make follow-up calls, with fast, natural turn-taking, your business data behind them and a smooth transfer to a person.",
-    image: "assets/img/pages/tech-dark-workstation.jpg", heroCta2: "See what we build",
-    meta: `<span><b>Low</b>-latency speech</span><span><b>Call</b> transfer</span><span><b>Transcripts</b> + summaries</span><span><b>100%</b> code ownership</span>`,
-    formQ: "What calls should the voice agent handle?",
-    def: { h2: "Voice AI is a conversation <em>in real time.</em>",
-      p: ["A voice agent listens, understands, decides and speaks, all within a fraction of a second, while the caller may interrupt, change their mind or talk over background noise.",
-        "Getting that to feel natural takes careful work on speed, turn-taking and fallbacks, plus clear rules for when the agent should transfer the call to a person."],
-      facts: [["Typical pilot", "6–10 weeks"], ["Calls", "inbound and outbound"], ["After each call", "transcript + summary"]],
-      fit: ["Your phone lines are busy with routine calls", "Callers often need bookings, status or simple answers", "You miss calls outside office hours", "Every call needs notes in your CRM afterwards"],
-      notFit: ["Most calls are sensitive or emotional conversations", "Call volume is very low", "Local rules prevent recording or automated calling for your use case"] },
-    caps: { h2: "Voice agents for <em>real phone lines.</em>", p: "Built on telephony you can rely on, with speech that keeps up with the caller.",
-      items: [["phone", "Inbound call handling", "Answer, understand the reason for the call and resolve it or route it to the right person."],
-        ["clock", "Booking and reminders", "Book, move and confirm appointments directly in your calendar or booking system."],
-        ["megaphone", "Outbound follow-ups", "Reminder, confirmation and follow-up calls, within the rules for automated calling."],
-        ["people", "Warm transfer to a person", "Hand the call to your team with a short summary, so the caller does not start again."],
-        ["doc", "Transcripts and summaries", "Every call transcribed, summarised and logged in your CRM automatically."],
-        ["translate", "Multi-language voices", "Natural voices and accents chosen for your callers, in the languages you serve."]] },
-    pill: "Phones ringing with the same <span>calls</span> every day? Let’s hear what a voice agent could take.",
-    uses: { h2: "Where voice agents <em>help most.</em>", p: "Routine calls with a clear outcome, at volumes your team struggles to keep up with.",
-      items: [["assets/img/work-emr.jpg", "Healthcare", "Appointment booking", "Patients book, move or confirm appointments by phone, any time of day."],
-        [IND("hospitality"), "Hospitality", "Reservations line", "Table and room bookings, opening hours and directions handled without a queue."],
-        [IND("automotive"), "Automotive", "Service scheduling", "Customers book a service slot and get reminder calls before the visit."],
-        [IND("real-estate"), "Real estate", "Enquiry follow-up", "Every listing enquiry gets a call back within minutes to qualify the lead."]] },
-    proc: { label: "How we build voice AI", h2: "Listen to real calls, <em>then design the voice.</em>", p: "We design around your actual call recordings, and pilot on a small share of calls before going wider.",
-      steps: [["Review real calls", "Week 1", "We study call reasons, length and outcomes to pick the calls worth automating.", "Call map"],
-        ["Design the conversation", "Week 1–2", "Script logic, voice, interruptions and exactly when to transfer to a person.", "Voice design"],
-        ["Build & test", "Week 2–6", "A working agent tested on recorded scenarios for speed, accuracy and tone.", "Test-call results"],
-        ["Pilot on live calls", "Sprints", "Live on a share of calls, with your team listening in and ready to take over.", "Live pilot"],
-        ["Scale & improve", "Ongoing", "Review transcripts weekly, fix weak spots and widen the share of calls.", "Monthly call report"]] },
-    get: { h2: "A voice agent <em>you stay in control of.</em>", p: "Recordings, transcripts and rules all stay with you.",
-      items: [["Live voice agent", "Connected to your phone number or a new one."], ["Call flows and rules", "What it handles, what it transfers and why."], ["Calendar and CRM links", "Bookings and call notes written to your systems."], ["Transcripts and summaries", "Searchable records of every call."], ["Quality dashboard", "Resolution, transfer rate and call outcomes."], ["Runbook", "How to update answers, voices and transfer rules."]] },
-    stack: { h2: "Real-time voice, <em>built to keep up.</em>", p: "Speech, models and telephony chosen for low delay and natural conversation.",
-      groups: [STACK_MODELS, ["Voice and telephony", [["t-livekit", "LiveKit", "#1F1F1F"], [null, "Speech-to-text", "#0EA5E9"], [null, "Text-to-speech", "#6366F1"], [null, "SIP telephony", "#05060A"]]], ["Data", [["t-postgresql", "PostgreSQL", "#4169E1"], ["t-redis", "Redis", "#FF4438"]]], STACK_SHIP] },
-    banner: { img: "assets/img/services/os-meeting.jpg", h2: "Curious how a voice agent would sound? <em>Let’s talk it through.</em>", p: "Tell us what your callers usually want. We will tell you which calls a voice agent could handle well, and which it should not." },
-    faq: { label: "Voice AI questions", h2: "Before you <em>put AI on the phone.</em>", items: [
-      ["Will callers know they are talking to AI?", "They should. We recommend the agent says so at the start, and in many places it is required. Being upfront also makes callers more patient with it."],
-      ["What if the caller interrupts or goes off-topic?", "The agent is built to handle interruptions and changes of topic. If it cannot help, it transfers the call to a person with a short summary."],
-      ["Can it use our existing phone number?", "Usually yes, by forwarding calls or connecting your phone system through SIP. We can also set up a new number for a pilot."],
-      ["Are calls recorded?", "Only if you choose to and the law allows it. Recordings and transcripts stay in your systems, with access limited to the people who need them."],
-      ["How long does it take and what does it cost?", "A pilot usually takes 6 to 10 weeks. Per-minute costs for speech and calls are estimated up front, and after the free architecture design you get a fixed scope and quote."]] },
-    book: SUB_BOOK("voice AI idea"),
-  },
-
-  /* ---------- AI Workflow Automation ---------- */
-  {
-    name: "AI Workflow Automation", title: "AI Workflow Automation Services",
-    desc: "AI workflow automation from Inoveys: repetitive back-office work handled end to end, reading inputs, deciding the next step and updating the systems you already use.",
-    heroTitle: "The repetitive work, handled <em>from inbox to updated record.</em>",
-    lead: "We automate back-office workflows end to end: reading emails and documents, deciding what happens next, updating your systems and asking a person only when something is unusual.",
-    image: IMG.processBoard, heroCta2: "See what we build",
-    meta: `<span><b>Works</b> with your tools</span><span><b>Exceptions</b> to people</span><span><b>Full</b> audit trail</span><span><b>100%</b> code ownership</span>`,
-    formQ: "Which process takes too much time today?",
-    def: { h2: "Automation with AI handles <em>the messy middle.</em>",
-      p: ["Classic automation follows fixed rules and breaks on anything unexpected. AI can read an email, understand an invoice or judge which queue a request belongs in, which covers the messy steps rules could not.",
-        "We combine the two: plain rules where they are enough, AI only where judgment is needed, and a person for the exceptions. Every step is logged so you can see what happened and why."],
-      facts: [["Typical first workflow", "3–8 weeks"], ["Connects to", "email, ERP, CRM, sheets, APIs"], ["Oversight", "exception queue + audit log"]],
-      fit: ["People copy information between systems every day", "The work follows a pattern with some variation", "Mistakes are costly but easy to check", "Volume is growing faster than the team"],
-      notFit: ["The process changes every week", "Each case needs a long conversation with the customer", "The systems involved have no API or export at all"] },
-    caps: { h2: "Workflows automated <em>end to end.</em>", p: "From the first email or file to the final updated record, with people where they add value.",
-      items: [["doc", "Invoice and order processing", "Read invoices and orders, match them, check the numbers and post them to your system."],
-        ["chat", "Email triage and routing", "Read incoming email, work out what it is about and route or answer it."],
-        ["chart", "Automated reporting", "Reports pulled from several systems, summarised in plain language and sent on schedule."],
-        ["plug", "System-to-system sync", "Keep CRM, ERP, spreadsheets and tools in step without copy and paste."],
-        ["people", "Exception queues", "Anything unusual goes to the right person with the context they need to decide."],
-        ["shield", "Audit trails", "Every automated step recorded, so finance and compliance can see what happened."]] },
-    pill: "Copying data between <span>systems</span> every day? Let’s see what can run on its own.",
-    uses: { h2: "Where automation <em>frees the most time.</em>", p: "High-volume work with a clear pattern and a clear owner for the exceptions.",
-      items: [[IND("logistics"), "Logistics", "Shipping documents", "Bills of lading and delivery notes read, checked and entered automatically."],
-        [IND("manufacturing"), "Manufacturing", "Purchase order handling", "Supplier confirmations matched to orders, with mismatches flagged for a buyer."],
-        [IND("food"), "Food & retail", "Supplier invoices", "Invoices from many suppliers captured, checked against deliveries and posted."],
-        ["assets/img/out-accounting.jpg", "Professional services", "Weekly client reporting", "Data gathered from several tools and turned into a clear weekly summary."]] },
-    proc: { label: "How we automate", h2: "Map the process, <em>then remove the busywork.</em>", p: "We automate the process as it really runs, not as it is written down, and keep people on the decisions that need them.",
-      steps: [["Map the process", "Week 1", "We sit with the people who do the work and record every step, system and exception.", "Process map"],
-        ["Choose what to automate", "Week 1–2", "Rules where rules work, AI where judgment is needed, people for the rest.", "Automation plan"],
-        ["Build & test", "Week 2–6", "The workflow runs on real past cases side by side with your team.", "Accuracy report"],
-        ["Go live", "Sprints", "Live with an exception queue, alerts and a simple way to pause it.", "Live workflow"],
-        ["Measure & extend", "Ongoing", "Time saved and error rates tracked, then the next process automated.", "Monthly automation report"]] },
-    get: { h2: "Automation your team <em>can see into.</em>", p: "No hidden scripts: every workflow is documented, monitored and yours.",
-      items: [["Live automated workflow", "Running on reliable infrastructure in your cloud."], ["Process map", "The workflow as it really runs, step by step."], ["Exception queue", "Where people handle the cases the automation should not."], ["Monitoring and alerts", "Know straight away if something fails or slows down."], ["Audit log", "A record of every automated action."], ["Hand-over and training", "How to adjust rules and handle exceptions."]] },
-    stack: { h2: "Durable workflows, <em>not fragile scripts.</em>", p: "Tools chosen so long-running work retries safely and never runs twice.",
-      groups: [STACK_MODELS, ["Workflow engines", [["t-temporal", "Temporal", "#141414"], [null, "n8n", "#EA4B71"], [null, "Webhooks", "#05060A"], ["t-mcp", "Model Context Protocol", "#191919"]]], ["Data", [["t-postgresql", "PostgreSQL", "#4169E1"], ["t-redis", "Redis", "#FF4438"], ["t-supabase", "Supabase", "#3ECF8E"]]], STACK_SHIP] },
-    work: { h2: "Work routed to the <em>right place, automatically.</em>", p: "An orchestrator that routes work across sales, purchasing, inventory and accounting.", items: [CASE.bloomstack] },
-    banner: { img: IMG.whiteboard, h2: "Know a process that eats your week? <em>Walk us through it.</em>", p: "Show us how the work is done today. We will tell you which steps can run on their own and what it would save." },
-    faq: { label: "Automation questions", h2: "Before you <em>automate a process.</em>", items: [
-      ["How is this different from Zapier or simple automation?", "Simple automation follows fixed rules. We use those where they work, and add AI for the steps that need reading or judgment, such as understanding an email or an invoice. We also build for reliability, so long-running work retries safely and never runs twice."],
-      ["What happens when the automation gets something wrong?", "Uncertain cases go to an exception queue for a person to decide. Every action is logged, alerts fire on failures, and any workflow can be paused at once."],
-      ["Do we need to replace our current systems?", "No. We connect to the tools you already use through their APIs, exports or email. Replacing systems is rarely needed to automate the work between them."],
-      ["Which process should we automate first?", "One with high volume, a clear pattern, an owner for exceptions and mistakes that are easy to check. We help you pick it in the free architecture design."],
-      ["How long does it take and what does it cost?", "A first workflow usually takes 3 to 8 weeks. After the free architecture design you get a fixed scope and quote, with no hidden charges."]] },
-    book: SUB_BOOK("automation idea"),
-  },
-
-  /* ---------- Document AI & OCR ---------- */
-  {
-    name: "Document AI & OCR", title: "Document AI & OCR Development",
-    desc: "Document AI and OCR from Inoveys: extract, classify and verify data from invoices, IDs, contracts and forms, with confidence scores and review queues.",
-    heroTitle: "Data out of documents, <em>checked before it counts.</em>",
-    lead: "We build document AI that reads invoices, IDs, contracts and forms, extracts the fields you need, checks them, and sends anything uncertain to a person before it reaches your systems.",
-    image: "assets/img/work-kyc.jpg", heroCta2: "See what we build",
-    meta: `<span><b>Confidence</b> per field</span><span><b>Review</b> queue</span><span><b>Scans</b> + photos + PDFs</span><span><b>100%</b> code ownership</span>`,
-    formQ: "Which documents do you process today?",
-    def: { h2: "Document AI reads like a person, <em>at the speed of software.</em>",
-      p: ["Old OCR turned images into text and stopped there. Document AI understands what the document is, finds the fields that matter, even in messy scans or phone photos, and checks them against your rules.",
-        "Every extracted field gets a confidence score. High-confidence documents flow straight through; anything doubtful goes to a review queue, so accuracy stays high without checking everything by hand."],
-      facts: [["Typical first pipeline", "4–8 weeks"], ["Inputs", "PDFs, scans, photos, email attachments"], ["Output", "clean fields in your system"]],
-      fit: ["Your team types data from documents into systems", "Documents arrive in many layouts and qualities", "Errors cause rework, delays or compliance risk", "Volume makes checking everything by hand slow"],
-      notFit: ["You handle only a few documents a month", "Documents are already structured data, such as a clean export", "Nobody can define which fields matter"] },
-    caps: { h2: "Document pipelines <em>built for accuracy.</em>", p: "From the uploaded file to verified data in your system, with people checking only what needs it.",
-      items: [["scan", "Field extraction", "Pull names, dates, totals, line items and clauses from documents of any layout."],
-        ["tag", "Document classification", "Recognise what each document is and route it to the right process."],
-        ["shield", "KYC and ID checks", "Read IDs and proof-of-address documents and check them against the application."],
-        ["check", "Validation rules", "Totals add up, dates make sense, fields match your records, or the document is flagged."],
-        ["people", "Human review queue", "A simple screen where your team checks only the uncertain fields, side by side with the document."],
-        ["plug", "System integration", "Verified data posted to your ERP, CRM or database automatically."]] },
-    pill: "Typing data from <span>documents</span> by hand? Let’s see how much a pipeline could take.",
-    uses: { h2: "Where document AI <em>removes the most typing.</em>", p: "High volumes of documents that feed a decision or a system.",
-      items: [[IND("enterprise"), "Finance", "KYC and onboarding", "ID and address documents read and checked, so customers are onboarded faster."],
-        [IND("logistics"), "Logistics", "Delivery and customs papers", "Shipping documents read and matched to orders without manual entry."],
-        [IND("legal"), "Legal", "Contract clause extraction", "Key dates, parties and clauses pulled from contracts into a searchable register."],
-        ["assets/img/work-emr.jpg", "Healthcare", "Forms and referrals", "Patient forms and referral letters turned into structured records for staff to confirm."]] },
-    proc: { label: "How we build document AI", h2: "Your documents first, <em>then the model.</em>", p: "We test on a real sample of your documents, including the bad scans, before promising any accuracy.",
-      steps: [["Collect a sample", "Week 1", "Real documents across layouts and qualities, plus the correct values for each.", "Labelled sample"],
-        ["Define fields and rules", "Week 1–2", "Which fields matter, what makes them valid, and what goes to review.", "Field spec"],
-        ["Build & measure", "Week 2–5", "Extraction tested on the sample, with accuracy measured field by field.", "Accuracy report"],
-        ["Launch with review", "Sprints", "Live with a review queue, so nothing uncertain reaches your systems unchecked.", "Live pipeline"],
-        ["Improve", "Ongoing", "Corrections from reviewers feed back in, and accuracy is tracked monthly.", "Monthly accuracy report"]] },
-    get: { h2: "A pipeline with <em>accuracy you can see.</em>", p: "Accuracy measured on your own documents, reported field by field.",
-      items: [["Live document pipeline", "Upload, email or API in, verified data out."], ["Field specification", "Every field, its rules and its review threshold."], ["Review screen", "Uncertain fields checked side by side with the document."], ["Accuracy reports", "Per field and per document type, over time."], ["Integration", "Data written to your systems once verified."], ["Secure storage rules", "Retention and access set to your compliance needs."]] },
-    stack: { h2: "Extraction tools chosen <em>for your documents.</em>", p: "OCR, vision models and rules combined, depending on layouts, languages and privacy needs.",
-      groups: [STACK_MODELS, ["Extraction", [[null, "OCR engines", "#05060A"], [null, "Vision LLMs", "#6366F1"], ["t-pytorch", "PyTorch", "#EE4C2C"], ["t-python", "Python", "#3776AB"]]], ["Storage and queues", [["t-postgresql", "PostgreSQL", "#4169E1"], ["t-redis", "Redis", "#FF4438"], ["t-amazonwebservices", "AWS", "#232F3E"]]], ["Shipping it", [["t-nodedotjs", "Node.js", "#5FA04E"], ["t-docker", "Docker", "#2496ED"], ["t-googlecloud", "Google Cloud", "#4285F4"]]]] },
-    banner: { img: "assets/img/pages/tech-strategy-session.jpg", h2: "Drowning in paperwork? <em>Send us twenty samples.</em>", p: "Share a handful of real documents. We will tell you what accuracy is realistic and what would still need a person." },
-    faq: { label: "Document AI questions", h2: "Before you <em>automate document entry.</em>", items: [
-      ["How accurate is document AI?", "It depends on your documents. We measure accuracy on a real sample, field by field, before launch. Uncertain fields go to a person, so the data that reaches your systems is checked."],
-      ["Can it read handwriting and phone photos?", "Often, yes. Modern vision models handle photos, skewed scans and much handwriting. We test your worst examples early so expectations are honest."],
-      ["Which languages are supported?", "Most major languages, including Arabic and Urdu script. We confirm quality on your own documents in each language you need."],
-      ["Is it secure for IDs and financial documents?", "Documents are processed in your cloud where possible, encrypted, kept only as long as you need, and visible only to authorised people. An NDA is signed before any samples are shared."],
-      ["How long does it take and what does it cost?", "A first pipeline usually takes 4 to 8 weeks. After the free architecture design you get a fixed scope and quote, including expected running costs per document."]] },
-    book: SUB_BOOK("document AI idea"),
-  },
-
-  /* ---------- Computer Vision & Machine Learning ---------- */
-  {
-    name: "Computer Vision & Machine Learning", title: "Computer Vision & Machine Learning Development",
-    desc: "Computer vision and machine learning from Inoveys: image, video and predictive models trained on your data and run in production, monitored so accuracy does not drift.",
-    heroTitle: "Models that work on your data, <em>not only in the lab.</em>",
-    lead: "We build image, video and predictive models trained on your own data, put them into production inside your product or operations, and monitor them so accuracy does not quietly drift.",
-    image: "assets/img/pages/tech-circuit-board.jpg", heroCta2: "See what we build",
-    meta: `<span><b>Trained</b> on your data</span><span><b>Cloud</b>, app or edge</span><span><b>Drift</b> monitoring</span><span><b>100%</b> code ownership</span>`,
-    formQ: "What should the model see or predict?",
-    def: { h2: "Machine learning turns your data <em>into decisions.</em>",
-      p: ["Computer vision models recognise what is in an image or video: defects, products, people counts, damage. Predictive models learn from your history to forecast demand, score risk or recommend the next best item.",
-        "The model is often the easy part. The hard parts are getting the right data, measuring accuracy honestly and keeping the model working as the real world changes. That is where we spend our time."],
-      facts: [["Typical first model", "6–12 weeks"], ["Runs in", "cloud, mobile app or edge device"], ["After launch", "accuracy and drift monitoring"]],
-      fit: ["You have, or can collect, data about the decision", "The decision is made often and costs time or money", "Being right more often has a clear value", "A person can check the result when it matters"],
-      notFit: ["There is little or no historical data", "A simple rule already gets it right", "Nobody will act on the prediction"] },
-    caps: { h2: "Models built <em>for production.</em>", p: "Trained, tested and deployed where they are needed, then watched over time.",
-      items: [["eye", "Visual inspection", "Detect defects, damage or missing items in images from cameras or phones."],
-        ["image", "Object detection and counting", "Find, count and track products, vehicles or people in images and video."],
-        ["chart", "Forecasting", "Predict demand, sales or workload from your history and known drivers."],
-        ["target", "Scoring and classification", "Score leads, risk or churn so your team acts on the right cases first."],
-        ["spark", "Recommendation engines", "Suggest the next product, article or action based on behaviour."],
-        ["refresh", "MLOps and monitoring", "Pipelines to retrain, deploy and monitor models so accuracy holds up."]] },
-    pill: "Have data and a <span>decision</span> to improve? Let’s check if a model can help.",
-    uses: { h2: "Where models <em>make a measurable difference.</em>", p: "Frequent decisions with data behind them and a clear cost when they go wrong.",
-      items: [[IND("manufacturing"), "Manufacturing", "Quality inspection", "Cameras on the line flag defects, with uncertain items sent for a manual check."],
-        [IND("agriculture"), "Agriculture", "Crop and yield monitoring", "Images and field data used to spot problems early and forecast yield."],
-        [IND("ecommerce"), "Retail & e-commerce", "Demand forecasting and recommendations", "Better stock planning and product suggestions from sales history."],
-        [IND("media"), "Consumer apps", "Vision inside the app", "On-device or cloud vision that ships as a real feature in users’ hands."]] },
-    proc: { label: "How we build models", h2: "Prove the signal, <em>then build the model.</em>", p: "We check early whether your data can support the accuracy you need, before investing in a full build.",
-      steps: [["Frame the decision", "Week 1", "What the model decides, what accuracy is useful and what a wrong answer costs.", "Problem definition"],
-        ["Check the data", "Week 1–3", "Is there enough good data? If not, we plan how to collect and label it.", "Data readiness check"],
-        ["Baseline & prototype", "Week 3–6", "A simple baseline first, then better models, all measured on held-out data.", "Accuracy report"],
-        ["Deploy", "Sprints", "The model runs in your product, cloud or on the device, with fallbacks.", "Production model"],
-        ["Monitor & retrain", "Ongoing", "Accuracy and drift tracked, with retraining when the world changes.", "Monthly model report"]] },
-    get: { h2: "A model you can <em>trust and maintain.</em>", p: "Everything needed to retrain and run the model stays with you.",
-      items: [["Production model", "Deployed where it is used: cloud, app or edge."], ["Data pipeline", "How data is collected, cleaned and labelled."], ["Evaluation report", "Accuracy on held-out data, including where it fails."], ["Monitoring", "Alerts when accuracy or input data starts to drift."], ["Retraining pipeline", "A repeatable way to update the model with new data."], ["Model documentation", "What it does, its limits and how to use it safely."]] },
-    stack: { h2: "Proven ML tools, <em>chosen per problem.</em>", p: "From classic models to deep learning, picked for accuracy, speed and where the model must run.",
-      groups: [["Machine learning", [["t-pytorch", "PyTorch", "#EE4C2C"], ["t-tensorflow", "TensorFlow", "#FF6F00"], ["t-scikitlearn", "scikit-learn", "#F7931E"], ["t-huggingface", "Hugging Face", "#FF9D00"]]], ["Vision", [[null, "OpenCV", "#5C3EE8"], [null, "YOLO models", "#05060A"], ["t-gemini", "Vision LLMs", "#4285F4"]]], ["Data and MLOps", [["t-postgresql", "PostgreSQL", "#4169E1"], ["t-snowflake", "Snowflake", "#29B5E8"], ["t-kubernetes", "Kubernetes", "#326CE5"]]], STACK_SHIP] },
-    work: { h2: "Vision that <em>ships to real users.</em>", p: "A vision pipeline built into a native consumer app, not a lab demo.", items: [CASE.suuvo] },
-    banner: { img: "assets/img/services/ai-robot.jpg", h2: "Have data and a hunch? <em>Let’s test the signal.</em>", p: "Tell us the decision and the data you have. We will tell you honestly if a model can do better than today." },
-    faq: { label: "ML questions", h2: "Before you <em>build a model.</em>", items: [
-      ["How much data do we need?", "It depends on the problem. Some vision tasks work with a few hundred labelled images using pretrained models; forecasting usually needs a year or more of history. We check your data early and tell you honestly."],
-      ["Can the model run on a phone or device?", "Yes. Models can run in the cloud, inside a mobile app or on edge devices such as cameras, depending on speed, cost and privacy needs."],
-      ["How do we know the model is accurate?", "We measure it on data it has never seen, report where it fails, and compare it with how the decision is made today. After launch we keep tracking accuracy on real cases."],
-      ["What happens when the model gets worse over time?", "Monitoring watches for drift in the input data and in accuracy. When it slips, the retraining pipeline updates the model with fresh data."],
-      ["How long does it take and what does it cost?", "A first production model usually takes 6 to 12 weeks, depending on data readiness. After the free architecture design you get a fixed scope and quote."]] },
-    book: SUB_BOOK("model idea"),
-  },
-];
-const aiSubPages = AI_SUBS.map((c) => subDetail(SERVICE_MENU[0], c));
+/* Every category with a "dir" reads tools/content/<dir>/*.mjs: hub.mjs is its main page, the rest its sub-pages. */
+const loadDocs = async (dir) => {
+  const docs = {}, base = path.join(ROOT, "tools/content", dir);
+  if (fs.existsSync(base)) for (const f of fs.readdirSync(base).filter((x) => x.endsWith(".mjs")))
+    docs[f.slice(0, -4)] = (await import(pathToFileURL(path.join(base, f)).href)).default;
+  return docs;
+};
+const DOCS = {};
+for (const cat of SERVICE_MENU.filter((c) => c.dir)) DOCS[cat.id] = await loadDocs(cat.dir);
+/* hub first, then its sub-pages; each one's FAQs go to the FAQ page in that order, ahead of the other services */
+const otherFaqs = FAQ_SOURCES.splice(0);
+const hubs = {}, subPages = [];
+for (const cat of SERVICE_MENU.filter((c) => c.dir)) {
+  const docs = DOCS[cat.id];
+  if (!docs.hub) throw new Error(`missing tools/content/${cat.dir}/hub.mjs`);
+  hubs[cat.id] = docPage(cat, docs.hub)[1];
+  for (const label of cat.subs) {
+    const doc = docs[subSlug(label)];
+    if (!doc) throw new Error(`missing tools/content/${cat.dir}/${subSlug(label)}.mjs`);
+    subPages.push(docPage(cat, doc));
+  }
+}
+FAQ_SOURCES.push(...otherFaqs);
 
 /* ---------------- write pages ---------------- */
-const out = { [P.services]: svcPage, [P.who]: who, [P.build]: build, [P.how]: how, [P.work]: work, [P.people]: people, [P.contact]: contact, [P.faqs]: faqPageBuild(), [P.blog]: blog, [P.careers]: careers, "ai-development.html": aiDev, "software-development.html": softwareDev, "cloud-data-devops.html": cloudDev, "micro-founders.html": microFounders, "other-services.html": otherServices };
+const out = { [P.services]: svcPage, [P.who]: who, [P.build]: build, [P.how]: how, [P.work]: work, [P.people]: people, [P.contact]: contact, [P.faqs]: resolveLinks(faqPageBuild()), [P.blog]: blog, [P.careers]: careers, "ai-development.html": hubs["ai-development"], "software-development.html": hubs["software-development"], "cloud-data-devops.html": hubs["cloud-data-devops"], "micro-founders.html": microFounders, "other-services.html": otherServices };
 for (const [file, html] of Object.entries(out)) fs.writeFileSync(path.join(ROOT, file), html);
-fs.mkdirSync(path.join(ROOT, AI_SUB_DIR), { recursive: true });
-for (const [file, html] of aiSubPages) fs.writeFileSync(path.join(ROOT, file), html);
+for (const [file] of subPages) fs.mkdirSync(path.join(ROOT, path.dirname(file)), { recursive: true });
+for (const [file, html] of subPages) fs.writeFileSync(path.join(ROOT, file), html);
 
 /* ---------------- sync the home page ---------------- */
 const homeFile = path.join(ROOT, P.home);
@@ -2862,5 +2341,5 @@ const map = [
 for (const [re, to] of map) home = home.replace(re, to);
 fs.writeFileSync(homeFile, home);
 
-console.log("built:", Object.keys(out).join(", "), "+", aiSubPages.map(([f]) => f).join(", "), "+ synced", P.home);
+console.log("built:", Object.keys(out).join(", "), "+", subPages.map(([f]) => f).join(", "), "+ synced", P.home);
 console.log("images:", JSON.stringify(IMG, null, 1));
