@@ -59,9 +59,10 @@ const SPRITE = `  <svg width="0" height="0" style="position:absolute" aria-hidde
 const ARROW = `<span class="btn__icon"><svg><use href="#i-arrow"/></svg></span>`;
 const btn = (label, href, cls = "btn--lime btn--lg") => `<a class="btn ${cls}" href="${href}"><span class="btn__label">${label}</span>${ARROW}</a>`;
 const linkArrow = (label, href) => `<a class="link-arrow" href="${href}">${label} <svg><use href="#i-arrow"/></svg></a>`;
+const pad2 = (n) => String(n).padStart(2, "0");
 const label = (idx, text) => `<div class="label" data-reveal>${idx ? `<span class="label__idx">${idx}</span>` : ""}${text}</div>`;
 const n2 = (n) => String(n).padStart(2, "0");
-const FAQ_SOURCES = []; // filled by svcDetail and docPage, read by the FAQ page
+const FAQ_SOURCES = []; // filled by docPage and flexPage, read by the FAQ page
 
 /* ---------------- shared chrome ---------------- */
 
@@ -78,13 +79,13 @@ const SERVICE_MENU = [
   { id: "cloud-data-devops", dir: "cloud-data-devops", title: "Cloud, Data & DevOps", short: "Reliable infrastructure, data pipelines and production-ready systems.", href: "services.html#cloud",
     icon: '<path d="M12.5 4a6.5 6.5 0 0 1 6.2 4.6A5.5 5.5 0 0 1 17.5 20H7A6 6 0 0 1 5.9 8.1 6.5 6.5 0 0 1 12.5 4z"/>',
     subs: ["Cloud Architecture & Deployment", "DevOps & CI/CD", "AWS, Azure & GCP Solutions", "Data Engineering & ETL", "Data Analytics & BI", "MLOps & LLMOps", "Kubernetes & Containerization", "Cloud Security & Monitoring"] },
-  { id: "micro-founders", title: "Micro-Founders", short: "A senior engineer or AI expert embedded in your team.", href: "how-we-work.html#models",
+  { id: "micro-founders", title: "Micro-Founders", short: "A senior engineer or AI expert embedded in your team.", href: "micro-founders.html",
     icon: '<circle cx="12" cy="7.5" r="4.2"/><path d="M3.9 19.9C4.6 15.8 8 13.4 12 13.4s7.4 2.4 8.1 6.5a1.3 1.3 0 0 1-1.3 1.6H5.2a1.3 1.3 0 0 1-1.3-1.6z"/>',
     blurb: "Senior engineers and AI specialists who own your product like a co-founder would. They join your standups and tools, shape scope and stay accountable for the result, on a flexible monthly arrangement.",
     subs: [] },
-  { id: "others", title: "Others", short: "Marketing, sales and video editing support.", href: "contact.html",
+  { id: "others", title: "Beyond the Build", short: "Go-to-market: marketing and sales for what you built.", href: "beyond-the-build.html",
     icon: '<rect x="3" y="3" width="8" height="8" rx="2.2"/><rect x="13" y="3" width="8" height="8" rx="2.2"/><rect x="3" y="13" width="8" height="8" rx="2.2"/><path d="M17 13a1.1 1.1 0 0 1 1.1 1.1v1.8h1.8a1.1 1.1 0 1 1 0 2.2h-1.8v1.8a1.1 1.1 0 1 1-2.2 0v-1.8h-1.8a1.1 1.1 0 1 1 0-2.2h1.8v-1.8A1.1 1.1 0 0 1 17 13z"/>',
-    subs: ["Marketing Services", "Sales Services", "Video Editing Services"] },
+    subs: [["Marketing", "beyond-the-build/marketing.html"], ["Sales", "beyond-the-build/sales.html"]] },
 ];
 
 /* One-line description under each sub-service in the mega-menu (keyed by the sub's label). */
@@ -113,9 +114,8 @@ const SUB_DESC = {
   "MLOps & LLMOps": "Deploy, monitor and improve models in production",
   "Kubernetes & Containerization": "Portable, scalable workloads on Docker and K8s",
   "Cloud Security & Monitoring": "Access control, alerts and audits from day one",
-  "Marketing Services": "Campaigns, content and growth for your launch",
-  "Sales Services": "Outreach and pipeline support to win early customers",
-  "Video Editing Services": "Product demos, explainers and social video",
+  "Marketing": "Brand, positioning, SEO and AI search, LinkedIn and content",
+  "Sales": "Outbound set up and run with you, for your first customers",
 };
 /* "Technology" column of the mega-menu: a short pick from the home page's full stack (#technologies). */
 const MEGA_TECH = ["React.js", "Next.js", "Angular", "Vue.js", "Node.js", "Python", ".NET", "TypeScript", "Swift", "Kotlin", "Flutter", "OpenAI", "LangChain", "AWS", "Docker", "PostgreSQL"];
@@ -126,7 +126,7 @@ const amp = (s) => s.replace(/&(?!amp;)/g, "&amp;");
    Build a page with the planned file name and re-run the script: the menu links to it automatically. */
 const slugify = (t) => t.toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const pageOr = (file, fallback) => (fs.existsSync(path.join(ROOT, file)) ? file : fallback);
-const catPage = (c) => (c.id === "others" ? "other-services.html" : c.id + ".html");
+const catPage = (c) => (c.id === "others" ? "beyond-the-build.html" : c.id + ".html");
 const catHref = (c) => pageOr(catPage(c), c.href);
 /* sub-service file names follow the content docs' URL slugs (inoveys.com/services/<dir>/<slug>/) */
 const SUB_SLUG = {
@@ -174,7 +174,7 @@ ${SERVICE_MENU.map((c, i) => `                <a class="mega__cat${i === 0 ? " i
 ${SERVICE_MENU.map((c, i) => `                <div class="mega__panel${i === 0 ? " is-active" : ""}" data-mega-panel="${c.id}">
 ${c.blurb ? `                  <p class="mega__blurb">${c.blurb}</p>\n` : ""}${c.subs.length ? `                  <ul class="mega__subs">
 ${c.subs.map((sub) => { const [label, href] = Array.isArray(sub) ? sub : [sub, subHref(c, sub)]; return `                    <li><a href="${href}"><b>${amp(label)}</b>${SUB_DESC[label] ? `<small>${SUB_DESC[label]}</small>` : ""}</a></li>`; }).join("\n")}
-                  </ul>\n` : ""}                  <a class="mega__more" href="${catHref(c)}">${c.id === "micro-founders" ? "Embed a micro-founder" : c.id === "others" ? "Talk to us about it" : "Explore " + amp(c.title)} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                  </ul>\n` : ""}                  <a class="mega__more" href="${catHref(c)}">${c.id === "micro-founders" ? "Embed a micro-founder" : c.id === "others" ? "Explore Beyond the Build" : "Explore " + amp(c.title)} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
                 </div>`).join("\n")}
               </div>
               <aside class="mega__aside">
@@ -611,276 +611,140 @@ const compareRows = [
   ["Communication", "Status updates when you ask for them", "Open and ongoing. No black-box phases"],
   ["What happens at launch", "Engagement typically ends at hand-off", "We stay invested after launch"],
 ];
-const compareTable = (head, rows) => `<div class="compare" role="table">
+const compareTable = (head, rows) => `<div class="compare"${head.length !== 3 ? ` style="--cols:${head.length - 1}"` : ""} role="table">
           <div class="compare__row compare__head" role="row">${head.map((h) => `<span role="columnheader">${h}</span>`).join("")}</div>
-${rows.map((r) => `          <div class="compare__row" role="row">${r.map((c) => `<span role="cell">${c}</span>`).join("")}</div>`).join("\n")}
+${rows.map((r) => `          <div class="compare__row" role="row">${r.map((c, j) => `<span role="cell"${head.length !== 3 && j ? ` data-h="${head[j]}"` : ""}>${c}</span>`).join("")}</div>`).join("\n")}
         </div>`;
 
-const how = page({
-  file: P.how, active: "how", title: "How We Work",
-  description: "Decide first, build once. Every Inoveys engagement runs through five questions before any code is written.",
-  body: hero({
-    crumb: "<span>How we work</span>", eyebrow: "Our philosophy",
-    title: "Decide first. <em>Build once.</em>",
-    lead: "Building software is easy. Building the right product, the first time, is not.",
-    image: IMG.rebar,
-    actions: btn("Start a conversation", P.contact) + btn("See real projects", P.work, "btn--ghost btn--lg"),
-    meta: "<span><b>5</b> questions before code</span><span><b>2</b> ways to work with us</span><span><b>0</b> hidden charges</span>",
-  }) + `
-    <!-- ============ HOW WE DECIDE ============ -->
-    <section class="section section--light rounded-top" data-theme="light" id="decide">
-      <div class="container">
-        <div class="section-head--split">
-          <div>
-            ${label("01", "How we decide")}
-            <h2 class="h2" data-split>Five questions. <em>Then</em> code.</h2>
-          </div>
-          <p class="body-lg muted" data-reveal>Every Inoveys engagement runs through the same five questions before anything gets built.</p>
-        </div>
-        <div class="qs">
-${qs.map(([h, p], i) => `          <article class="q" data-reveal><span class="q__num">0${i + 1}</span><h3>${h}</h3><p>${p}</p></article>`).join("\n")}
-        </div>
-        <p class="qs__note q-note--light" data-reveal><b>It isn't a checklist.</b> It's the filter that decides what gets built, what waits, and what never needed to exist.</p>
-      </div>
-    </section>
-
-    <!-- ============ WHAT CHANGES ============ -->
-    <section class="section section--dark rounded-top" data-theme="dark" id="what-changes">
-      <div class="container">
-        <div class="section-head--split">
-          <div>
-            ${label("02", "The difference")}
-            <h2 class="h2" data-split>What changes when you <em>work with us.</em></h2>
-          </div>
-          <p class="body-lg muted" data-reveal>Freelancers and agencies aren't wrong for every job. They're the wrong fit for a product that still needs deciding, not just building.</p>
-        </div>
-        <div data-reveal>
-        ${compareTable(["What we looked at", "The usual pattern", "With Inoveys"], compareRows)}
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ ENGAGEMENT MODELS ============ -->
-    <section class="section section--light rounded-top" data-theme="light" id="models">
-      <div class="container">
-        <div class="section-head--split">
-          <div>
-            ${label("03", "Engagement models")}
-            <h2 class="h2" data-split>How you can <em>work with us.</em></h2>
-          </div>
-          <p class="body-lg muted" data-reveal>Two paths. Both senior-led, both priced upfront, both measured on outcomes, not hours.</p>
-        </div>
-        <div class="models">
-          <article class="model" data-reveal>
-            <span class="chip model__tag">Path 01</span>
-            <h3>Build My Product</h3>
-            <p>End-to-end product engineering, from discovery through launch and post-launch support.</p>
-            <div class="model__best"><b>Best for</b><p>Founders building an MVP, a new AI product, or modernizing an existing one.</p></div>
-            ${linkArrow("Start with this path", P.contact + "?path=build-my-product")}
-          </article>
-          <span class="models__or mono" aria-hidden="true">or</span>
-          <article class="model model--lime" data-reveal>
-            <span class="chip model__tag">Path 02</span>
-            <h3>Embed a Micro-Founder</h3>
-            <p>Senior micro-founders integrated directly into your team and workflows.</p>
-            <div class="model__best"><b>Best for</b><p>Product leads scaling delivery without a slow internal hire.</p></div>
-            ${linkArrow("Start with this path", P.contact + "?path=embed-a-micro-founder")}
-          </article>
-        </div>
-      </div>
-    </section>
-` + endCta({
-    title: "This is the standard. Here's the <em>proof it holds up.</em>",
-    text: "Real products, in production, built the same way every time.",
-    actions: btn("See real projects", P.work, "btn--lime btn--xl magnetic") + linkArrow("Start a conversation", P.contact),
-    image: IMG.whiteboard,
-  }),
-});
 
 /* ================================================================
    OUR WORK
    ================================================================ */
-const cases = [
-  { id: "cloaked", name: "Cloaked", logo: ["assets/img/clients/cloaked.svg", 190, 34, "#faf7f0"], sector: "Consumer privacy · Backend infrastructure",
-    tagline: "Backend ready ahead of a $400M funding round.",
-    challenge: "A privacy and identity platform needed backend infrastructure that would hold up under real production concurrency.",
-    built: "A rebuilt backend designed around real load: concurrency, reliability and the data paths that matter most.",
-    result: "Infrastructure ready before the company closed a $400M funding round. We don’t claim the round, only that the backend was ready for it.",
-    stat: ["$400M", "funding round closed"], tags: ["Product modernization", "Backend", "Privacy & identity"],
-    img: "assets/img/pages/case-cloaked-privacy.jpg", alt: "Smartphone showing a security lock screen" },
-  { id: "gratefully", name: "gratefully.ai", word: "gratefully<i>.ai</i>", sector: "Nonprofit · Donor intelligence",
-    tagline: "Fix the data first, then add the AI.",
-    challenge: "Donor history was scattered across a CRM, gift records, notes and email, so no assistant built on it could be trusted.",
-    built: "A clean Salesforce sync and donor data layer first, then an AI assistant and outreach drafts a person approves.",
-    result: "An assistant nonprofit fundraising teams actually trust for donor outreach.",
-    tags: ["AI products", "Data layer", "Nonprofit"],
-    img: "assets/img/services/gratefully-data-ai.jpg", alt: "AI assistant checking a clean, verified data sheet" },
-  { id: "suuvo", name: "suuvo", logo: ["assets/img/clients/suuvo.svg", 186, 48, "#fbe3e4"], sector: "Consumer app · Computer vision",
-    tagline: "Computer vision that ships as a native app feature.",
-    challenge: "Computer vision had to work inside a consumer app, on real phones, not as a lab demo.",
-    built: "A vision pipeline integrated directly into the native mobile experience.",
-    result: "Computer vision shipping as a real feature in users’ hands.",
-    tags: ["Computer vision", "Mobile", "AI products"],
-    img: "assets/img/pages/case-suuvo-camera.jpg", alt: "Hand holding a phone with the camera open" },
-  { id: "revora", name: "Revora", logo: ["assets/img/clients/revora.svg", 118, 32, "#0d1424"], sector: "Conversational commerce · AI agents",
-    tagline: "AI agents across thousands of conversations, no duplicate replies.",
-    challenge: "Thousands of simultaneous customer conversations across WhatsApp, Instagram and online stores.",
-    built: "AI agents with shared conversation state, so every customer gets exactly one reply in the brand’s voice.",
-    result: "Conversations at scale without a single duplicate reply.",
-    tags: ["SaaS", "AI agents", "Conversational commerce"],
-    img: "assets/img/industries/ecommerce.jpg", alt: "Open sign in a shop window" },
-  { id: "bloomstack", name: "Bloomstack", logo: ["assets/img/clients/bloomstack.png", 300, 99, "#ffffff"], sector: "ERP · Multi-agent AI",
-    tagline: "Multi-agent AI working inside the ERP, not beside it.",
-    challenge: "An ERP platform without a clear direction for its AI layer.",
-    built: "Embedded Micro-Founders set the direction first, then built the multi-agent system for sales, purchasing, inventory and accounting.",
-    result: "AI that works inside the ERP’s workflows instead of next to them.",
-    tags: ["Embedded Micro-Founders", "Multi-agent", "ERP"],
-    img: IMG.strategy, alt: "Team reviewing sales and inventory charts on a table" },
-];
-const caseMark = (c, cls = "") => `<span class="wk-mark${cls}" style="--chip:${c.logo ? c.logo[3] : "#ffffff"}">${c.logo ? `<img src="${c.logo[0]}" alt="${c.name}" width="${c.logo[1]}" height="${c.logo[2]}" loading="lazy" />` : `<span class="wk-mark__word">${c.word}</span>`}</span>`;
-const work = page({
-  file: P.work, active: "work", title: "Our Work",
-  description: "Same standard, different problems. Case studies from Inoveys: Cloaked, gratefully.ai, suuvo, Revora and Bloomstack.",
-  body: hero({
-    crumb: "<span>Our work</span>", eyebrow: "Proof",
-    title: "Same standard. <em>Different problems.</em>",
-    lead: "Not what we say we do. What we have already shipped, for products now in production.",
-    image: IMG.productLive,
-    actions: btn("Start the conversation", P.contact),
-    extra: `<nav class="wk-logos" aria-label="Case studies on this page" data-hero-fade>
-          <span class="wk-logos__label mono">Products we helped build</span>
-          ${cases.map((c) => `<a href="#${c.id}" aria-label="${c.name} case study">${caseMark(c)}</a>`).join("\n          ")}
-        </nav>`,
-  }) + `
-    <!-- ============ CASES ============ -->
-    <section class="section section--light rounded-top" data-theme="light" id="cases">
-      <div class="container">
-        <div class="section-head--split">
-          <div>
-            ${label("01", "Selected projects")}
-            <h2 class="h2">Products in production, <em>not in pitch decks.</em></h2>
-          </div>
-          <p class="body-lg muted">${cases.length} problems, ${cases.length} industries, one standard. Each case reads the same way: the problem underneath, what we built, and what happened.</p>
-        </div>
-        <div class="wk-list">
-${cases.map((c, i) => `          <article class="wk" id="${c.id}" aria-labelledby="${c.id}-title">
-            <div class="wk__media">
-              <img src="${c.img}" alt="${c.alt}" loading="lazy" />
-              ${caseMark(c, " wk-mark--float")}
-              ${c.stat ? `<span class="wk__stat"><b>${c.stat[0]}</b>${c.stat[1]}</span>` : ""}
-            </div>
-            <div class="wk__body">
-              <span class="wk__meta mono"><b>${n2(i + 1)} / ${n2(cases.length)}</b>${c.sector}</span>
-              <h3 class="wk__title" id="${c.id}-title">${c.tagline}</h3>
-              <ol class="wk__steps">
-                <li><span class="mono">The problem</span><p>${c.challenge}</p></li>
-                <li><span class="mono">What we built</span><p>${c.built}</p></li>
-                <li><span class="mono">What happened</span><p>${c.result}</p></li>
-              </ol>
-              <div class="wk__foot">
-                <ul class="cs__tags">${c.tags.map((t) => `<li>${t}</li>`).join("")}</ul>
-                ${linkArrow("Discuss a project like this", P.contact)}
-              </div>
-            </div>
-          </article>`).join("\n")}
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ THE STANDARD ============ -->
-    <section class="section section--dark rounded-top" data-theme="dark" id="the-shape">
-      <div class="container">
-        <div class="section-head--split">
-          <div>
-            ${label("02", "The standard")}
-            <h2 class="h2">Different products. <em>The same four questions.</em></h2>
-          </div>
-          <p class="body-lg muted">A claim you can diagram is worth more than one you can only describe. This is what we hold every project to.</p>
-        </div>
-        <ul class="shape">
-          <li><span class="mono">01</span><b>The problem underneath</b><p>Not the request, the real problem behind it.</p></li>
-          <li><span class="mono">02</span><b>What we actually built</b><p>The smallest system that solves it properly.</p></li>
-          <li><span class="mono">03</span><b>What happened</b><p>The outcome, in numbers where we have them.</p></li>
-          <li><span class="mono">04</span><b>The architecture</b><p>Stated plainly, so you can check our thinking.</p></li>
-        </ul>
-      </div>
-    </section>
-` + endCta({
-    title: "Want to be the <em>next one of these?</em>",
-    text: "Tell us what you're building. We'll think it through with you before anyone writes a line of code.",
-    actions: btn("Start the conversation", P.contact, "btn--lime btn--xl magnetic") + linkArrow("How we work", P.how),
-    image: IMG.handshake,
-  }),
-});
+/* Our Work is built further down, after the doc-page helpers it uses (route, compareTable, sdFaq). */
 
 /* ================================================================
    THE PEOPLE
    ================================================================ */
 const photo = (src, initials, alt, badge) => `<div class="person__photo">${src ? `<img src="${src}" alt="${alt}" loading="lazy" />` : `<span class="person__initials" aria-hidden="true">${initials}</span>`}<span class="person__badge mono">${badge}</span></div>`;
+/* copy: "The People Page" doc. LinkedIn links are left out until the profile URLs are confirmed. */
+const peopleFaqs = [
+  ["Who is behind Inoveys?", "Three people lead the business side: Ayesha Maryam, Chief Revenue Officer, who runs operations and growth; Khalid Ehsan, Chief Financial Officer, who runs the financial and operational side of each engagement; and Ayesha Naeem, Head of Marketing, who owns the brand. Each project is led by a Micro-Founder, who builds the product."],
+  ["Who will I speak to first?", "Ayesha Maryam. You can write to her through the contact page or book a 30-minute call straight into her calendar. She reads every message herself, and you can expect a reply from a person, usually within one business day."],
+  ["Who handles invoices and payments?", "Khalid Ehsan oversees the financial side of every engagement, including working across borders for clients in the US, UK, Saudi Arabia and the UAE. Terms are set with no hidden charges. How each path is priced and billed is agreed with you before work starts."],
+  ["Is Inoveys a new company?", "Yes, it is young. We would rather say that than hide it. What you can check is the work, on Our Work, and the working histories of the people on this page, which are public on their profiles."],
+  ["Are the Micro-Founders part of the team shown here?", "No. The people on this page run the business around your project. A Micro-Founder is matched to your problem and leads the build, one project at a time."],
+];
+FAQ_SOURCES.push({ name: "The People", file: P.people, items: peopleFaqs, sub: false });
+const personCard = (p) => `        <article class="person" data-reveal>
+          ${photo(p.img, p.initials, p.alt, p.badge)}
+          <div>
+            <h3 class="h3 person__name">${p.name}</h3>
+            <p class="person__role">${p.role}</p>
+            <blockquote class="person__quote">${p.quote}</blockquote>
+            <p>${p.bio}</p>
+            <div class="person__talk"><span class="mono">Talk to ${p.pron} about</span><ul>${p.talk.map((t) => `<li>${t}</li>`).join("")}</ul></div>
+            ${p.bg ? `<p class="person__bg">${p.bg}</p>` : ""}
+            ${p.actions || ""}
+          </div>
+        </article>`;
 const people = page({
   file: P.people, active: "people", title: "The People",
-  description: "The people behind Inoveys: senior builders who own the outcome, and hand-picked micro-founders for every engagement.",
+  description: "Who is behind Inoveys: Ayesha Maryam, Khalid Ehsan and Ayesha Naeem lead the business side; a Micro-Founder leads each build.",
   body: hero({
     crumb: "<span>The people</span>", eyebrow: "Who's behind it",
     title: "People who <em>own the outcome.</em>",
-    lead: "Each person here owns a part of making “built right” true: the trust our clients place in us, or the story that earns their attention.",
+    lead: "Inoveys is a young company, so the first thing worth knowing is who runs it. Three people lead the business side of every engagement: Ayesha Maryam on trust and growth, Khalid Ehsan on money and operations, and Ayesha Naeem on how we describe ourselves. Your Micro-Founder builds the product. These three make sure everything around it holds up, for founders and product teams in the US, UK, Saudi Arabia and the UAE.",
     image: IMG.towers,
-    actions: btn("How we choose micro-founders", "#micro-founder", "btn--ghost btn--lg"),
+    actions: btn("How a Micro-Founder fits in ↓", "#micro-founder", "btn--ghost btn--lg"),
   }) + `
     <!-- ============ PEOPLE ============ -->
     <section class="section section--light rounded-top" data-theme="light" id="people">
       <div class="container">
-        ${label("01", "The team")}
-        <article class="person" data-reveal>
-          ${photo(IMG.maryam, "AM", "Portrait of Ayesha Maryam, Chief Revenue Officer at Inoveys", "Trust, growth &amp; client relationships")}
+        <div class="section-head--split">
           <div>
-            <h2>Ayesha Maryam</h2>
-            <p class="person__role">Chief Revenue Officer</p>
-            <blockquote class="person__quote">I sit on the founder's side of the table, closing the gaps in technology or in trust.</blockquote>
-            <p>Ayesha runs operations and growth, and spends most of her time talking with founders and technical leaders about what they're really trying to build.</p>
-            <ul class="person__stats">
-              <li><b>95%</b><span>fraud-detection accuracy for a KYC platform</span></li>
-              <li><b>1,000+</b><span>daily voice calls across 70+ restaurant locations</span></li>
-              <li><b>300,000+</b><span>SKUs forecast for a retail client</span></li>
-            </ul>
-            ${btn("Message Ayesha directly", P.contact, "btn--ink btn--md")}
+            ${label("01", "The team")}
+            <h2 class="h2">Three people. <em>Three jobs.</em></h2>
           </div>
-        </article>
-        <article class="person" data-reveal>
-          ${photo(IMG.naeem, "AN", "Portrait of Ayesha Naeem Khan, Creative Marketing &amp; Brand Specialist at Inoveys", "Identity, narrative &amp; brand philosophy")}
+          <p class="body-lg muted">Each of us owns one part of making "Built Right" true. Here is what each person does, and when you would deal with them. Every card has a real name, a real title and a background you can check.</p>
+        </div>
+${[
+  { name: "Ayesha Maryam", role: "Chief Revenue Officer", img: IMG.maryam, initials: "AM", alt: "Portrait of Ayesha Maryam, Chief Revenue Officer at Inoveys", badge: "Trust, growth &amp; client relationships",
+    quote: "I sit on the founder’s side of the table, closing the gaps in technology or in trust.",
+    bio: "Ayesha runs operations and growth. Most of her day goes to talking with founders and technical leaders about what they are trying to build and where it is stuck: hiring, infrastructure, evaluation, reliability. She is usually the first person you speak to, and she reads every message herself.",
+    pron: "her", talk: ["Whether Inoveys fits your problem", "Which way of working suits you, Build My Product or Embed a Micro-Founder", "What happens after the first call"],
+    actions: `<div class="person__actions">${btn("Message Ayesha directly", P.contact, "btn--ink btn--md")}<a class="link-arrow" href="${CALENDLY}" target="_blank" rel="noopener">Book a 30-minute call <svg><use href="#i-arrow"/></svg></a></div>` },
+  { name: "Khalid Ehsan", role: "Chief Financial Officer", img: "", initials: "KE", alt: "", badge: "Costs, finance &amp; operations",
+    quote: "A budget isn’t just a number on a spreadsheet. It’s someone’s investment, their risk, and often years of work behind an idea.",
+    bio: "Khalid runs the financial and operational side of each engagement. He designed the way we structure commercial terms so that no charge is hidden, and he looks after the money side of working across four markets, so it feels like one process from first call to final invoice.",
+    pron: "him", talk: ["How an engagement is priced and invoiced", "What \"no hidden charges\" covers in your agreement", "Paying across borders", "Budget questions before you commit"],
+    bg: "Master’s in Business Administration, Bahauddin Zakariya University. About thirty years in finance and operations, from running a business to working inside a large finance department." },
+  { name: "Ayesha Naeem", role: "Head of Marketing · MPhil, Philosophy", img: IMG.naeem, initials: "AN", alt: "Portrait of Ayesha Naeem, Head of Marketing at Inoveys", badge: "Identity, narrative &amp; brand philosophy",
+    quote: "A brand that can’t survive being questioned isn’t ready to be seen.",
+    bio: "Ayesha questions every answer until it holds up, her own included, which is what an MPhil in philosophy trains you to do. She does not manage our social media. She builds the brand: what we say about ourselves, how we say it, and whether we can stand behind it.",
+    pron: "her", talk: ["How Inoveys describes itself and what we publish", "Media, speaking or collaboration enquiries"] },
+].map(personCard).join("\n")}
+      </div>
+    </section>
+
+    <!-- ============ WHO TO ASK ============ -->
+    <section class="section section--dark rounded-top" data-theme="dark" id="who-to-ask">
+      <div class="container">
+        <div class="section-head--split">
           <div>
-            <h2>Ayesha Naeem Khan</h2>
-            <p class="person__role">Creative Marketing &amp; Brand Specialist · MPhil Philosophy</p>
-            <blockquote class="person__quote">A brand that can't survive being questioned isn't ready to be seen.</blockquote>
-            <p>With an MPhil in philosophy, Ayesha questions every answer until it holds up, including her own. She doesn't “manage social media”; she builds brands from the ground up.</p>
+            ${label("", "Who to ask")}
+            <h2 class="h2">Whom to ask, <em>and about what.</em></h2>
           </div>
-        </article>
+          <p class="body-lg muted">A founder with a question usually wants a name, not a contact form. This is the short list.</p>
+        </div>
+        ${compareTable(["If you want to know", "Ask", "Why them"], [
+          ["Whether Inoveys fits what you are building", "Ayesha Maryam", "She talks to founders about this every day, and will say so if we are not the right fit"],
+          ["How we would work together, and what comes next", "Ayesha Maryam", "She runs operations and growth, so the path from first call to kick-off is hers"],
+          ["How it is priced, invoiced and paid", "Khalid Ehsan", "He designed the commercial terms and runs the financial side of each engagement"],
+          ["How the product should be built, and the trade-offs along the way", "Your Micro-Founder", "They lead the build and own the decisions in it"],
+          ["How Inoveys describes its work, and what it publishes", "Ayesha Naeem", "She owns the brand and checks that we can stand behind what we say"],
+        ])}
+        <p class="sub-note bb-note">Titles are tidy and projects are not. If your question does not fit a row, send it to <a href="${P.contact}">Ayesha Maryam</a> and it will get to the right person.</p>
       </div>
     </section>
 
     <!-- ============ MICRO-FOUNDER ============ -->
-    <section class="section section--dark rounded-top" data-theme="dark" id="micro-founder">
+    <section class="section section--light rounded-top" data-theme="light" id="micro-founder">
       <div class="container">
         <div class="section-head--split">
           <div>
             ${label("02", "Your micro-founder")}
-            <h2 class="h2" data-split>You don't get “a developer.” You get a <em>micro-founder.</em></h2>
+            <h2 class="h2" data-split>The three of us lead the business. <em>Your Micro-Founder leads the build.</em></h2>
           </div>
-          <p class="body-lg muted" data-reveal>Every engagement is led by a hand-picked micro-founder: an experienced AI specialist or senior engineer who has already solved your exact problem, and acts like a founder. No hand-off, no hiding in a ticket queue, direct ownership of the outcome.</p>
+          <div class="body-lg muted" data-reveal><p>A Micro-Founder is an experienced builder who runs their own products and leads yours the same way, one project at a time. You work with them directly, they own the decisions inside the build, and Inoveys answers for the quality of the work.</p><p>The three people above do not build your product. Your Micro-Founder does, and the three people above make sure nothing around the build is left to chance.</p></div>
         </div>
         <div data-reveal>
-        ${compareTable(["", "The usual hire", "Your micro-founder"], [
-          ["Who shows up", "Whoever's free on the bench that week", "Hand-picked because they've already solved this exact problem"],
-          ["What they own", "Their assigned tickets", "The outcome, end to end"],
-          ["After launch", "Rolls off to the next assignment", `Stays invested, the same rule as <a href="${P.how}" style="text-decoration:underline">How We Work</a>`],
+        ${compareTable(["", "The usual hire", "Your Micro-Founder"], [
+          ["Who shows up", "Whoever is free that week", "A builder matched to your problem, not to a vacancy"],
+          ["What they own", "Their assigned tickets", "The decisions in your build, and the reasons behind them"],
+          ["After launch", "Rolls off to the next assignment", "Stays invested after launch"],
         ])}
         </div>
+        <div class="bb-link">${linkArrow("How we match a Micro-Founder", "micro-founders.html")}</div>
       </div>
     </section>
-` + endCta({
+
+    <!-- ============ CHECK IT ============ -->
+    <section class="section section--white rounded-top" data-theme="light" id="check">
+      <div class="container">
+        <div class="section-head--split">
+          <div>
+            ${label("", "You can check all of this")}
+            <h2 class="h2">A young company. <em>Careers you can look up.</em></h2>
+          </div>
+          <div class="body-lg muted"><p>Inoveys is young. That is why this page names people and shows where they have worked, so you are not asked to take a brand on trust.</p><p>Khalid’s employers, roles and dates are on his LinkedIn profile, and the same goes for the other two. If something on this page does not match what you find there, tell us and we will fix the page.</p><p>The work is open to inspection too. Eight projects, with what we built and what came of it, are on Our Work.</p></div>
+        </div>
+        <div class="bb-link">${linkArrow("See real projects", P.work)}</div>
+      </div>
+    </section>
+` + sdFaq({ faq: { label: "Questions", h2: "What people ask <em>about the people.</em>", items: peopleFaqs } }, () => "", "https://inoveys.com/the-people/") + endCta({
     title: "Ready to meet <em>yours?</em>",
-    text: "Tell us what you're building and we'll match you with someone who has solved it before.",
-    actions: btn("Tell us what you're building", P.contact, "btn--lime btn--xl magnetic"),
+    text: "Tell us what you are building. Ayesha reads it herself, and if Inoveys is not the right fit she will tell you so. If it is, you will hear who your Micro-Founder would be.",
+    actions: btn("Tell us what you’re building", P.contact, "btn--lime btn--xl magnetic") + btn("Book a 30-minute call", CALENDLY, "btn--ghost btn--lg"),
     image: IMG.talk,
   }),
 });
@@ -901,9 +765,18 @@ const ctIcon = {
   pin: '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
 };
 const ctSvg = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ctIcon[k]}</svg>`;
+const contactFaqs = [
+  ["Who will I actually talk to?", "Ayesha Maryam, our Chief Revenue Officer. She reads every message herself and takes the first call. If we are a fit, she introduces the Micro-Founder who would lead your project, so you can see who that is before you commit."],
+  ["How fast will I hear back?", "Usually within one business day, with questions rather than a presentation. There is no automatic reply and no sales sequence after it."],
+  ["Do I have to know what I need before I write?", "No. Choose \"Not sure yet\" and say what is in the way. Working out what to build, and what can wait, is what the free architecture design is for."],
+  ["Is the first call free?", "Yes. The 30-minute call is for talking the problem through, with no charge, and the architecture design that follows it is free too."],
+  ["Can you sign an NDA first?", "Tell us before you share anything sensitive and Ayesha will answer properly."],
+  ["What if I am not ready to build yet?", "Then write anyway. Many conversations end with a short plan and a clear \"not yet\". We would rather tell you that than start something that is not ready."],
+];
+FAQ_SOURCES.push({ name: "Contact", file: P.contact, items: contactFaqs, sub: false });
 const contact = page({
   file: P.contact, active: "contact", title: "Contact",
-  description: "Great ideas start with one conversation. Message Ayesha directly, book a 30-minute call, or tell us what you're building.",
+  description: "Talk to the person who will pick your Micro-Founder. Message Ayesha directly, book a 30-minute call, or tell us what you're building.",
   body: `    <!-- ============ CONTACT HERO (light) ============ -->
     <section class="ct-hero" data-theme="light">
       <div class="ct-hero__bg" aria-hidden="true"><img src="assets/img/pages/contact-white-desk.jpg" alt="" /></div>
@@ -911,11 +784,11 @@ const contact = page({
         <div class="ct-hero__copy">
           <nav class="crumbs mono" aria-label="Breadcrumb"><a href="${P.home}">Home</a><span aria-hidden="true">/</span><span>Contact</span></nav>
           <div class="hero__eyebrow"><span class="sq"></span>Let's talk</div>
-          <h1 class="ct-hero__title">Great ideas start with <em>one conversation.</em></h1>
-          <p class="ct-hero__lead">Tell us what you're building, whether it's an idea, an AI-native product or something that already works and needs to scale. We think it through with you before anyone writes code.</p>
+          <h1 class="ct-hero__title">Talk to the person who will <em>pick your Micro-Founder.</em></h1>
+          <p class="ct-hero__lead">Tell Ayesha what you are building: an idea, an AI product, or something that works and now has to scale. She reads every message herself, and the first conversation is about your problem, before anyone writes code. A Micro-Founder is an experienced builder who runs their own products and leads yours the same way, one project at a time. This is where that match begins.</p>
           <div class="ct-ways">
             <a class="ct-way" href="#message">${ctSvg("chat")}<span><b>Send a message</b><small>About two minutes</small></span><svg class="ct-way__go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a class="ct-way ct-way--ink" href="${CALENDLY}" target="_blank" rel="noopener">${ctSvg("cal")}<span><b>Book a 30-min call</b><small>Pick a time that suits you</small></span><svg class="ct-way__go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="ct-way ct-way--ink" href="${CALENDLY}" target="_blank" rel="noopener">${ctSvg("cal")}<span><b>Book a 30-minute call</b><small>Pick a time that suits you</small></span><svg class="ct-way__go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             <a class="ct-way" href="${WHATSAPP}" target="_blank" rel="noopener">${ctSvg("wa")}<span><b>WhatsApp</b><small>${PHONE}</small></span><svg class="ct-way__go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
         </div>
@@ -926,12 +799,15 @@ const contact = page({
           </div>
           <div class="ct-person__body">
             <b class="ct-person__name">Ayesha Maryam</b>
-            <span class="ct-person__role">Chief Revenue Officer · your first conversation</span>
+            <span class="ct-person__role"><a href="${P.people}">Chief Revenue Officer</a> · your first conversation</span>
+            <p class="ct-person__line">Ayesha reads every message herself.</p>
             <div class="ct-reach">
               <a href="mailto:${EMAIL}"><span class="ct-reach__icon">${ctSvg("mail")}</span><span><small>Email</small>${EMAIL}</span></a>
               <a href="tel:${PHONE_TEL}"><span class="ct-reach__icon">${ctSvg("phone")}</span><span><small>Phone / WhatsApp</small>${PHONE}</span></a>
-              <a href="https://www.linkedin.com/in/ayeshamaryam/" target="_blank" rel="noopener"><span class="ct-reach__icon">${ctSvg("li")}</span><span><small>LinkedIn</small>Message her there, no pitch required</span></a>
+              <a href="https://www.linkedin.com/in/ayeshamaryam/" target="_blank" rel="noopener"><span class="ct-reach__icon">${ctSvg("li")}</span><span><small>LinkedIn</small>Message her there. No pitch required.</span></a>
+              <a href="${CALENDLY}" target="_blank" rel="noopener"><span class="ct-reach__icon">${ctSvg("cal")}</span><span><small>Calendar</small>Book a 30-minute call straight into her calendar. No form, no email back and forth.</span></a>
             </div>
+            <p class="ct-person__where">We are in Lahore, Pakistan, and work with founders and product teams in the US, UK, Saudi Arabia and the UAE.</p>
           </div>
         </aside>
       </div>
@@ -945,13 +821,32 @@ const contact = page({
             ${label("01", "What happens next")}
             <h2 class="h2">A real reply, <em>not a sales sequence.</em></h2>
           </div>
-          <p class="body-lg muted">Three simple steps from your first message to a plan you can act on.</p>
+          <p class="body-lg muted">Three steps from your first message to a decision you can act on.</p>
         </div>
         <ol class="ct-steps3">
-          <li><span class="mono">01</span><h3>You tell us the problem</h3><p>A few lines is enough: who it is for, what is in the way, where you are today.</p></li>
-          <li><span class="mono">02</span><h3>Ayesha replies herself</h3><p>Usually within one business day, with questions rather than a deck.</p></li>
-          <li><span class="mono">03</span><h3>You get a free plan</h3><p>After a short call, a free architecture design: what to build first and what can wait.</p></li>
+          <li><span class="mono">01</span><h3>You tell us the problem.</h3><p>A few lines is enough: who it is for, what is in the way, where you are today.</p></li>
+          <li><span class="mono">02</span><h3>Ayesha replies herself.</h3><p>Usually within one business day, with questions rather than a deck.</p></li>
+          <li><span class="mono">03</span><h3>You decide what to do with it.</h3><p>After a short call, you get the free architecture design: what to build first and what can wait. If we are the right fit, she brings in the Micro-Founder whose own work is closest to your problem. If not, we say so.</p></li>
         </ol>
+      </div>
+    </section>
+
+    <!-- ============ THREE WAYS TO BEGIN ============ -->
+    <section class="section section--white rounded-top" data-theme="light" id="choose">
+      <div class="container">
+        <div class="section-head--split">
+          <div>
+            ${label("", "Choose how to start")}
+            <h2 class="h2">Pick the way that matches <em>where you are.</em></h2>
+          </div>
+          <span></span>
+        </div>
+        <div class="bb-cards">
+          <article class="bb-card"><span class="bb-card__n mono">01</span><h3>Build my product</h3><p>A Micro-Founder leads your project and answers for the result. You work with one person who owns the decisions. Fits when you have an idea or a product to build and no one to lead it.</p>${linkArrow("Hire Micro-Founders", "micro-founders.html")}</article>
+          <article class="bb-card"><span class="bb-card__n mono">02</span><h3>Embed a Micro-Founder</h3><p>A senior builder joins your team for one hard problem and answers for that result. Fits when your team is good and one hard problem is stuck.</p>${linkArrow("How embedding works", P.how + "#engagement")}</article>
+          <article class="bb-card"><span class="bb-card__n mono">03</span><h3>Free architecture design</h3><p>Before you commit to a build, we work out what to build first and what can wait, and write it down. It is free, and you keep it.</p>${linkArrow("What the design covers", P.how + "#how-we-decide")}</article>
+        </div>
+        <p class="sub-note bb-note">Not sure yet is an option on the form. Most people are not, and that is a good enough place to start.</p>
       </div>
     </section>
 
@@ -966,7 +861,7 @@ const contact = page({
             <fieldset class="field field--full ct-part">
               <legend><span class="ct-part__n mono">01</span>How would you like to work with us?</legend>
               <div class="ct-opts">
-${[["build-my-product", "Build my product", "A Micro-Founder leads the whole build", true], ["embed-a-micro-founder", "Embed a Micro-Founder", "Senior judgement inside your team"], ["free-architecture-design", "Free architecture design", "Know what to build first"], ["not-sure", "Not sure yet", "We will work it out together"]].map(([v, t, d, on]) => `                <label class="ct-opt"><input type="radio" name="path" value="${v}" data-label="Path"${on ? " checked" : ""} /><span class="ct-opt__box"><span class="ct-opt__tick" aria-hidden="true"></span><b>${t}</b><small>${d}</small></span></label>`).join("\n")}
+${[["build-my-product", "Build my product", "A Micro-Founder leads your project", true], ["embed-a-micro-founder", "Embed a Micro-Founder", "Senior judgement inside your team"], ["free-architecture-design", "Free architecture design", "Know what to build first"], ["not-sure", "Not sure yet", "We will work it out together"]].map(([v, t, d, on]) => `                <label class="ct-opt"><input type="radio" name="path" value="${v}" data-label="Path"${on ? " checked" : ""} /><span class="ct-opt__box"><span class="ct-opt__tick" aria-hidden="true"></span><b>${t}</b><small>${d}</small></span></label>`).join("\n")}
               </div>
             </fieldset>
             <p class="ct-part__title field--full"><span class="ct-part__n mono">02</span>About you</p>
@@ -974,7 +869,7 @@ ${[["build-my-product", "Build my product", "A Micro-Founder leads the whole bui
             <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" data-label="Email" autocomplete="email" placeholder="you@company.com" required /></div>
             <div class="field field--full"><label for="c-site">Company website <small>(optional)</small></label><input id="c-site" name="website" type="url" data-label="Website" placeholder="https://" /></div>
             <p class="ct-part__title field--full"><span class="ct-part__n mono">03</span>The product</p>
-            <div class="field field--full"><label for="c-what">What are you building?</label><textarea id="c-what" name="building" data-label="What are you building" placeholder="The problem, who it's for, and where you are today." required></textarea></div>
+            <div class="field field--full"><label for="c-what">What are you building?</label><textarea id="c-what" name="building" data-label="What are you building" placeholder="Who it is for, what is in the way, where you are today. If you already have a team, say who is on it." required></textarea></div>
             <fieldset class="field field--full ct-part ct-part--budget">
               <legend><span class="ct-part__n mono">04</span>Budget range <small>(rough is fine)</small></legend>
               <div class="ct-seg">
@@ -985,28 +880,50 @@ ${["Under $25k", "$25k–$75k", "$75k–$150k", "$150k+", "Not sure yet"].map((v
               <p class="form__note">No auto-reply drip. A real reply from a real person, usually within one business day.</p>
               <button class="btn btn--lime btn--lg" type="submit"><span class="btn__label">Send to Ayesha</span>${ARROW}</button>
             </div>
-            <p class="form__sent" hidden>Your email app should open with everything filled in. If it doesn't, email <a href="mailto:${EMAIL}">${EMAIL}</a> directly.</p>
+            <p class="form__sent" hidden>Your email app should open with everything filled in. If it does not, write to <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
+            <p class="form__note ct-privacy">We use what you send only to reply to you. We do not add you to a mailing list.</p>
+            <p class="form__note">Want to join the work? <a href="${P.careers}">Careers</a></p>
           </form>
         </div>
       </div>
     </section>
-`,
+
+    <!-- ============ BEFORE YOU WRITE ============ -->
+    <section class="section section--dark rounded-top" data-theme="dark" id="before-you-write">
+      <div class="container">
+        <div class="section-head--split">
+          <div>
+            ${label("", "Before you write")}
+            <h2 class="h2">Four things that make <em>the first reply useful.</em></h2>
+          </div>
+          <span></span>
+        </div>
+        <div class="bb-cards bb-cards--4">
+          <article class="bb-card"><span class="bb-card__n mono">01</span><h3>Who it is for.</h3><p>The user, the buyer, or the team inside your company.</p></article>
+          <article class="bb-card"><span class="bb-card__n mono">02</span><h3>What is in the way.</h3><p>The deadline, the budget, the thing that failed, or the decision nobody has made.</p></article>
+          <article class="bb-card"><span class="bb-card__n mono">03</span><h3>What already exists.</h3><p>A sketch, a spreadsheet, a half-built product, or nothing. All of them are fine.</p></article>
+          <article class="bb-card"><span class="bb-card__n mono">04</span><h3>Who decides.</h3><p>The person who will say yes. A Micro-Founder works well with the one who has the last word.</p></article>
+        </div>
+        <p class="sub-note bb-note">Not sure about any of these? Say that. It is a normal place to start.</p>
+      </div>
+    </section>
+` + sdFaq({ faq: { label: "Questions", h2: "What people ask <em>before they write.</em>", items: contactFaqs } }, () => "", "https://inoveys.com/contact/"),
 });
 
 /* ================================================================
    FAQs
    ================================================================ */
 const faqs = [
-  ["Why not just go with a bigger, more established agency?", "Bigger usually means slower, with more layers between you and the people doing the work. With us, you talk directly to the person making the decisions, not an account manager relaying messages."],
-  ["Why not just hire our own engineers instead?", "Hiring one engineer at a time usually costs more and takes longer than founders expect, and you're still the one making every architecture call. A micro-founder brings that judgment with them on day one."],
-  ["Can't I just use a staff-augmentation shop?", "For extra hands, they're faster and cheaper. But they won't question whether you're building the right thing, and speed on the wrong thing just burns money faster."],
-  ["How do I know you're not just another “AI” company riding the hype?", `Look at how we work, not our marketing: a real discovery process, an architecture breakdown in every case study, and senior-only staffing. <a class="link-arrow" href="${P.work}">See our work <svg><use href="#i-arrow"/></svg></a>`],
-  ["What if my project is small, early, or a mess someone else left behind?", "That's exactly who we're built for. Early-stage validation and rescue projects are two of the most common ways an engagement with us starts."],
-  ["Do we own the code once the project is done?", "Yes, completely. The IP is yours when the engagement ends. No holdback, no vendor lock-in, no buyout fee."],
-  ["Will you sign an NDA, and how do you handle confidential ideas?", "Yes, as a matter of course, before any real conversation about your product. You don't have to ask."],
-  ["We already have an in-house engineering team. Can you work alongside them?", `That's what our Embed a Micro-Founder model is for. It adds one specialist's judgment to your team rather than replacing it. <a class="link-arrow" href="${P.how}#models">Embed a micro-founder <svg><use href="#i-arrow"/></svg></a>`],
-  ["How does pricing actually work?", `It depends on the model. Build My Product is scoped per project after discovery; Embed a Micro-Founder is typically a monthly arrangement. No hidden charges: the quote is the price. It all starts with a conversation. <a class="link-arrow" href="${P.contact}">Contact <svg><use href="#i-arrow"/></svg></a>`],
-  ["Where are you located, and who do you work with?", "Our core delivery team and operating system are in Lahore, Pakistan. We work with founders and business leaders in the US, UK, Saudi Arabia and the UAE."],
+  ["Why not just go with a bigger, more established agency?", "Sometimes you should: an agency suits work that is already fully specified. We fit when the product still needs deciding: you work with the Micro-Founder who leads the build, not an account manager relaying messages, and Inoveys answers for the quality of the work."],
+  ["Why not just hire our own engineers instead?", "If you can hire a senior person who has done this before, and keep them busy, that is a good option. A Micro-Founder fits when you need that judgment now, for one project or one area of your product, and a full-time hire would take longer than you can wait."],
+  ["Can I not just use a staff-augmentation firm?", `For extra hands on a defined task, it can work. It will not usually question whether you are building the right thing. A Micro-Founder is asked to, and Inoveys is accountable for the work, which is different from supplying capacity. <a class="link-arrow" href="micro-founders.html">Hire Micro-Founders <svg><use href="#i-arrow"/></svg></a>`],
+  ["How do I know you are not just another AI company riding the hype?", `Check the work, not the wording. Our Work shows eight products with what we built and how it fits together, and says what we left out on purpose. We also say when AI does not belong in a product, and five questions come before any code. <a class="link-arrow" href="${P.work}">Our Work <svg><use href="#i-arrow"/></svg></a>`],
+  ["What if my project is small, early, or a mess someone else left behind?", `It starts the same way as any other: the five questions and a free architecture design, so we know what is there and what is worth keeping. <a href="software-development/mvp-development.html">MVP Development</a> covers a first version, and <a href="software-development/software-modernization.html">Software Modernization</a> covers an older system.`],
+  ["Do we own the code once the project is done?", "That belongs in your agreement, and we would rather answer it in writing than in a line here. Ask any firm the same question before you sign."],
+  ["Will you sign an NDA?", "You can ask for one before you share the details of your product, and it is worth doing."],
+  ["We already have an in-house team. Can you work alongside them?", `Yes. Embed a Micro-Founder puts one senior builder inside your team, working beside your engineers and answerable for one result. It adds judgment to your team rather than replacing anyone. <a class="link-arrow" href="${P.how}#engagement">How We Work <svg><use href="#i-arrow"/></svg></a>`],
+  ["How does pricing work?", "We do not give a number before we have decided with you what to build, because it would be a guess. The price follows from the five questions and the size of the team, and there are no hidden charges. Ayesha can give you a real answer on a 30-minute call."],
+  ["Where are you based, and who do you work with?", "Inoveys is based in Lahore, Pakistan. We work with founders and product teams in the US, UK, Saudi Arabia and the UAE."],
 ];
 /* FAQ page collects every FAQ on the site: its own general list, the home page, the services hub,
    and each service / sub-service page (they register in FAQ_SOURCES as they are built).
@@ -1016,9 +933,9 @@ function faqPageBuild() {
   const home = [...fs.readFileSync(path.join(ROOT, P.home), "utf8").matchAll(/<button class="faq__q"[^>]*>([\s\S]*?)<span class="faq__icon"[\s\S]*?<div class="faq__a"><div>([\s\S]*?)<\/div><\/div>/g)]
     .map((m) => [strip(m[1]), m[2].trim().replace(/^<p>|<\/p>$/g, "")]);
   const groups = [
-    { id: "general", name: "Working with Inoveys", items: faqs, keepIds: true },
-    { id: "home", name: "Micro-Founders &amp; how we start", items: home, from: [P.home + "#faq", "Home"] },
-    { id: "services", name: "Choosing a service", items: svcFaqs, from: [P.services + "#faq", "Services"] },
+    { id: "general", name: "Working with Inoveys", items: faqs, keepIds: true, line: "The questions people ask when they are comparing us with something else." },
+    { id: "home", name: "Micro-Founders &amp; how we start", items: home, from: [P.home + "#faq", "Home"], line: "Who leads the work, and how a project begins." },
+    { id: "services", name: "Choosing a service", items: svcFaqs, from: [P.services + "#faq", "Services"], line: "Which of our services fits where you are." },
     ...FAQ_SOURCES.map((s) => ({ id: slugify(s.name), name: amp(s.name), items: s.items, from: [s.file + "#faq", amp(s.name)], sub: s.sub })),
   ];
   const seen = new Set();
@@ -1032,10 +949,27 @@ function faqPageBuild() {
   body: hero({
     crumb: `<span>Resources</span><span aria-hidden="true">/</span><span>FAQs</span>`, eyebrow: "Resources · FAQ",
     title: "Straight answers, <em>before you commit.</em>",
-    lead: `Every question from across the site, in one place: ${total} answers, grouped by topic. Can't find yours? Ayesha reads every message herself.`,
+    lead: `Every question from across the Inoveys site, in one place, grouped by topic: working with us, Micro-Founders, choosing a service, and each of our AI, software, cloud and data services. Each answer starts with the answer. If yours is not here, ask it, and Ayesha will read it herself.`,
     image: "assets/img/pages/faq-explaining.jpg",
-    actions: btn("Ask your own question", P.contact),
+    actions: btn("Ask your own question ↓", "#ask"),
+    meta: `<span><b>${total}</b> answers</span><span><b>${live.length}</b> topics</span>`,
   }) + `
+    <!-- ============ START HERE ============ -->
+    <section class="section section--white rounded-top" data-theme="light" id="start-here">
+      <div class="container">
+        <div class="section-head--split">
+          <div>
+            ${label("", "Start here")}
+            <h2 class="h2">The six questions <em>people ask first.</em></h2>
+          </div>
+          <span></span>
+        </div>
+        <div class="faq-start">
+${[["What is a Micro-Founder?", "home-q01"], ["How does a project with Inoveys start?", "home-q04"], ["How much does a project cost?", "home-q05"], ["How is Inoveys different from an agency, a freelancer or a staffing firm?", "home-q06"], ["Do we own the code?", "q06"], ["Where are you based, and who do you work with?", "q10"]]
+  .map(([t, id], i) => `          <a href="#${id}" data-faq-jump><span class="mono">${n2(i + 1)}</span><b>${t}</b><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>`).join("\n")}
+        </div>
+      </div>
+    </section>
     <!-- ============ FAQ LIST (all pages) ============ -->
     <section class="section section--light rounded-top" data-theme="light" id="faq">
       <div class="container faq-page faq-page--all">
@@ -1049,7 +983,7 @@ ${live.map((g) => `            <a href="#${g.id}"${g.sub ? ' class="is-sub"' : "
         </div>
         <div class="faq-groups">
 ${live.map((g) => `          <div class="faq-group" id="${g.id}">
-            <div class="faq-group__head"><h3>${g.name}</h3>${g.from ? `<a class="faq-group__from mono" href="${g.from[0]}">From the ${g.from[1]} page <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>` : ""}</div>
+            <div class="faq-group__head"><h3>${g.name}</h3>${g.line ? `<p class="faq-group__line">${g.line}</p>` : ""}${g.from ? `<a class="faq-group__from mono" href="${g.from[0]}">From the ${g.from[1]} page <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>` : ""}</div>
             <div class="faq__list">
 ${g.items.map(([q, a], i) => {
   const id = g.keepIds ? "q" + n2(i + 1) : `${g.id}-q${n2(i + 1)}`;
@@ -1064,10 +998,33 @@ ${g.items.map(([q, a], i) => {
         </div>
       </div>
     </section>
+
+    <!-- ============ ASK YOUR OWN ============ -->
+    <section class="section section--dark rounded-top" data-theme="dark" id="ask">
+      <div class="container apply">
+        <div>
+          ${label("", "Not here?")}
+          <h2 class="h2">Ask the one <em>we missed.</em></h2>
+          <p class="body-lg muted">Send your question and Ayesha will read it herself. If it is one that other founders would ask too, we will answer it here, with your wording if you like and without your name.</p>
+        </div>
+        <div class="form-card">
+          <form class="form" data-mailto="${EMAIL}" data-subject="A question from the FAQ page" novalidate>
+            <div class="field"><label for="q-name">Name</label><input id="q-name" name="name" data-label="Name" autocomplete="name" required /></div>
+            <div class="field"><label for="q-email">Work email</label><input id="q-email" name="email" type="email" data-label="Email" autocomplete="email" required /></div>
+            <div class="field field--full"><label for="q-question">Your question</label><textarea id="q-question" name="question" data-label="Question" required></textarea></div>
+            <div class="form__foot">
+              <p class="form__note">A person replies, usually within one business day. No sales sequence.</p>
+              <button class="btn btn--lime btn--lg" type="submit"><span class="btn__label">Send the question</span>${ARROW}</button>
+            </div>
+            <p class="form__sent" hidden>Your email app should open with everything filled in. If it does not, write to <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
+          </form>
+        </div>
+      </div>
+    </section>
 ` + endCta({
     title: "Heard enough? <em>Skip to the conversation.</em>",
-    text: "Ayesha reads and replies to every message herself.",
-    actions: btn("Message Ayesha directly", P.contact, "btn--lime btn--xl magnetic"),
+    text: "Ayesha reads and replies to every message herself. Tell her what you are building and she will say whether Inoveys is the right fit.",
+    actions: btn("Message Ayesha directly", P.contact, "btn--lime btn--xl magnetic") + `<a class="link-arrow" href="${CALENDLY}" target="_blank" rel="noopener">Book a 30-minute call <svg><use href="#i-arrow"/></svg></a>`,
     image: "assets/img/pages/cta-conversation.jpg",
   }),
   });
@@ -1078,11 +1035,11 @@ ${g.items.map(([q, a], i) => {
    ================================================================ */
 const blog = page({
   file: P.blog, active: "blog", title: "Blog",
-  description: "Perspectives from Inoveys: unfiltered writing on AI, distributed systems and the hard engineering decisions that keep software standing.",
+  description: "How Inoveys thinks, written down: notes on AI, systems that keep running and product decisions, each with a named author and a date.",
   body: hero({
     crumb: `<span>Resources</span><span aria-hidden="true">/</span><span>Blog</span>`, eyebrow: "Perspectives",
-    title: "What we think about, <em>before we build it.</em>",
-    lead: "Unfiltered writing on AI, distributed systems, and the hard engineering decisions that keep software standing.",
+    title: "How we think, <em>written down.</em>",
+    lead: "Notes from the people who build, on AI, on systems that have to keep running, and on the product decisions that come before either. Nothing is posted to fill a calendar, and every post will have a name and a date on it.",
     image: IMG.writing,
   }) + `
     <!-- ============ POSTS ============ -->
@@ -1093,21 +1050,58 @@ const blog = page({
           <div>
             ${label("", "Posts published")}
             <h2>The first post is being written.</h2>
-            <p>We'd rather publish one useful piece than ten filler ones. In the meantime, the fastest way to hear how we think is to start a conversation.</p>
+            <p>We would rather publish one useful piece than ten filler ones. Until it is up, the fastest way to find out how we think is to ask us something.</p>
             ${btn("Start the conversation directly", P.contact, "btn--ink btn--md")}
           </div>
         </div>
         <div class="section-head--split" style="margin-top:clamp(64px,8vw,110px)">
           <div>
             ${label("", "Coming up")}
-            <h2 class="h2" data-split>What we'll be <em>writing about.</em></h2>
+            <h2 class="h2" data-split>What we will <em>write about.</em></h2>
           </div>
-          <p class="body-lg muted" data-reveal>The questions we answer for clients every week, written down properly.</p>
+          <p class="body-lg muted" data-reveal>The questions founders ask us before they start, answered properly. These are the first nine, in the order we plan to publish within each theme.</p>
         </div>
         <div class="topics">
-          <article class="topic" data-reveal><span class="mono">01 · AI</span><h3>AI, without the hype</h3><p>Where AI actually earns its place in a product, and where it only adds cost and risk.</p><span class="topic__soon">Coming soon</span></article>
-          <article class="topic" data-reveal><span class="mono">02 · Systems</span><h3>Distributed systems</h3><p>Concurrency, data and the architecture decisions that decide whether software stays standing.</p><span class="topic__soon">Coming soon</span></article>
-          <article class="topic" data-reveal><span class="mono">03 · Product</span><h3>Hard product decisions</h3><p>Scope, MVPs and the discipline of deciding what not to build, from real engagements.</p><span class="topic__soon">Coming soon</span></article>
+${[
+  ["01 · AI", "AI, without the hype", "Where AI earns its place in a product, and where it only adds cost and risk.", ["What may an AI agent do alone, and what must it ask first?", "How will you know an AI answer is good? Write the exam before you pick the model.", "What drives the cost of an AI agent project, and what does not?"]],
+  ["02 · Systems", "Systems that keep running", "Concurrency, data and the decisions that decide whether software stays standing.", ["Why a request that arrives twice should not run twice.", "What your integration should do on the other side’s bad day.", "How to draw the lines between customers in a product with many of them."]],
+  ["03 · Product", "Product decisions", "Scope, first versions and the discipline of deciding what not to build.", ["What is a Micro-Founder, and when should a startup hire one?", "MVP as a service, an agency or a technical co-founder: how to choose.", "What to ask before you hire an AI development company."]],
+].map(([n, t, d, qs]) => `          <article class="topic" data-reveal><span class="mono">${n}</span><h3>${t}</h3><p>${d}</p><ol class="topic__posts">${qs.map((x) => `<li>${x}</li>`).join("")}</ol><span class="topic__soon">Coming soon</span></article>`).join("\n")}
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW WE WILL WRITE THEM ============ -->
+    <section class="section section--dark rounded-top" data-theme="dark" id="rules">
+      <div class="container">
+        <div class="section-head--split">
+          <div>
+            ${label("", "How we will write them")}
+            <h2 class="h2">Four rules <em>for every post.</em></h2>
+          </div>
+          <span></span>
+        </div>
+        <div class="bb-cards bb-cards--4">
+          <article class="bb-card"><span class="bb-card__n mono">01</span><h3>A named author and a date.</h3><p>Every post is written by someone who has done the work, and says who. <a href="${P.people}">The People</a></p></article>
+          <article class="bb-card"><span class="bb-card__n mono">02</span><h3>A source for every number.</h3><p>If a figure is not from a source we link, it is not in the post.</p></article>
+          <article class="bb-card"><span class="bb-card__n mono">03</span><h3>Real work, not invented examples.</h3><p>When we use one of our projects, it is one that is on <a href="${P.work}">Our Work</a>, described the way it is there.</p></article>
+          <article class="bb-card"><span class="bb-card__n mono">04</span><h3>A correction goes on the page.</h3><p>If we got something wrong, we fix it and say so, with the date.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ASK US A QUESTION ============ -->
+    <section class="section section--light rounded-top" data-theme="light" id="ask">
+      <div class="container">
+        <div class="section-head--split">
+          <div>
+            ${label("", "Your question")}
+            <h2 class="h2">Tell us what you <em>want answered.</em></h2>
+          </div>
+          <div>
+            <p class="body-lg muted">The best posts start as a question a founder asked us. If there is one you cannot find an answer to, send it, and it may become a post.</p>
+            <div class="bb-link">${btn("Send us a question", P.faqs + "#ask", "btn--ink btn--md")} ${linkArrow("Read the FAQs first", P.faqs)}</div>
+          </div>
         </div>
       </div>
     </section>
@@ -1117,15 +1111,23 @@ const blog = page({
 /* ================================================================
    CAREERS
    ================================================================ */
+const careersFaqs = [
+  ["Is Inoveys hiring?", "There is no open-roles board, on purpose, and no list of vacancies. People join by telling us what they have solved, and we match them to a problem when a client brings one. You can write to us at any time."],
+  ["Do I need to send a CV?", "No. A few honest sentences about real work tell us more. Name the system, the constraint and what broke, say what you decided, and link to anything we can look at."],
+  ["What happens after I send the form?", "We read every one. If there is a match for a problem we are working on, a founder will write to you, not a recruiter. If there is not yet, we keep what you sent in mind for the next project."],
+  ["Do you hire junior engineers or interns?", "A Micro-Founder is an experienced builder who has carried a problem to the end, so the work we match is for senior people."],
+  ["Where do Micro-Founders work from?", "Inoveys is based in Lahore, Pakistan, and works with clients in the US, UK, Saudi Arabia and the UAE."],
+];
+FAQ_SOURCES.push({ name: "Careers", file: P.careers, items: careersFaqs, sub: false });
 const careers = page({
   file: P.careers, active: "careers", title: "Careers",
-  description: "Inoveys doesn't build headcount. We hand-pick micro-founders. Tell us the hardest problem you've solved.",
+  description: "Inoveys has no open-roles board. We hand-pick Micro-Founders: tell us the hardest problem you have solved and owned.",
   body: hero({
     crumb: `<span>Resources</span><span aria-hidden="true">/</span><span>Careers</span>`, eyebrow: "Join the work",
-    title: "We don't build headcount. We hand-pick <em>micro-founders.</em>",
-    lead: "There's no open-roles board, because that's not how people join us. We want to hear from people who build like founders, own outcomes, and have solved hard distributed-systems or AI problems.",
+    title: "We don’t build headcount. We hand-pick <em>Micro-Founders.</em>",
+    lead: "Inoveys has no open-roles board, and this page is the way in. A Micro-Founder is an experienced builder who runs their own products and leads ours the same way, one project at a time. If you have solved a hard distributed-systems, AI or product problem and owned the result, tell us about it before the next project starts.",
     image: img("assets/img/svc-embedded-micro-founders.jpg"),
-    actions: btn("Tell us what you've solved", "#reach-out"),
+    actions: btn("Tell us what you’ve solved ↓", "#reach-out"),
   }) + `
     <!-- ============ HOW PEOPLE JOIN ============ -->
     <section class="section section--light rounded-top" data-theme="light" id="how-people-join">
@@ -1138,10 +1140,49 @@ const careers = page({
           <p class="body-lg muted" data-reveal>We match people to problems, not to vacancies.</p>
         </div>
         <div class="steps3">
-          <article class="step3" data-reveal><span class="step3__num mono">Step 01 / 03</span><h3>You tell us what you've already solved.</h3><p>Not a job title or a list of frameworks. Describe the hardest real problem you owned, what broke, and what you did about it.</p></article>
-          <article class="step3" data-reveal><span class="step3__num mono">Step 02 / 03</span><h3>We match you to a problem, not a vacancy.</h3><p>When a client brings a problem you've solved before, you're the person we call. That's how <a href="${P.people}">our people</a> join.</p></article>
-          <article class="step3" data-reveal><span class="step3__num mono">Step 03 / 03</span><h3>You own that piece, end to end.</h3><p>Direct access to the founder, no ticket queue, and you stay invested after launch, exactly as described in <a href="${P.how}">How We Work</a>.</p></article>
+          <article class="step3" data-reveal><span class="step3__num mono">Step 01 / 03</span><h3>You tell us what you’ve already solved.</h3><p>Not a job title or a list of frameworks. The hardest real problem you owned, what broke, and what you did about it.</p></article>
+          <article class="step3" data-reveal><span class="step3__num mono">Step 02 / 03</span><h3>We match you to a problem, not a vacancy.</h3><p>When a client brings us a problem you have solved before, you are the person we call. It is the same rule we give clients on <a href="micro-founders.html">Hire Micro-Founders</a>.</p></article>
+          <article class="step3" data-reveal><span class="step3__num mono">Step 03 / 03</span><h3>You lead that piece.</h3><p>You work directly with the founder you are building for, there is no ticket queue between you, and you stay invested after launch, as <a href="${P.how}">How We Work</a> describes.</p></article>
         </div>
+      </div>
+    </section>
+
+    <!-- ============ WHO WE LOOK FOR ============ -->
+    <section class="section section--white rounded-top" data-theme="light" id="who-we-look-for">
+      <div class="container">
+        <div class="section-head--split">
+          <div>
+            ${label("", "Who we look for")}
+            <h2 class="h2">Someone who has carried <em>a problem all the way.</em></h2>
+          </div>
+          <div class="body-lg muted"><p>Not the person with the longest list of tools. The person who can say what the system was for, what limit it had, what broke, and what they decided, including the call they would now make differently.</p><p>Our clients are founders and product teams in the US, UK, Saudi Arabia and the UAE, so the work is mostly decisions made with a founder, not tickets handed down.</p></div>
+        </div>
+        ${compareTable(["Where you go deepest", "What we mean by it"], [
+          ["Distributed systems", "Systems with many parts that have to keep working when one of them is slow, repeated or gone"],
+          ["AI and machine learning", "Putting a model into a product so that its answers are checked, and its mistakes contained"],
+          ["Product engineering", "Deciding what to build and what to cut, then building the first version that tests the idea"],
+        ])}
+        <p class="sub-note bb-note">This list matches the options on the form. If your work sits somewhere else, choose "Something else" and tell us.</p>
+      </div>
+    </section>
+
+    <!-- ============ BEFORE YOU WRITE ============ -->
+    <section class="section section--light rounded-top" data-theme="light" id="before-you-write">
+      <div class="container">
+        <div class="section-head--split">
+          <div>
+            ${label("", "Before you write")}
+            <h2 class="h2">Four things <em>to put in it.</em></h2>
+          </div>
+          <span></span>
+        </div>
+        <div class="bb-cards bb-cards--4">
+          <article class="bb-card"><span class="bb-card__n mono">01</span><h3>The system.</h3><p>What it was and who used it.</p></article>
+          <article class="bb-card"><span class="bb-card__n mono">02</span><h3>The constraint.</h3><p>Time, money, load, people or data. The thing that made it hard.</p></article>
+          <article class="bb-card"><span class="bb-card__n mono">03</span><h3>What broke.</h3><p>Where it failed, and how you found out.</p></article>
+          <article class="bb-card"><span class="bb-card__n mono">04</span><h3>What you decided.</h3><p>The choice you made and why, not only what you built. A link to anything we can look at helps.</p></article>
+        </div>
+        <p class="sub-note bb-note">A few honest sentences say more than two pages of bullet points. We do not ask for a résumé.</p>
       </div>
     </section>
 
@@ -1150,8 +1191,8 @@ const careers = page({
       <div class="container apply">
         <div>
           ${label("", "Always open")}
-          <h2 class="h2" data-split>Tell us what you've <em>solved before.</em></h2>
-          <p class="body-lg muted" data-reveal>No résumé upload. A few honest sentences about real work say more than two pages of bullet points.</p>
+          <h2 class="h2" data-split>Tell us what you’ve <em>solved before.</em></h2>
+          <p class="body-lg muted" data-reveal>No résumé upload. A few honest sentences about real work.</p>
           <ul class="apply__list" data-reveal>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Name the system, the constraint, and what broke.</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Say what you decided, not only what you built.</li>
@@ -1176,15 +1217,16 @@ const careers = page({
             <div class="field field--full"><label for="k-problem">The hardest problem you've solved</label><textarea id="k-problem" name="problem" data-label="Hardest problem solved" placeholder="The system, the constraint, what broke, and what you decided." required></textarea><span class="field__hint">Specifics beat summaries.</span></div>
             <div class="field field--full"><label for="k-link">Somewhere we can see it <small>(optional)</small></label><input id="k-link" name="link" type="url" data-label="Link" placeholder="https://" /></div>
             <div class="form__foot">
-              <p class="form__note">We read every one. If there's a match, you'll hear from a founder, not a recruiter.</p>
+              <p class="form__note">We read every one. If there is a match, you will hear from a founder, not a recruiter.</p>
               <button class="btn btn--lime btn--lg" type="submit"><span class="btn__label">Send it over</span>${ARROW}</button>
             </div>
-            <p class="form__sent" hidden>Your email app should open with everything filled in. If it doesn't, email <a href="mailto:${EMAIL}">${EMAIL}</a> directly.</p>
+            <p class="form__sent" hidden>Your email app should open with everything filled in. If it does not, write to <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
+            <p class="form__note ct-privacy">We use what you send only to decide whether to talk to you.</p>
           </form>
         </div>
       </div>
     </section>
-`,
+` + sdFaq({ faq: { label: "Questions", h2: "What people ask <em>before they apply.</em>", items: careersFaqs } }, () => "", "https://inoveys.com/resources/careers/"),
 });
 
 /* ================================================================
@@ -1205,12 +1247,12 @@ const FREE_DESIGN = "Get a free architecture design";
 const areas = [
   { id: "ai", menu: "ai-development", title: "AI Development", short: "AI that does a job inside your product or your business.", badge: ["8", "services"],
     icon: '<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3.5V7M14 3.5V7M10 17v3.5M14 17v3.5M3.5 10H7M3.5 14H7M17 10h3.5M17 14h3.5"/>', img: "assets/img/svc-ai-products.jpg",
-    text: "Choose this when the product needs to read, answer, listen or act, or when your team repeats work a system could do. Before we pick a model, we check whether AI improves that job at all. Where it only adds complexity, we say so.",
+    text: "Choose this when the product needs to read, answer, listen or act, or when people on your side repeat work a system could do. Before we pick a model, we check whether AI improves that job at all. Where it only adds complexity, we say so.",
     tools: ["LLM integrations", "AI agents", "RAG", "Vector databases", "Evaluation"],
     actions: [["Explore AI Development", "ai-development.html"], ["See AI agent development", "sub:AI Agent Development"]] },
   { id: "web", menu: "software-development", title: "Software Development", short: "Software built around how your business runs.", badge: ["8", "services"],
     icon: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 8.5h18M6.5 6.2h.01M9 6.2h.01M9.5 13.5 7.5 15.5l2 2M14.5 13.5l2 2-2 2"/>', img: "assets/img/svc-saas-products.jpg",
-    text: "Choose this when you are building something new, connecting systems that do not talk to each other, or replacing software that holds the business back. For an existing product, we map what carries weight before we touch any code.",
+    text: "Choose this when you are building something new, connecting systems that do not talk to each other, or replacing software that is holding the business back. For a product that already exists, we map what carries weight before we touch any code.",
     tools: ["React", "Next.js", "TypeScript", "Python", "PostgreSQL"],
     actions: [["Explore Software Development", "software-development.html"], ["See MVP development", "sub:MVP Development"]] },
   { id: "cloud", menu: "cloud-data-devops", title: "Cloud, Data &amp; DevOps", short: "The foundations a product runs on.", badge: ["8", "services"],
@@ -1220,15 +1262,16 @@ const areas = [
     actions: [["Explore Cloud, Data &amp; DevOps", "cloud-data-devops.html"], ["Talk about your infrastructure", P.contact]] },
   { id: "micro-founders", title: "Embedded Micro-Founders", short: "The same Micro-Founder, working inside your team.", badge: ["Joins", "your team"],
     icon: '<circle cx="12" cy="7.5" r="3.6"/><path d="M5 20c.7-3.9 3.5-6.2 7-6.2s6.3 2.3 7 6.2"/><path d="m15.5 4.2 1.6 1.6 3-3"/>', img: "assets/img/svc-embedded-micro-founders.jpg",
-    text: "Every Inoveys project is led by a Micro-Founder. Choose this when you already have a team and want that person inside it, not leading a build from outside. They work to your roadmap, say what can wait, and answer for the result alongside your engineers.",
-    inside: ["Works inside your meetings and tools", "Accountable for a result, not a list of tickets", "Adds delivery without waiting on a slow hire", "Keeps the product thinking in-house"],
+    text: "Every Inoveys project is led by a Micro-Founder. Choose this when you already have a team and want that person inside it, not leading a build for you from outside. They work to your roadmap, say what can wait, and answer for the result alongside your engineers.",
+    inside: ["Work inside your meetings and tools", "Be accountable for a result, not a list of tickets", "Add delivery without waiting on a slow hire", "Keep the product thinking in-house"],
     tools: ["Python", "TypeScript", "LangGraph", "AWS", "Docker"],
     actions: [["Embed a Micro-Founder", "micro-founders.html"], ["Meet the people", P.people]] },
   { id: "beyond", menu: "others", title: "Beyond the build", short: "Help people find, buy and understand what you built.", badge: ["3", "services"],
     icon: '<path d="M4 10v4h3l5 4V6L7 10z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>', img: "assets/img/services/os-marketing.jpg",
-    text: "Choose this when the product is built, or close, and the next problem is getting it noticed, sold or explained. Ask about any of them, and we will tell you plainly if someone else would serve you better.",
+    text: "Choose this when the product is built, or close, and the next problem is getting it noticed, sold or explained. Marketing, sales and video support that launch. Ask about any of them, and we will tell you plainly if someone else would serve you better.",
+    inside: ['<a href="beyond-the-build/marketing.html">Marketing Services</a><small>Campaigns, content and growth for your launch</small>', '<a href="beyond-the-build/sales.html">Sales Services</a><small>Outreach and pipeline support to win early customers</small>', '<a href="beyond-the-build/marketing.html#content-studio">Video Editing Services</a><small>Product demos, explainers and social video</small>'],
     tools: [],
-    actions: [["Explore Beyond the build", "other-services.html"], ["Ask about marketing, sales or video", P.contact]] },
+    actions: [["Explore Beyond the build", "beyond-the-build.html"], ["Ask about marketing, sales or video", P.contact]] },
 ];
 const hubHref = (h) => (h.startsWith("sub:") ? subHref(SERVICE_MENU.find((c) => c.subs.includes(h.slice(4))), h.slice(4)) : h);
 const subLink = (name) => { const c = SERVICE_MENU.find((m) => m.subs.includes(name)); return `<a href="${subHref(c, name)}">${amp(name)}</a>`; };
@@ -1236,10 +1279,10 @@ const SUB_TOTAL = areas.filter((a) => a.menu).reduce((n, a) => n + (a.menu === "
 
 const stages = [
   ["Discover", "Who your users are, and what problem you are solving.", "Users and problem named"],
-  ["Decide", "How success is measured, what to build now and what can wait.", "A scope with a “now” and a “later”"],
-  ["Design", "The product’s structure and main technical choices, drawn up before any code.", "Architecture design"],
+  ["Decide", "How success will be measured, what to build now and what can wait.", "A scope with a “now” and a “later”"],
+  ["Design", "The structure of the product and its main technical choices, drawn up before any code.", "Architecture design"],
   ["Build", "A right-sized team under your Micro-Founder, with updates you can see.", "Working product"],
-  ["Launch", "Release, then stay with it. We do not disappear after launch.", "Live product"],
+  ["Launch", "Release, then stay with it: we stay after launch.", "Live product"],
 ];
 const begin = [
   { name: "Free architecture design", tag: "Not sure yet", time: "Free",
@@ -1247,7 +1290,7 @@ const begin = [
     inc: ["The structure of your product", "Its main technical choices", "What to build first", "Done before any code is written"], cta: FREE_DESIGN, href: P.contact },
   { name: "Build my product", tag: "Ready to build", time: "Priced per project", featured: true,
     best: "Teams who need a product decided, designed and built, led by one Micro-Founder.",
-    inc: ["A Micro-Founder leading the project", "A team right-sized to what the product needs now", "Direct access, no layers between you and the builders", "Inoveys answers for the quality, and stays after launch"],
+    inc: ["A Micro-Founder leading the project", "A team right-sized to what the product needs now", "Direct access, with no layers between you and the people building", "Inoveys answers for the quality of the work, and stays after launch"],
     note: "Priced after the five questions. No hidden charges.", cta: "Talk to Ayesha", href: P.contact },
   { name: "Embed a Micro-Founder", tag: "Have a team", time: "Inside your team",
     best: "Companies with an in-house team that need senior judgement, not just more hands.",
@@ -1311,11 +1354,11 @@ const situations = [
   ["It works, but not reliably.", ["DevOps & CI/CD", "Cloud Architecture & Deployment"]],
 ];
 const svcFaqs = [
-  ["Which service should I start with?", "If you are not sure, start with the free architecture design. It sets out how your product should be built and what to build first, before any code is written. If you already know the problem, the starting points above show which area fits."],
-  ["Can you work on a product that already exists?", "Yes. We map what carries weight before we touch any code, so we know what to protect. Software Modernization covers moving an older system to a newer stack. Either way, the architecture design comes first."],
-  ["Do you only build AI products?", "No. AI Development is one of our core areas, and the others stand on their own. Where AI is part of a product, we use it where it earns its place, and say so where it does not."],
-  ["Can I add a Micro-Founder to my own team?", "Yes. An embedded Micro-Founder works inside your team, joins your standups and is accountable for a result alongside you. Ayesha can tell you how it would fit your setup."],
-  ["Do you also do marketing, sales and video?", "Yes. Marketing, Sales and Video Editing Services make up Beyond the build: campaigns and content, outreach and pipeline, and demos, explainers and social video to support a launch. If we are not the right fit, we will tell you plainly."],
+  ["Which service should I start with?", "If you are not sure, start with the free architecture design. It sets out how your product should be built and what to build first, before any code is written. If you already know the problem, the starting points above show which area fits it."],
+  ["Can you work on a product that already exists?", "Yes. For a product that already exists, we map what carries weight before we touch any code, so we know what to protect. Software Modernization covers moving an older system to a newer stack. Either way, the architecture design is the first step."],
+  ["Do you only build AI products?", "No. AI Development is one of our core service areas, and the others stand on their own. Where AI is part of a product, we use it where it earns its place, and we say so where it does not."],
+  ["Can I add a Micro-Founder to my own team?", "Yes. An embedded Micro-Founder works inside your team, takes part in your standups and is accountable for a result alongside you. Ayesha can tell you how it would fit your setup."],
+  ["Do you also do marketing, sales and video?", "Yes. Marketing Services, Sales Services and Video Editing Services make up Beyond the build: campaigns and content, outreach and pipeline, and demos, explainers and social video, all to support a launch. If you are unsure whether we are the right fit, ask. We will tell you plainly."],
 ];
 
 const SVC_URL = "https://inoveys.com/services";
@@ -1324,8 +1367,8 @@ const svcPage = page({
   description: "Inoveys services: AI development, software development, cloud, data and DevOps, embedded Micro-Founders and launch support. Every project led by a Micro-Founder.",
   body: hero({
     crumb: "<span>Services</span>", eyebrow: "Services",
-    title: "AI, software, cloud, data and DevOps, <em>led by Micro-Founders.</em>",
-    lead: "Five core areas, each with the services inside it. Find the one that matches the problem in front of you, then open it for the detail.",
+    title: "Inoveys services: AI, software, cloud, data and DevOps, <em>led by Micro-Founders</em>",
+    lead: "Core areas, each with the services inside it. Find the one that matches the problem in front of you, then open it for the detail.",
     image: IMG.servers,
     actions: btn(FREE_DESIGN, P.contact) + btn("See our work", P.work, "btn--ghost btn--lg"),
     meta: `<span><b>${areas.length}</b> core service areas</span><span><b>${SUB_TOTAL}</b> engineering services</span><span><b>5</b> questions before any code</span><span><b>1</b> Micro-Founder on every project</span>`,
@@ -1339,7 +1382,7 @@ ${[["capabilities", "The core service areas"], ["process", "How a project runs"]
           </ul>
         <div class="svc-intro__copy">
           <h2 class="svc-intro__lead">Start from the problem. <em>Then open the service that fits it.</em></h2>
-          <p class="svc-intro__text">Every project here is led by a Micro-Founder. Three areas cover what gets built: AI Development, Software Development, and Cloud, Data &amp; DevOps. For teams that need senior judgement more than extra hands, we put a Micro-Founder inside your team. Beyond the build covers marketing, sales and video editing.</p>
+          <p class="svc-intro__text">Every project here is led by a Micro-Founder. Three areas cover what gets built: AI Development, Software Development, and Cloud, Data &amp; DevOps. We also put the micro-founders inside your team, for teams that need senior judgement more than extra hands. Beyond the build covers marketing, sales and video editing. Open any area to see the services inside it.</p>
           <p class="svc-intro__note">Not sure which one fits? Start with the free architecture design and we will work it out with you.</p>
           ${linkArrow(FREE_DESIGN, P.contact)}
         </div>
@@ -1354,7 +1397,7 @@ ${[["capabilities", "The core service areas"], ["process", "How a project runs"]
             ${label("01", "What we do")}
             <h2 class="h2" data-split>Core service areas, <em>and what sits inside each.</em></h2>
           </div>
-          <p class="body-lg muted" data-reveal>Open a service for the detail. If two seem to fit, the free architecture design settles it.</p>
+          <p class="body-lg muted" data-reveal>Open a service for the details. If two seem to fit, the free architecture design settles it.</p>
         </div>
         <div class="sx-stack" data-sx-stack>
 ${areas.map((c, i) => {
@@ -1499,7 +1542,7 @@ ${svcFaqs.map(([q, a], i) => {
 
 /* ================================================================
    MAIN SERVICE PAGES (ai-development.html, software-development.html,
-   cloud-data-devops.html, micro-founders.html, other-services.html)
+   cloud-data-devops.html, micro-founders.html, beyond-the-build.html)
    One template, one config per page. Card ids are slugify(title), so the
    mega-menu sub links (category.html#sub-slug) land on the right card.
    ================================================================ */
@@ -1512,10 +1555,9 @@ function homeSymbols(ids) {
     return "    " + m[0];
   }).join("\n");
 }
-const pad2 = (n) => String(n).padStart(2, "0");
 const initials = (n) => n.replace(/[^A-Za-z0-9 ]/g, "").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
 
-/* ---------- service-page sections shared by svcDetail (main services) and docPage (doc pages) ---------- */
+/* ---------- service-page sections used by docPage (doc pages) ---------- */
 function sdHero(c, crumbs, eyebrow, target) {
   return `    <!-- ============ PAGE HERO ============ -->
     <section class="page-hero sd-hero section--dark" data-theme="dark">
@@ -1677,189 +1719,6 @@ ${(c.book.list || ["NDA signed before details, if you need one", "A Micro-Founde
 `;
 }
 
-function svcDetail(c) {
-  const logoIds = c.stack ? [...new Set(c.stack.groups.flatMap(([, items]) => items.map(([id]) => id).filter(Boolean)))] : [];
-  const sprite = logoIds.length ? `  <svg width="0" height="0" style="position:absolute" aria-hidden="true">\n${homeSymbols(logoIds)}\n  </svg>\n` : "";
-  let n = 0;
-  const idx = () => pad2(++n);
-  const svcCount = c.services.length;
-  if (c.faq) FAQ_SOURCES.push({ name: c.name, file: c.file, items: c.faq.items });
-  const sec = [];
-
-  sec.push(`
-    <!-- ============ OVERVIEW: logos + challenges ============ -->
-    <section class="sd-chal section--white rounded-top" data-theme="light" id="overview" aria-label="Overview">
-      <div class="container">
-        <div class="sd-chal__grid">
-          <figure class="sd-chal__media">
-            <img src="${c.chal.img}" alt="" loading="lazy" />
-            <figcaption class="sd-chal__badge"><b>${c.chal.stat[0]}</b><span>${c.chal.stat[1]}</span></figcaption>
-          </figure>
-          <div class="sd-chal__copy">
-            ${label("", "The problem we solve")}
-            <h2 class="h2">${c.chal.h2}</h2>
-            <p class="sd-chal__text">${c.introText}</p>
-            <ul class="sd-chal__list">
-${c.chal.items.map(([t, d], i) => `              <li><span class="sd-chal__n mono">${pad2(i + 1)}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join("\n")}
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-`);
-
-  sec.push(`
-    <!-- ============ SERVICES ============ -->
-    <section class="section section--light rounded-top" data-theme="light" id="services-list">
-      <div class="container">
-        <div class="section-head--split">
-          <div>
-            ${label(idx(), c.svcLabel || "What’s inside")}
-            <h2 class="h2">${c.svcH2}</h2>
-          </div>
-          <p class="body-lg muted">${c.svcP}</p>
-        </div>
-        <div class="ai-grid${svcCount === 3 ? " ai-grid--3" : ""}">
-${c.services.map((s, i) => {
-  const more = c.subDir ? `${c.subDir}/${subSlug(s.t)}.html` : pageOr(slugify(s.t) + ".html", "");
-  return `          <article class="ai-card" id="${slugify(s.t)}">
-            <header class="ai-card__head">
-              <span class="ai-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24">${s.icon}</svg></span>
-              <div>
-                <span class="ai-card__num mono">${pad2(i + 1)} / ${pad2(svcCount)}</span>
-                <h3 class="ai-card__title">${amp(s.t)}</h3>
-              </div>
-            </header>
-            <p class="ai-card__text">${s.text}</p>
-            <div class="ai-card__cols">
-              <div>
-                <h4 class="ai-card__label mono">${c.usesLabel || "Use cases"}</h4>
-                <ul class="ai-card__uses">${s.uses.map((u) => `<li>${u}</li>`).join("")}</ul>
-              </div>
-              <div>
-                <h4 class="ai-card__label mono">${c.tagsLabel || "Built with"}</h4>
-                <ul class="ai-card__tags">${s.tags.map((t) => `<li>${t}</li>`).join("")}</ul>
-              </div>
-            </div>
-            <a class="ai-card__link" href="${more || P.contact}">${more ? "Learn more" : c.cardCta || "Discuss this service"}<span class="visually-hidden">: ${amp(s.t)}</span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </article>`;
-}).join("\n")}
-        </div>
-        <div class="sd-pill">
-          <p>${c.pill}</p>
-          ${btn("Get a free architecture design", P.contact, "btn--ink btn--md")}
-        </div>
-      </div>
-    </section>
-`);
-
-  if (c.compare) sec.push(`
-    <!-- ============ COMPARE ============ -->
-    <section class="section section--white rounded-top" data-theme="light" id="compare">
-      <div class="container">
-        <div class="section-head--split">
-          <div>
-            ${label(idx(), c.compare.label)}
-            <h2 class="h2">${c.compare.h2}</h2>
-          </div>
-          <p class="body-lg muted">${c.compare.p}</p>
-        </div>
-        ${compareTable(c.compare.head, c.compare.rows)}
-      </div>
-    </section>
-`);
-
-  sec.push(`
-    <!-- ============ BENEFITS ============ -->
-    <section class="section section--white rounded-top" data-theme="light" id="benefits">
-      <div class="container">
-        <div class="section-head--split">
-          <div>
-            ${label(idx(), "What it changes")}
-            <h2 class="h2">${c.ben.h2}</h2>
-          </div>
-          <p class="body-lg muted">${c.ben.p}</p>
-        </div>
-        <div class="sd-ben">
-${c.ben.items.map(([ic, t, d]) => `          <article class="sd-ben__item">
-            <span class="sd-ben__icon" aria-hidden="true"><svg viewBox="0 0 24 24">${IC[ic]}</svg></span>
-            <h3>${t}</h3>
-            <p>${d}</p>
-          </article>`).join("\n")}
-        </div>
-      </div>
-    </section>
-`);
-
-  sec.push(sdProcess(c, idx));
-  if (c.stack) sec.push(sdStack(c, idx));
-  sec.push(sdBanner(c));
-
-  if (c.work) sec.push(`
-    <!-- ============ WORK ============ -->
-    <section class="section section--light rounded-top" data-theme="light" id="work">
-      <div class="container">
-        <div class="section-head--split">
-          <div>
-            ${label(idx(), c.work.label)}
-            <h2 class="h2">${c.work.h2}</h2>
-          </div>
-          <div class="ai-work__aside">
-            <p class="body-lg muted">${c.work.p}</p>
-            ${linkArrow("All case studies", P.work)}
-          </div>
-        </div>
-        <div class="sd-cases">
-${c.work.items.map(([nm, k, h, d, im]) => `          <article class="sd-case">
-            <div class="sd-case__body">
-              <span class="sd-case__kind mono">${k}</span>
-              <h3>${h}</h3>
-              <p>${d}</p>
-              <div class="sd-case__foot"><span class="sd-case__brand">${nm}</span>${linkArrow("Read the case study", P.work)}</div>
-            </div>
-            <div class="sd-case__img"><img src="${im}" alt="" loading="lazy" /></div>
-          </article>`).join("\n")}
-        </div>
-      </div>
-    </section>
-`);
-
-  if (c.plans !== false) sec.push(`
-    <!-- ============ ENGAGEMENT MODELS ============ -->
-    <section class="section section--white rounded-top" data-theme="light" id="engage">
-      <div class="container">
-        <div class="section-head--split">
-          <div>
-            ${label(idx(), "Ways to engage")}
-            <h2 class="h2">Three ways to <em>work together.</em></h2>
-          </div>
-          <p class="body-lg muted">Start small and prove the fit, hand us the whole product, or add one Micro-Founder to the team you already have.</p>
-        </div>
-        <div class="plans">
-${plans.map((p) => `          <article class="plan${p.featured ? " plan--featured" : ""}">
-            <div class="plan__top"><span class="plan__tag mono">${p.tag}</span><span class="plan__time mono">${p.time}</span></div>
-            <h3>${p.name}</h3>
-            <p class="plan__best"><b>Best for</b> ${p.best}</p>
-            <ul class="plan__list">${p.inc.map((x) => `<li><svg aria-hidden="true"><use href="#i-check"/></svg>${x}</li>`).join("")}</ul>
-            ${p.href.startsWith("http") ? `<a class="btn ${p.featured ? "btn--lime" : "btn--ink"} btn--md" href="${p.href}" target="_blank" rel="noopener"><span class="btn__label">${p.cta}</span>${ARROW}</a>` : btn(p.cta, p.href, `${p.featured ? "btn--lime" : "btn--ink"} btn--md`)}
-          </article>`).join("\n")}
-        </div>
-      </div>
-    </section>
-`);
-
-  const url = "https://inoveys.com/" + c.file.replace(/\.html$/, "");
-  sec.push(sdFaq(c, idx, url));
-  sec.push(sdBook(c));
-
-  const heroHtml = sdHero(c, `<a href="${P.services}">Services</a><span aria-hidden="true">/</span><span>${amp(c.name)}</span>`, amp(c.name), "#services-list");
-  return page({
-    file: c.file, active: "services", bodyClass: "page--sd", title: c.title, description: c.desc,
-    body: sprite + heroHtml + sec.join(""),
-  });
-}
-
-
 /* ---------- icons (24px stroke) ---------- */
 const IC = {
   agent: '<rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 3.5V7M9 12h.01M15 12h.01M9.5 15h5M3 11.5v3M21 11.5v3"/>',
@@ -1895,135 +1754,6 @@ const IC = {
   film: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/><path d="m10.5 10 3.5 2-3.5 2z"/>',
 };
 
-/* Per-page content for the Cubix-style sections: challenges, benefits, banner, pill. */
-const SIMG = (n) => `assets/img/services/${n}.jpg`;
-const SD_EXTRA = {
-  mf: {
-    chal: { img: SIMG("mf-team"), stat: ["1", "project at a time for every Micro-Founder"],
-      h2: "Hiring adds capacity. <em>It rarely adds judgment.</em>",
-      items: [["Senior hires take months", "By the time the right person starts, the roadmap has already moved on."],
-        ["Contractors wait for tickets", "Work gets done, but nobody asks whether it is the right work."],
-        ["Decisions without an owner", "Scope, architecture and trade-offs decided by whoever is in the meeting."]] },
-    pill: "Need someone to <span>own</span> the outcome? Let’s find the right Micro-Founder.",
-    ben: { h2: "What a Micro-Founder <em>brings to your team.</em>", p: "Founder judgment inside your team, on terms that flex with your roadmap.",
-      items: [["compass", "Senior judgment from week one", "Someone who has made these calls on their own products, in your standups."],
-        ["target", "Clear ownership", "One person accountable for an agreed outcome, reporting against it openly."],
-        ["bolt", "Flexible capacity", "Scale up or down month to month as the roadmap changes."],
-        ["gauge", "No recruitment cost", "No agency fees, no notice periods, no months of interviews."],
-        ["doc", "Knowledge stays with you", "Decisions written down and your engineers mentored along the way."],
-        ["chat", "Direct access", "You talk to the person doing the work, not an account manager."]] },
-    banner: { img: SIMG("mf-workshop"), h2: "Need judgment, not just hands? <em>Meet a Micro-Founder.</em>", p: "Tell us about your product and team. We will suggest a match, and you meet them before deciding anything." },
-  },
-  os: {
-    chal: { img: SIMG("os-meeting"), stat: ["1", "team that already knows what your product does"],
-      h2: "A good product still needs <em>people to hear about it.</em>",
-      items: [["Launches nobody notices", "Months of building, then a quiet launch post and silence."],
-        ["Sales without a clear story", "Every pitch explains the product differently, and prospects notice."],
-        ["Demos that confuse", "Recordings that show every button instead of the one thing that matters."]] },
-    pill: "Launching <span>soon</span>? Let’s plan how people will find it.",
-    ben: { h2: "What changes when the story <em>matches the product.</em>", p: "Marketing, sales and video made by people who know exactly what was built and why.",
-      items: [["megaphone", "A clear launch message", "One way of explaining the product, used everywhere."],
-        ["rocket", "Assets ready on time", "Copy, decks and videos lined up with your launch date, not after it."],
-        ["people", "One team that knows the product", "No briefing a new agency from scratch."],
-        ["handshake", "Early customers", "Outreach aimed at the people most likely to say yes first."],
-        ["film", "Content you can reuse", "Demos and explainers cut for your site, sales calls and social."],
-        ["chart", "Results you can measure", "Simple reporting on what worked, so the next round is better."]] },
-    banner: { img: SIMG("os-video"), h2: "Launching something new? <em>Let’s get it seen.</em>", p: "Tell us about the product and the launch date. We will tell you honestly what would help." },
-  },
-};
-
-/* ================= MICRO-FOUNDERS ================= */
-const microFounders = svcDetail({
-  file: "micro-founders.html", ...SD_EXTRA.mf, name: "Micro-Founders", title: "Hire Micro-Founders",
-  desc: "Embed a Micro-Founder in your team: an experienced builder who runs their own products, joins your standups and owns outcomes like a co-founder, on a flexible monthly arrangement.",
-  heroTitle: "Capacity is easy to add. <em>Judgment is not.</em>",
-  lead: "Experienced builders who run their own products join your team and think like product owners from day one. They weigh in on scope when it matters and own outcomes the way the rest of your team does.",
-  image: IMG.towers, heroCta: "Talk about a Micro-Founder", heroCta2: "What they do",
-  meta: `<span><b>1</b> project at a time</span><span><b>Week 1</b> in your standups</span><span><b>Monthly</b> arrangement</span><span><b>Direct</b> access</span>`,
-  points: ["Founders who still build", "One project at a time", "Accountable for outcomes"],
-  introLead: "A Micro-Founder is an experienced builder who runs their own products and <em>brings that judgment into yours.</em>",
-  introText: "Most of our Micro-Founders run their own companies. They have faced the choices you face: what to build first, what to leave out, how far the runway goes. Embedded in your team, a Micro-Founder joins your standups and tools, shapes scope with you and stays accountable for the result, so you add judgment, not just another pair of hands.",
-  svcLabel: "What they do", usesLabel: "In practice", tagsLabel: "Skills",
-  svcH2: "Four things a Micro-Founder <em>adds to your team.</em>", cardCta: "Talk about this",
-  svcP: "Not a contractor working through a ticket queue. A senior builder who treats your product the way they treat their own.",
-  services: [
-    { t: "Join your standups and workflows", icon: IC.people, text: "They work in your tools, your rituals and your repository from the first week, so there is no parallel process to manage.", uses: ["Your Slack, Jira or Linear", "Your sprint rituals", "Your code review rules"], tags: ["Onboarded in week 1", "Same tools"] },
-    { t: "Own an outcome, not a ticket queue", icon: IC.target, text: "Each Micro-Founder is given a result to own, such as a launch, a metric or a system, and reports against it openly.", uses: ["Agreed success metric", "Weekly progress in the open", "Flags risks early"], tags: ["Outcome-led", "Open updates"] },
-    { t: "Add delivery without a slow internal hire", icon: IC.bolt, text: "Senior capacity in weeks instead of a months-long hiring cycle, on a monthly arrangement you can scale up or down.", uses: ["Start within weeks", "Scale up or down monthly", "No recruitment fees"], tags: ["Monthly", "Flexible"] },
-    { t: "Keep product judgment inside your team", icon: IC.compass, text: "They weigh in on scope, architecture and trade-offs, and leave your team stronger, with decisions written down.", uses: ["Scope and roadmap input", "Architecture decisions recorded", "Mentoring your engineers"], tags: ["Python", "TypeScript", "AWS"] },
-  ],
-  compare: { label: "The difference", h2: "Not another hire. <em>A builder on your side.</em>", p: "How an embedded Micro-Founder compares with the usual ways of adding people to a product team.",
-    head: ["", "The usual contractor", "A Micro-Founder"],
-    rows: [
-      ["How they work", "Picks up tickets and waits for the next brief", "Shapes scope with you and owns the result"],
-      ["Experience", "Strong in one layer of the stack", "Has shipped and run products end to end"],
-      ["Time to impact", "Months of hiring, then ramp-up", "In your standups within the first week"],
-      ["Commitment", "Spread across several clients", "One project at a time"],
-      ["When things change", "Re-quote and renegotiate", "Re-plan with you, inside the monthly arrangement"],
-    ] },
-  proc: { label: "How it works", h2: "From first call to <em>embedded in your team.</em>",
-    p: "A short, clear path from your first conversation to a Micro-Founder working inside your product team.",
-    steps: [
-      ["Intro call", "Day 1", "You tell us about the product, the team and the outcome you need owned.", "Clear brief"],
-      ["Match", "Week 1", "We pick a Micro-Founder whose own products fit your problem, and you meet them before deciding.", "Your Micro-Founder"],
-      ["Onboard", "Week 1–2", "They join your tools, standups and repository, and agree the first outcome with you.", "First outcome agreed"],
-      ["Own", "Ongoing", "They deliver against that outcome, share progress openly and flag risks early.", "Weekly progress"],
-      ["Review", "Monthly", "Every month we review results with you and adjust scope or capacity.", "Monthly review"],
-    ] },
-  stack: { label: "Skills", h2: "Builders across <em>the whole stack.</em>", p: "Each Micro-Founder brings depth in their own area. These are the skills our Micro-Founders bring most often.",
-    groups: [
-      ["AI", [["t-openai", "OpenAI", "#412991"], ["t-claude", "Claude", "#D97757"], ["t-langgraph", "LangGraph", "#1C3C3C"], ["t-agent", "AI agents", "#557000"]]],
-      ["Product engineering", [["t-typescript", "TypeScript", "#3178C6"], ["t-python", "Python", "#3776AB"], ["t-react", "React", "#087EA4"], ["t-nodedotjs", "Node.js", "#5FA04E"]]],
-      ["Cloud and delivery", [["t-amazonwebservices", "AWS", "#232F3E"], ["t-docker", "Docker", "#2496ED"], ["t-kubernetes", "Kubernetes", "#326CE5"], ["t-githubactions", "GitHub Actions", "#2088FF"]]],
-    ] },
-  faq: { label: "Micro-Founder questions", h2: "Before you <em>add one to your team.</em>", items: [
-    ["What exactly is a Micro-Founder?", "An experienced builder who runs their own products and works on one client project at a time. They bring founder judgment, not just engineering hours."],
-    ["How quickly can one start?", "Usually within a few weeks of the first call. You meet the Micro-Founder before deciding, and they are in your standups in the first week."],
-    ["How is it priced?", "A flexible monthly arrangement. You can scale capacity up or down each month, with no recruitment fees and no hidden charges."],
-    ["Do they replace my team?", "No. They work alongside your team, own an agreed outcome and leave decisions written down, so your team is stronger when they move on."],
-  ] },
-  book: { h2: "Find the right Micro-Founder <em>for your product.</em>", p: "A free 30-minute call about your product, your team and the outcome you need owned. We tell you honestly whether a Micro-Founder is the right fit.",
-    steps: [["You describe the team and the gap", "What is stuck and what needs an owner."], ["We suggest a match", "A Micro-Founder whose own work fits your problem."], ["You meet them first", "No commitment until you have spoken to them."]],
-    card: "Book a Micro-Founder call", list: ["NDA signed before details, if you need one", "Meet your Micro-Founder before deciding", "Monthly, with no long lock-in"] },
-});
-
-/* ================= OTHER SERVICES ================= */
-const otherServices = svcDetail({
-  file: "other-services.html", ...SD_EXTRA.os, plans: false, name: "Other Services", title: "Marketing, Sales & Video Services",
-  desc: "Beyond the build: marketing, sales and video editing services from Inoveys to help a new product reach its first customers.",
-  heroTitle: "Beyond the build: <em>getting it in front of people.</em>",
-  lead: "Marketing, sales support and video editing for the products we build and the founders we work with. Tell us what you need and we will tell you honestly whether we are the right fit.",
-  image: IMG.strategy, heroCta: "Tell us what you need", heroCta2: "See the services",
-  meta: `<span><b>3</b> services</span><span><b>Launch</b> focused</span><span><b>1</b> point of contact</span><span><b>Honest</b> fit check</span>`,
-  points: ["Built around your launch", "One point of contact", "We say if we are not the fit"],
-  introLead: "A product that nobody hears about does not get the chance to prove itself. <em>We help with the first customers too.</em>",
-  introText: "Alongside engineering, we offer marketing, sales and video support for launches and early growth. It works best when it sits next to the product team: the people telling the story know exactly what was built and why. If what you need is outside what we do well, we will say so and point you elsewhere.",
-  svcH2: "Three services <em>for after the build.</em>", usesLabel: "What it covers", tagsLabel: "Typical output",
-  svcP: "Each one can run alongside a build or on its own. Tell us where you are and we will suggest where to start.",
-  services: [
-    { t: "Marketing Services", icon: IC.megaphone, text: "Positioning, content and campaigns for a launch or the months after it, built around what the product actually does.", uses: ["Launch positioning and messaging", "Website and landing page copy", "Content and campaign planning"], tags: ["Launch plan", "Copy", "Campaigns"] },
-    { t: "Sales Services", icon: IC.handshake, text: "Outreach and pipeline support to win early customers, with the product knowledge to answer real questions.", uses: ["Ideal customer profiles", "Outreach sequences", "Sales decks and demos"], tags: ["Pipeline", "Outreach", "Decks"] },
-    { t: "Video Editing Services", icon: IC.film, text: "Product demos, explainers and social video that show the product clearly, edited for where it will be watched.", uses: ["Product demo videos", "Explainers and walkthroughs", "Short social cuts"], tags: ["Demos", "Explainers", "Social"] },
-  ],
-  proc: { label: "How it runs", h2: "Brief to launch, <em>then measure.</em>",
-    p: "A simple, repeatable rhythm whether it is a single video or a full launch campaign.",
-    steps: [
-      ["Brief", "Day 1", "What the product does, who it is for and what the launch needs to achieve.", "Clear brief"],
-      ["Plan", "Week 1", "Messages, channels, formats and dates agreed with you up front.", "Launch plan"],
-      ["Produce", "Week 1–3", "Copy, decks, outreach and video produced and reviewed with you.", "Ready assets"],
-      ["Launch", "Go-live", "Campaigns, outreach and videos go out on the agreed dates.", "Live campaign"],
-      ["Measure", "Ongoing", "We report on what worked and adjust the next round.", "Results report"],
-    ] },
-  faq: { label: "Questions", h2: "Before you <em>ask for help.</em>", items: [
-    ["Do I need to build the product with you to use these?", "No. They work best next to a build, but each one can run on its own."],
-    ["What if you are not the right fit?", "We will tell you in the first conversation and, where we can, point you to someone who is."],
-    ["How is it priced?", "Per project or monthly, depending on the work. You get a clear quote before anything starts."],
-  ] },
-  book: { h2: "Tell us what your launch <em>needs.</em>", p: "A free 30-minute call about your product and your launch. We tell you honestly what we can help with.",
-    steps: [["You describe the product and the goal", "Who it is for and what success looks like."], ["We suggest what would help", "And what you can skip."], ["You get a clear quote", "Before anything starts."]],
-    card: "Book a call", list: ["One point of contact throughout", "A clear quote before any work", "No obligation"] },
-});
-
 /* ================================================================
    SUB-SERVICE PAGES (third level), one folder per main service:
    ai-development/<slug>.html  ->  inoveys.com/ai-development/<slug>
@@ -2054,7 +1784,8 @@ const rebase = (html, pre) => html
    ================================================================ */
 const ROUTES = {
   "/": P.home, "/services/": P.services, "/our-work/": P.work, "/methodology/": P.how, "/resources/faqs/": P.faqs,
-  "/contact/": P.contact, "/hire-micro-founders/": "micro-founders.html",
+  "/contact/": P.contact, "/hire-micro-founders/": "micro-founders.html", "/who-we-are/": P.who, "/careers/": P.careers, "/the-people/": P.people, "/resources/blog/": P.blog,
+  "/beyond-the-build/": "beyond-the-build.html", "/beyond-the-build/marketing/": "beyond-the-build/marketing.html", "/beyond-the-build/sales/": "beyond-the-build/sales.html",
   "/services/ai-development/": "ai-development.html", "/services/software-development/": "software-development.html",
   "/services/cloud-data-devops/": "cloud-data-devops.html",
 };
@@ -2087,7 +1818,7 @@ const techGroups = (groups) => groups.map(([g, items]) => [g, items.map((nm) => 
 const stripHtml = (items) => items.map((s) => { const [a, ...b] = s.split(" "); return `<span><b>${a}</b>${b.length ? " " + b.join(" ") : ""}</span>`; }).join("");
 
 /* "Read the case study" jumps to that client's section on Our Work; clients without one land on the case list */
-const CASE_ANCHOR = { Cloaked: "cloaked", "Gratefully AI": "gratefully", Suuvo: "suuvo", Revora: "revora", Bloomstack: "bloomstack" };
+const CASE_ANCHOR = { Cloaked: "cloaked", "Gratefully AI": "gratefully-ai", "gratefully.ai": "gratefully-ai", Suuvo: "suuvo", Revora: "revora", Bloomstack: "bloomstack", PuppyPad: "puppypad", Lemmata: "lemmata", InfosecAgent: "infosecagent" };
 const caseHref = (client) => `${P.work}#${CASE_ANCHOR[client.replace(/ \(.*\)$/, "")] || "cases"}`;
 /* The photo each case uses on Our Work; clients without a case there get the closest match */
 const CASE_IMG = { Cloaked: "assets/img/pages/case-cloaked-privacy.jpg", "Gratefully AI": "assets/img/services/gratefully-data-ai.jpg", Suuvo: "assets/img/pages/case-suuvo-camera.jpg", Revora: "assets/img/industries/ecommerce.jpg", Bloomstack: "assets/img/pages/tech-strategy-session.jpg", PuppyPad: "assets/img/pages/work-product-dashboard.jpg", Lemmata: "assets/img/svc-internal-business-products.jpg", InfosecAgent: "assets/img/work-kyc.jpg" };
@@ -2095,11 +1826,12 @@ const caseImg = (client) => CASE_IMG[client.replace(/ \(.*\)$/, "")];
 
 function docPage(parent, c) {
   const hub = !c.parentName;                       // the hub page has no parent service
-  const file = hub ? catPage(parent) : `${parent.dir}/${c.slug}.html`;
+  // c.file: a page that is not part of a service folder (e.g. Hire Micro-Founders)
+  const file = c.file || (hub ? catPage(parent) : `${parent.dir}/${c.slug}.html`);
   if (c.faq) FAQ_SOURCES.push({ name: c.name, file, items: c.faq.items, sub: !hub });
   const proc = { ...c.how, lead: `        <div class="sub-lead">
           <div class="sub-lead__copy">
-            <span class="sub-lead__label mono">Who leads it</span>
+            <span class="sub-lead__label mono">${c.how.lead.label || "Who leads it"}</span>
             <h3>${c.how.lead.h3}</h3>
             <p>${c.how.lead.p}</p>
           </div>
@@ -2107,7 +1839,7 @@ function docPage(parent, c) {
 ${c.how.lead.qs.map(([q, a], i) => `            <li><span class="mono">${pad2(i + 1)}</span><div><b>${q}</b>${a}</div></li>`).join("\n")}
           </ol>
         </div>
-`, label: "How we build" };
+`, label: c.how.label || "How we build" };
   const stack = { label: "Technology", h2: c.tech.h2, p: c.tech.p, groups: techGroups(c.tech.groups) };
   const page_c = { ...c, proc, stack, faq: { label: "Questions", ...c.faq }, book: { card: "Pick a time", btn: "Book a discovery call", who: "Chief Revenue Officer. Reads every message herself.", list: ["No hidden charges", "You talk to the people building it"], ...c.book },
     formKicker: "Start here", formNote: "Ayesha reads every message herself.", meta: stripHtml(c.strip) };
@@ -2152,7 +1884,7 @@ ${c.def.stats.map(([v, t, src]) => `          <div class="sub-stat"><b>${v}</b><
       <div class="container">
         <div class="section-head--split">
           <div>
-            ${label(idx(), "What we build")}
+            ${label(idx(), c.build.label || "What we build")}
             <h2 class="h2">${c.build.h2}</h2>
           </div>
           <p class="body-lg muted">${c.build.p}</p>
@@ -2175,13 +1907,30 @@ ${c.build.items.map(([ic, t, d, href, tag]) => `          <article class="sd-ben
     </section>
 `);
 
+  if (c.compare) sec.push(`
+    <!-- ============ COMPARED ============ -->
+    <section class="section section--light rounded-top" data-theme="light" id="compared">
+      <div class="container">
+        <div class="section-head--split">
+          <div>
+            ${label("", c.compare.label || "Compared")}
+            <h2 class="h2">${c.compare.h2}</h2>
+          </div>
+          <p class="body-lg muted">${c.compare.p}</p>
+        </div>
+        ${compareTable(c.compare.head, c.compare.rows)}
+        ${c.compare.note ? `<p class="sub-note">${c.compare.note}</p>` : ""}
+      </div>
+    </section>
+`);
+
   sec.push(`
     <!-- ============ 02 WHERE IT WORKS ============ -->
     <section class="section section--light rounded-top" data-theme="light" id="use-cases">
       <div class="container">
         <div class="section-head--split">
           <div>
-            ${label(idx(), "Where it works")}
+            ${label(idx(), c.uses.label || "Where it works")}
             <h2 class="h2">${c.uses.h2}</h2>
           </div>
           <p class="body-lg muted">${c.uses.p}</p>
@@ -2206,13 +1955,13 @@ ${c.uses.items.map(([im, tag, t, d]) => `          <article class="sub-use">
     <section class="section section--light rounded-top" data-theme="light" id="deliverables">
       <div class="container sub-get">
         <div class="sub-get__head">
-          ${label(idx(), "What you get")}
+          ${label(idx(), c.get.label || "What you get")}
           <h2 class="h2">${c.get.h2}</h2>
           <p class="body-lg muted">${c.get.p}</p>
           ${linkArrow(c.get.link || "How we work", "/methodology/")}
         </div>
         <ul class="sub-get__list">
-${c.get.items.map(([t, d], i) => `          <li><span class="sub-get__n mono">${pad2(i + 1)}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join("\n")}
+${c.get.items.map(([t, d, ask], i) => `          <li><span class="sub-get__n mono">${pad2(i + 1)}</span><div><h3>${t}</h3><p>${d}</p>${ask ? `<p class="sub-get__ask"><b class="mono">Ask any firm</b> ${ask}</p>` : ""}</div></li>`).join("\n")}
         </ul>
       </div>
     </section>
@@ -2251,7 +2000,7 @@ ${c.work.items.map(([tag, t, d, client]) => `          <article class="sub-case"
 
   const m = c.more;
   sec.push(`
-    <!-- ============ 07 ${hub ? "BEYOND AI" : "MORE FROM " + amp(parent.title).toUpperCase()} ============ -->
+    <!-- ============ 07 RELATED ============ -->
     <section class="section section--white rounded-top" data-theme="light" id="related">
       <div class="container">
         <div class="section-head--split">
@@ -2280,15 +2029,110 @@ ${m.items.map(([ic, t, d, href]) => `          <a class="sub-rel__card" href="${
     </section>
 `);
 
-  sec.push(sdFaq(page_c, idx, "https://inoveys.com" + (hub ? `/services/${parent.dir}/` : `/services/${parent.dir}/${c.slug}/`)));
+  sec.push(sdFaq(page_c, idx, "https://inoveys.com" + (c.url || (hub ? `/services/${parent.dir}/` : `/services/${parent.dir}/${c.slug}/`))));
   sec.push(sdBook(page_c));
 
-  const crumbs = hub
+  const crumbs = c.crumbs || (hub
     ? `<a href="${P.services}">Services</a><span aria-hidden="true">/</span><span>${amp(c.name)}</span>`
-    : `<a href="${P.services}">Services</a><span aria-hidden="true">/</span><a href="${catPage(parent)}">${amp(parent.title)}</a><span aria-hidden="true">/</span><span>${amp(c.name)}</span>`;
-  const heroHtml = sdHero(page_c, crumbs, amp(c.name), "#capabilities");
+    : `<a href="${P.services}">Services</a><span aria-hidden="true">/</span><a href="${catPage(parent)}">${amp(parent.title)}</a><span aria-hidden="true">/</span><span>${amp(c.name)}</span>`);
+  const heroHtml = sdHero(page_c, crumbs, amp(c.eyebrow || c.name), "#capabilities");
   const html = resolveLinks(page({ file, active: "services", bodyClass: "page--sd page--sub", title: c.title, description: c.desc, body: sprite + heroHtml + sec.join("") }));
-  return [file, hub ? html : rebase(html, "../")];
+  return [file, file.includes("/") ? rebase(html, "../") : html];
+}
+
+/* ================================================================
+   FLEX PAGES: pages whose doc does not follow the service template (Beyond the Build and its two
+   services). Content is a list of plain sections; see tools/content/beyond-the-build/*.mjs.
+   Section types: cards, table, services, choose, person, faq, band.
+   ================================================================ */
+const flexHead = (s, idxTxt) => `        <div class="section-head--split">
+          <div>
+            ${label(idxTxt || "", s.label)}
+            <h2 class="h2">${s.h2}</h2>
+          </div>
+          ${s.p && !Array.isArray(s.p) ? `<p class="body-lg muted">${s.p}</p>` : "<span></span>"}
+        </div>
+`;
+const flexWrap = (s, inner, cls = "") => `
+    <section class="section ${s.dark ? "section--dark" : s.white ? "section--white" : "section--light"} rounded-top${cls}" data-theme="${s.dark ? "dark" : "light"}"${s.id ? ` id="${s.id}"` : ""}>
+      <div class="container">
+${inner}      </div>
+    </section>
+`;
+const flexList = (xs) => `<ul class="bb-checks">${xs.map((x) => `<li><svg aria-hidden="true"><use href="#i-check"/></svg><span>${x}</span></li>`).join("")}</ul>`;
+const flexSection = {
+  cards: (s) => flexWrap(s, flexHead(s) + `${Array.isArray(s.p) ? `        <div class="bb-copy">${s.p.map((t) => `<p>${t}</p>`).join("")}</div>\n` : ""}${s.items ? `        <div class="bb-cards${s.items.length === 4 ? " bb-cards--4" : s.items.length === 5 ? " bb-cards--5" : ""}">
+${s.items.map(([t, d, rows, link], i) => `          <article class="bb-card"><span class="bb-card__n mono">${s.tags ? s.tags[i] : pad2(i + 1)}</span><h3>${t}</h3>${d ? `<p>${d}</p>` : ""}${rows ? `<dl class="bb-dl">${rows.map(([k, v]) => `<dt class="mono">${k}</dt><dd>${v}</dd>`).join("")}</dl>` : ""}${link ? linkArrow(link[0], link[1]) : ""}</article>`).join("\n")}
+        </div>
+` : ""}${s.numbers ? `        <div class="sub-stats">
+${s.numbers.map(([v, t, src]) => `          <div class="sub-stat"><b>${v}</b><p>${t}</p>${src ? `<small class="mono">Source: ${src}</small>` : ""}</div>`).join("\n")}
+        </div>
+` : ""}${s.note ? `        <p class="sub-note bb-note">${s.note}</p>\n` : ""}${s.link ? `        <div class="bb-link">${linkArrow(s.link[0], s.link[1])}</div>\n` : ""}`),
+  table: (s) => flexWrap(s, flexHead(s) + `        <div class="${s.rowHi ? "bb-rowhi" : ""}">${compareTable(s.head, s.rows)}</div>\n${s.note ? `        <p class="sub-note bb-note">${s.note}</p>\n` : ""}`),
+  services: (s) => flexWrap(s, `        ${label("", s.label)}
+        <p class="body-lg muted bb-intro">${s.intro}</p>
+        <div class="bb-svcs">
+${s.items.map((v, i) => `          <article class="bb-svc" id="${v.id || slugify(v.h2)}">
+            <span class="bb-svc__n mono">Service ${pad2(i + 1)}</span>
+            <h2 class="bb-svc__title">${v.h2}</h2>
+            ${v.p.map((t) => `<p class="bb-svc__answer">${t}</p>`).join("")}
+            ${v.table ? compareTable(v.table.head, v.table.rows) : ""}
+            ${v.after ? v.after.map((t) => `<p class="bb-svc__answer">${t}</p>`).join("") : ""}
+            ${v.rule ? `<p class="bb-svc__rule"><b class="mono">The rule</b>${v.rule}</p>` : ""}
+            ${v.sub ? `<div class="bb-cards bb-cards--sub">${v.sub.map(([t, d]) => `<article class="bb-card"><h3>${t}</h3><p>${d}</p></article>`).join("")}</div>` : ""}
+            <div class="bb-svc__grid">
+              ${v.get ? `<div><h3 class="bb-svc__h mono">What you get</h3>${flexList(v.get)}</div>` : ""}
+              ${v.fits ? `<div class="bb-svc__fits"><h3 class="bb-svc__h mono">Fits when</h3><p>${v.fits}</p></div>` : ""}
+            </div>
+            ${v.note ? `<p class="sub-note">${v.note}</p>` : ""}
+          </article>`).join("\n")}
+        </div>
+`),
+  choose: (s) => flexWrap(s, flexHead(s) + `        <div class="bb-chips"><span class="mono">Start from where you are</span>${s.chips.map(([t, to, href]) => `<a href="${href}">${t} <b>→ ${to}</b></a>`).join("")}</div>
+        <div class="bb-pillars">
+${s.items.map((v, i) => `          <article class="bb-pillar">
+            <span class="bb-card__n mono">${pad2(i + 1)}</span>
+            <h3>${v.h3}</h3>
+            <p class="bb-pillar__line">${v.line}</p>
+            <h4 class="bb-svc__h mono">What is inside</h4>
+            <ul class="bb-tags">${v.inside.map((x) => `<li>${x}</li>`).join("")}</ul>
+            <p class="bb-pillar__fits"><b class="mono">Fits when</b>${v.fits}</p>
+            ${btn(v.link[0], v.link[1], "btn--ink btn--md")}
+          </article>`).join("\n")}
+        </div>
+${s.note ? `        <p class="sub-note bb-note">${s.note}</p>\n` : ""}`),
+  person: (s) => flexWrap(s, flexHead(s) + `        <div class="bb-person">
+          <img src="assets/img/pages/ayesha-avatar.jpg" alt="Ayesha Maryam" width="72" height="72" loading="lazy" />
+          <p><b>Ayesha Maryam</b>${s.card}</p>
+          ${linkArrow("Meet the people", "/the-people/")}
+        </div>
+`),
+  paths: (s) => flexWrap(s, flexHead(s) + `        <div class="bb-pillars">
+${s.items.map((v, i) => `          <article class="bb-pillar">
+            <span class="bb-card__n mono">Path ${pad2(i + 1)}</span>
+            <h3>${v.h3}</h3>
+            <p class="bb-pillar__line">${v.p}</p>
+            <p class="bb-pillar__fits"><b class="mono">Best for</b>${v.best}</p>
+            <p class="bb-pillar__fits"><b class="mono">Where the thinking shows</b>${v.where}</p>
+            ${btn(v.btn[0], v.btn[1], "btn--ink btn--md")}
+            ${v.related ? `<p class="wk__svcs mono">Related: ${v.related.map(([t, h]) => `<a href="${h}">${amp(t)}</a>`).join(" · ")}</p>` : ""}
+          </article>`).join("\n")}
+        </div>
+${s.note ? `        <p class="sub-note bb-note">${s.note}</p>\n` : ""}`),
+  faq: (s, page) => sdFaq({ faq: s }, () => "", "https://inoveys.com" + page.url),
+  band: (s) => endCta({ title: s.h2, text: s.p, image: s.img || IMG.rebar,
+    actions: btn(s.primary[0], s.primary[1]) + btn(s.second[0], s.second[1], "btn--ghost btn--lg") }),
+};
+function flexPage(c) {
+  if (c.faqItems) FAQ_SOURCES.push({ name: c.name, file: c.file, items: c.faqItems, sub: !!c.sub });
+  const crumbs = c.crumbs.map(([t, href]) => (href ? `<a href="${href}">${t}</a><span aria-hidden="true">/</span>` : `<span>${t}</span>`)).join("");
+  const h = c.hero;
+  const body = hero({ crumb: crumbs, eyebrow: h.eyebrow, title: h.h1, lead: h.lead, image: h.image,
+    actions: btn(h.primary[0], h.primary[1]) + (h.second ? btn(h.second[0], h.second[1], "btn--ghost btn--lg") : ""),
+    meta: h.strip ? h.strip.map((x) => `<span>${x}</span>`).join("") : "" }) + c.sections.map((s) => flexSection[s.type](s, c)).join("");
+  const html = resolveLinks(page({ file: c.file, active: c.active || "services", bodyClass: "page--sd page--flex", title: c.title, description: c.desc, body }))
+    .replace(/href="CALENDLY"/g, `href="${CALENDLY}" target="_blank" rel="noopener"`);
+  return [c.file, c.file.includes("/") ? rebase(html, "../") : html];
 }
 
 /* Every category with a "dir" reads tools/content/<dir>/*.mjs: hub.mjs is its main page, the rest its sub-pages. */
@@ -2313,10 +2157,218 @@ for (const cat of SERVICE_MENU.filter((c) => c.dir)) {
     subPages.push(docPage(cat, doc));
   }
 }
+/* Hire Micro-Founders: a doc page of its own (tools/content/micro-founders.mjs) */
+const mfPage = docPage({}, (await import(pathToFileURL(path.join(ROOT, "tools/content/micro-founders.mjs")).href)).default)[1];
+/* ================================================================
+   OUR WORK
+   ================================================================ */
+/* copy: "Our Work Page" doc. Order follows the doc: what customers see first, infrastructure last. */
+const cases = [
+  { id: "revora", name: "Revora", logo: ["assets/img/clients/revora.svg", 118, 32, "#0d1424"], sector: "Conversational commerce · AI agents",
+    hover: "AI agents in thousands of conversations.",
+    tagline: "AI agents in thousands of conversations, and no duplicate replies.",
+    challenge: "Revora, formerly MyAlice, links online stores with the channels their customers use: WhatsApp, Instagram, Messenger, web chat and email. Customers send five messages in a row, answer last week’s thread and switch channels halfway. Answering one question is easy. Speaking for a brand through all of that is not.",
+    built: "We rebuilt the layer under the agents. A burst of messages becomes one turn. Progress is saved, so a crashed worker cannot send a second reply. A conversation keeps its memory when a person takes over or a ticket reopens. We also found a scraper that was quietly dropping information, and fixed it.",
+    result: "The agents now hold consistent, on-brand conversations at real scale. There are no duplicate replies, no lost context and no broken handoffs between AI and people.",
+    flow: "Customer message → buffer → memory → knowledge lookup → AI reasoning → store actions → safety and duplicate check → reply",
+    tags: ["AI agents", "Messaging", "E-commerce"], svcs: [["AI Chatbot Development", "/services/ai-chatbot-development/"], ["AI Agent Development", "/services/ai-agent-development/"]],
+    img: "assets/img/industries/ecommerce.jpg", alt: "Open sign in a shop window" },
+  { id: "puppypad", name: "PuppyPad", word: "PuppyPad", sector: "E-commerce · AI customer operations",
+    hover: "Support emails, and the refunds that follow.",
+    tagline: "A support inbox that does the task, and checks first.",
+    challenge: "PuppyPad is a US brand that sells washable dog pee pads and other pet-care products. It wanted AI to take on daily customer support and back-office work: emails, order changes, returns, cancellations and refunds. Writing a reply is the easy part. Changing someone’s order has to be right.",
+    built: "An AI system that reads customer emails and carries out what they ask, with safety checks so each action is handled correctly. The team manages and monitors all of it from one dashboard.",
+    result: "The system handles the brand’s customer emails and the order actions that follow, and the team can watch it work from one screen.",
+    led: "A lead AI engineer who works alongside the owner and the support team, signs off each change before launch, and watches the system once it is live. The focus is accuracy, safety and running cost.",
+    flow: "Customer email → AI → safety check → action on the order → team dashboard",
+    tags: ["AI agents", "Support operations", "E-commerce"], svcs: [["AI Workflow Automation", "/services/ai-development/ai-workflow-automation/"], ["AI Agent Development", "/services/ai-agent-development/"]],
+    img: "assets/img/pages/chat-phone.jpg", alt: "Customer support messages on a phone" },
+  { id: "bloomstack", name: "Bloomstack", logo: ["assets/img/clients/bloomstack.png", 300, 99, "#ffffff"], sector: "ERP · Multi-agent AI",
+    hover: "A multi-agent system inside an ERP.",
+    tagline: "Decide the AI’s job first. Then split it between agents.",
+    challenge: "Bloomstack makes ERP software covering accounting, compliance, manufacturing, inventory, purchasing and sales. It had no clear direction for its AI. Under that sat a second problem: one model asked to look things up, reason, calculate, check and hand off becomes a reliability risk.",
+    built: "We helped define the AI product itself. Then we designed the multi-agent system behind AI Mystic and the Greenhouse Framework: specialized agents working under one orchestrator. Testing, evaluation, release and monitoring were designed in from day one.",
+    result: "Bloomstack went from an open question to a working multi-agent system that takes part in real business operations.",
+    flow: "Business task → orchestrator → specialized agents → tools and business data → validation → business result",
+    tags: ["Multi-agent", "ERP", "Business operations"], svcs: [["AI Agent Development", "/services/ai-agent-development/"], ["AI Workflow Automation", "/services/ai-development/ai-workflow-automation/"]],
+    img: IMG.strategy, alt: "Team reviewing sales and inventory charts on a table" },
+  { id: "lemmata", name: "Lemmata", logo: ["assets/img/clients/lemmata.svg", 186, 26, "#ffffff"], sector: "Business intelligence · AI agents",
+    hover: "Plain-English questions, answered from company data.",
+    tagline: "Answers that follow the client’s rules, not the model’s guess.",
+    challenge: "Lemmata builds AI agents that answer business leaders’ questions, typed in plain English, from the company’s own data. Its clients work in manufacturing, hospitality, finance and sales. A general assistant does not know how one company defines its numbers, so each agent has to be built around them.",
+    built: "Each client’s agent is built on that client’s own business rules and the shape of its data, and connected to its data sources. We deploy and monitor the agents on Google Cloud. We test with each client, listen to the feedback, then adjust the agent.",
+    result: "Business leaders in several industries ask a question in plain words and get an answer based on their own company data.",
+    led: "A lead AI engineer who builds the agents from start to finish. That means connecting the data, writing the business rules, building the workflows and deploying and monitoring them. The same person sits with each client through testing and feedback.",
+    flow: "Question in plain English → agent built on the client’s rules and data layout → the client’s own data → answer",
+    tags: ["AI agents", "Business intelligence", "Google Cloud"], svcs: [["AI Agent Development", "/services/ai-agent-development/"], ["RAG & Knowledge Systems", "/services/rag-knowledge-systems/"]],
+    img: "assets/img/svc-internal-business-products.jpg", alt: "Business leader reading a report next to its data" },
+  { id: "gratefully-ai", name: "gratefully.ai", word: "gratefully<i>.ai</i>", sector: "Nonprofit · Donor intelligence",
+    hover: "Donor data first, then the assistant.",
+    tagline: "Fix the data first. Then ask the AI to use it.",
+    challenge: "Gratefully AI helps nonprofits understand their donors. A donor’s history lived in several places: a CRM such as Salesforce, gift records, notes and email. An assistant built on top of that could not be trusted. Pointing a language model at a pile of records does not make the records useful.",
+    built: "We rebuilt the Salesforce sync so each donor and gift has one clean version, and so background jobs do not collide. Then we added a retrieval layer that does not tie the product to one AI provider.",
+    result: "Grace, the platform’s AI assistant, can now surface real opportunities and risks. It drafts outreach, and a person signs it off before any donor sees it.",
+    flow: "CRM and organization data → clean mapping → knowledge layer → AI → fundraising suggestion → draft → human approval → outreach",
+    tags: ["AI products", "Data layer", "Nonprofit"], svcs: [["RAG & Knowledge Systems", "/services/rag-knowledge-systems/"], ["Data Engineering & ETL", "/services/cloud-data-devops/data-engineering/"]],
+    img: "assets/img/services/gratefully-data-ai.jpg", alt: "AI assistant checking a clean, verified data sheet" },
+  { id: "infosecagent", name: "InfosecAgent", word: "Infosec<i>Agent</i>", sector: "Security compliance · Multi-tenant SaaS",
+    hover: "Security assessments for consultancies.",
+    tagline: "A platform where every consultancy works in its own space.",
+    challenge: "InfosecAgent serves security consultancies. Their work is measuring clients against ISO 27001 and NIS2 requirements, through documents and interviews. The platform had to help with that using AI, and keep each consultancy’s users, clients and work apart from every other’s.",
+    built: "A multi-tenant SaaS product. The AI reads each client’s documents and interview answers against the requirements, then writes the gap analysis report and the ISMS policy documents. Every consultancy gets its own workspace, users, clients and editable control library.",
+    result: "A working product in production. Releases go out with a database backup and a rollback version ready.",
+    led: "A lead software engineer who reviews the team’s code before it merges, tests each change across user roles in the APIs and the browser, and manages production releases. When the product owner reports an issue, this engineer finds the cause and reports back, and keeps in regular touch about priorities.",
+    flow: "Documents and interview answers → compared with ISO 27001 and NIS2 requirements → gap report and policy documents → kept inside the consultancy’s workspace",
+    tags: ["SaaS", "AI", "Security consultancies"], svcs: [["SaaS Product Development", "/services/saas-development/"], ["Document AI & OCR", "/services/ai-development/document-ai-ocr/"]],
+    img: "assets/img/work-kyc.jpg", alt: "Compliance documents being checked on screen" },
+  { id: "suuvo", name: "suuvo", logo: ["assets/img/clients/suuvo.svg", 186, 48, "#fbe3e4"], sector: "Consumer app · Computer vision",
+    hover: "Visual effects built into the app.",
+    tagline: "AI effects that feel like part of the app, not a bolt-on.",
+    challenge: "Suuvo is a creator and social platform: live streaming, messaging, creator earnings and competitions. An AI feature added as a separate service feels like a widget. Photo enhancement and full-body effects had to process real user content fast enough to feel native.",
+    built: "We built the computer vision and multimodal processing into the app’s own backend workflows. It is not an outside AI service called from the edge.",
+    result: "The visual effects run as a native part of Suuvo, fast enough to keep up with a real-time, high-volume consumer platform.",
+    flow: "User content → media and AI processing → enhancement → what the user sees",
+    tags: ["Computer vision", "Consumer app", "Media"], svcs: [["Computer Vision & Machine Learning", "/services/ai-development/computer-vision-machine-learning/"]],
+    img: "assets/img/pages/case-suuvo-camera.jpg", alt: "Hand holding a phone with the camera open" },
+  { id: "cloaked", name: "Cloaked", logo: ["assets/img/clients/cloaked.svg", 190, 34, "#faf7f0"], sector: "Consumer privacy · Backend infrastructure",
+    hover: "A backend for a privacy platform.",
+    tagline: "A backend built for the day real traffic arrives.",
+    challenge: "Cloaked is a consumer privacy and identity platform: alternative emails and phone numbers, data-broker removal, dark-web monitoring. Its security-sensitive backend had to handle background work, outside services, AI features and long-running tasks at production scale. What runs cleanly in development does not always stay clean once real usage arrives.",
+    built: "We worked on two layers: the Python and FastAPI backend, and the infrastructure behind its AI and machine learning features. Long-running work moved off the request path, so the API stays responsive. We added caching, simplified how services talk to each other, and hardened the design for real concurrency.",
+    result: "The platform has a backend built to hold up under real growth: the API stays responsive while the slow work happens elsewhere.",
+    flow: "App request → API → background processing → AI and outside services → saved or cached result → app",
+    tags: ["Product modernization", "Backend", "Privacy & identity"], svcs: [["Backend & API Development", "/services/software-development/backend-api/"], ["MLOps & LLMOps", "/services/cloud-data-devops/mlops-llmops/"]],
+    img: "assets/img/pages/case-cloaked-privacy.jpg", alt: "Smartphone showing a security lock screen" },
+];
+const closest = [
+  ["An AI agent that takes actions in your tools", ["puppypad", "bloomstack"], ["AI Agent Development", "/services/ai-agent-development/"]],
+  ["A chat that talks to customers on WhatsApp, Instagram or email", ["revora"], ["AI Chatbot Development", "/services/ai-chatbot-development/"]],
+  ["Answers from your own data or documents", ["lemmata", "gratefully-ai"], ["RAG & Knowledge Systems", "/services/rag-knowledge-systems/"]],
+  ["Back-office work done by AI, with checks", ["puppypad", "gratefully-ai"], ["AI Workflow Automation", "/services/ai-development/ai-workflow-automation/"]],
+  ["One product, many customers, each with their own space", ["infosecagent"], ["SaaS Product Development", "/services/saas-development/"]],
+  ["AI inside a consumer app, on photos or video", ["suuvo"], ["Computer Vision & Machine Learning", "/services/ai-development/computer-vision-machine-learning/"]],
+  ["A backend that has to stay quick under real use", ["cloaked", "revora"], ["Backend & API Development", "/services/software-development/backend-api/"]],
+  ["One person to lead the build", ["puppypad", "lemmata", "infosecagent"], ["Hire Micro-Founders", "/hire-micro-founders/"]],
+];
+const workFaqs = [
+  ["Do you have case studies I can read?", "Yes. This page has eight, and each one gives the problem underneath, what we built, what happened and how the parts fit together. A fuller write-up for each case is planned."],
+  ["Why don’t the cases show results in numbers?", "We print a number only when the client has agreed to share it and we can stand behind it. Where there is none, the card says what is running instead. We would rather show a smaller claim that is true than a bigger one that is not."],
+  ["Can I talk to a past client?", "Ask us on the first call."],
+  ["Is all of this AI work?", "Most of it, but not all. Cloaked is a backend for a privacy platform, and InfosecAgent is a multi-tenant SaaS product with AI inside it. We also take on software work where AI has no part, and <a href=\"/services/software-development/\">Software Development</a> lists what that covers."],
+  ["Who built these?", "A senior engineer led each one. On PuppyPad, Lemmata and InfosecAgent, the card says what that person did, which is the job of a <a href=\"/hire-micro-founders/\">Micro-Founder</a>. For the other five, we add the lead’s role once it is confirmed."],
+  ["What if my product is nothing like these?", "That is normal, because the cases differ on purpose. What repeats is the method: five questions before any build, the smallest true version first, and a plain account of what was built. Tell us the problem and we will say which case is closest, or that none is."],
+  ["Do you name your clients?", "Only the ones who have agreed. The eight products here are named. Lemmata builds agents for its own clients, and those clients are not named."],
+];
+FAQ_SOURCES.push({ name: "Our Work", file: P.work, items: workFaqs, sub: false });
+const caseMark = (c, cls = "") => `<span class="wk-mark${cls}" style="--chip:${c.logo ? c.logo[3] : "#ffffff"}">${c.logo ? `<img src="${c.logo[0]}" alt="${c.name}" width="${c.logo[1]}" height="${c.logo[2]}" loading="lazy" />` : `<span class="wk-mark__word">${c.word}</span>`}</span>`;
+const caseName = (id) => cases.find((c) => c.id === id).name;
+const work = resolveLinks(page({
+  file: P.work, active: "work", title: "Our Work",
+  description: "Same standard, different problems. Eight products Inoveys helped build: Revora, PuppyPad, Bloomstack, Lemmata, gratefully.ai, InfosecAgent, suuvo and Cloaked.",
+  body: hero({
+    crumb: "<span>Our work</span>", eyebrow: "Proof",
+    title: "Same standard. <em>Different problems.</em>",
+    lead: "Eight products we helped build for founders and product teams, from AI agents and an ERP to a consumer app and a security platform. Each case gives you the problem underneath the request, what we built, what happened and who led it. Where we have no number we can stand behind, we say so instead of printing one.",
+    image: IMG.productLive,
+    actions: btn("Start the conversation", P.contact),
+    extra: `<nav class="wk-logos" aria-label="Case studies on this page" data-hero-fade>
+          <span class="wk-logos__label mono">Products we helped build</span>
+          ${cases.map((c) => `<a href="#${c.id}" aria-label="${c.name} case study" title="${c.name}: ${c.hover}">${caseMark(c)}</a>`).join("\n          ")}
+        </nav>`,
+  }) + `
+    <!-- ============ CASES ============ -->
+    <section class="section section--light rounded-top" data-theme="light" id="cases">
+      <div class="container">
+        <div class="section-head--split">
+          <div>
+            ${label("01", "Selected projects")}
+            <h2 class="h2">Products in production, <em>not in pitch decks.</em></h2>
+          </div>
+          <p class="body-lg muted">Eight products, eight different problems, one standard. They run from what customers see to what holds it all up: conversations first, infrastructure last.</p>
+        </div>
+        <div class="wk-read">
+          <div><span class="mono">On every card</span><p>The problem underneath the request. What we built, in plain words. What exists today. Who led it, where we can say. How it fits together, in one line.</p></div>
+          <div><span class="mono">Left out on purpose</span><p>A client name without permission. A number the client has not agreed to share. Any claim that our work caused a company’s success.</p></div>
+        </div>
+        <div class="wk-list">
+${cases.map((c, i) => `          <article class="wk" id="${c.id}" aria-labelledby="${c.id}-title">
+            <div class="wk__media">
+              <img src="${c.img}" alt="${c.alt}" loading="lazy" />
+              ${caseMark(c, " wk-mark--float")}
+            </div>
+            <div class="wk__body">
+              <span class="wk__meta mono"><b>${n2(i + 1)} / ${n2(cases.length)}</b>${c.sector}</span>
+              <h3 class="wk__title" id="${c.id}-title">${c.tagline}</h3>
+              <ol class="wk__steps">
+                <li><span class="mono">The problem</span><p>${c.challenge}</p></li>
+                <li><span class="mono">What we built</span><p>${c.built}</p></li>
+                <li><span class="mono">What happened</span><p>${c.result}</p></li>
+${c.led ? `                <li><span class="mono">Who led it</span><p>${c.led}</p></li>\n` : ""}              </ol>
+              <p class="wk__flow"><span class="mono">How it fits together</span>${c.flow}</p>
+              <p class="wk__svcs mono">Related: ${c.svcs.map(([t, h]) => `<a href="${h}">${amp(t)}</a>`).join(" · ")}</p>
+              <div class="wk__foot">
+                <ul class="cs__tags">${c.tags.map((t) => `<li>${t}</li>`).join("")}</ul>
+                ${linkArrow("Discuss a project like this", P.contact)}
+              </div>
+            </div>
+          </article>`).join("\n")}
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FIND THE CLOSEST ONE ============ -->
+    <section class="section section--white rounded-top" data-theme="light" id="closest">
+      <div class="container">
+        <div class="section-head--split">
+          <div>
+            ${label("02", "Find the closest one")}
+            <h2 class="h2">Building something like this? <em>Start with the closest case.</em></h2>
+          </div>
+          <p class="body-lg muted">Most projects look like one of these in the part that is hardest.</p>
+        </div>
+        <div class="bb-rowhi">${compareTable(["You are building", "Closest cases", "Service"], closest.map(([t, ids, [s, h]]) => [t, ids.map((id) => `<a href="#${id}">${caseName(id)}</a>`).join(", "), `<a href="${h}">${amp(s)}</a>`]))}</div>
+      </div>
+    </section>
+
+    <!-- ============ THE STANDARD ============ -->
+    <section class="section section--dark rounded-top" data-theme="dark" id="the-shape">
+      <div class="container">
+        <div class="section-head--split">
+          <div>
+            ${label("03", "The standard")}
+            <h2 class="h2">Different products. <em>The same four questions.</em></h2>
+          </div>
+          <p class="body-lg muted">We ask these four of every project, and we answer them in public, so you can check our thinking against yours.</p>
+        </div>
+        <ul class="shape">
+          <li><span class="mono">01</span><b>The problem underneath</b><p>The request is rarely the problem. "A chatbot" turned out to be a duplicate-reply problem. "AI for donors" turned out to be a data problem.</p></li>
+          <li><span class="mono">02</span><b>What we actually built</b><p>The smallest system that solves it properly, in plain words, so you can tell what exists and what does not.</p></li>
+          <li><span class="mono">03</span><b>What happened</b><p>The result, with a number only when the client has agreed to share it. Where there is none, we say what is running.</p></li>
+          <li><span class="mono">04</span><b>The architecture</b><p>One line that shows how the parts connect, so you can test our reasoning against your own.</p></li>
+        </ul>
+        <p class="sub-note bb-note">Before any of this, every project starts with five questions, from who the users are to what can wait. ${linkArrow("How we work", "/methodology/")}</p>
+      </div>
+    </section>
+` + sdFaq({ faq: { label: "Questions", h2: "What people ask <em>about the work.</em>", items: workFaqs } }, () => "04", "https://inoveys.com/our-work/") + endCta({
+    title: "Want to be the <em>next one of these?</em>",
+    text: "Describe what you are building and where it is stuck. We think it through with you before anyone writes a line of code, and you get a free architecture design to start from.",
+    actions: btn("Start the conversation", P.contact, "btn--lime btn--xl magnetic") + linkArrow("How we work", P.how),
+    image: IMG.handshake,
+  }),
+}));
+
+
+/* Beyond the Build: hub, then Marketing and Sales (tools/content/beyond-the-build/*.mjs) */
+const BTB = await loadDocs("beyond-the-build");
+const btbPages = ["hub", "marketing", "sales"].map((k) => flexPage(BTB[k]));
+/* How We Work: product thinking (tools/content/how-we-work.mjs) */
+const how = flexPage((await import(pathToFileURL(path.join(ROOT, "tools/content/how-we-work.mjs")).href)).default)[1];
 FAQ_SOURCES.push(...otherFaqs);
 
 /* ---------------- write pages ---------------- */
-const out = { [P.services]: svcPage, [P.who]: who, [P.build]: build, [P.how]: how, [P.work]: work, [P.people]: people, [P.contact]: contact, [P.faqs]: resolveLinks(faqPageBuild()), [P.blog]: blog, [P.careers]: careers, "ai-development.html": hubs["ai-development"], "software-development.html": hubs["software-development"], "cloud-data-devops.html": hubs["cloud-data-devops"], "micro-founders.html": microFounders, "other-services.html": otherServices };
+const out = { [P.services]: svcPage, [P.who]: who, [P.build]: build, [P.how]: how, [P.work]: work, [P.people]: people, [P.contact]: contact, [P.faqs]: resolveLinks(faqPageBuild()), [P.blog]: blog, [P.careers]: careers, "ai-development.html": hubs["ai-development"], "software-development.html": hubs["software-development"], "cloud-data-devops.html": hubs["cloud-data-devops"], "micro-founders.html": mfPage };
+for (const [file, html] of btbPages) out[file] = html;
+fs.mkdirSync(path.join(ROOT, "beyond-the-build"), { recursive: true });
 for (const [file, html] of Object.entries(out)) fs.writeFileSync(path.join(ROOT, file), html);
 for (const [file] of subPages) fs.mkdirSync(path.join(ROOT, path.dirname(file)), { recursive: true });
 for (const [file, html] of subPages) fs.writeFileSync(path.join(ROOT, file), html);
