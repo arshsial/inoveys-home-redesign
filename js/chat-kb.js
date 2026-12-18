@@ -34,7 +34,7 @@
       q: ["what does inoveys do", "what is inoveys", "who are you", "tell me about your company", "what kind of company is this", "about inoveys", "what do you guys do"],
       k: ["company", "agency", "software house", "about", "overview", "introduction"],
       a: "Inoveys is an **AI-native product engineering company**, founded in 2025. We design, build and launch web apps, mobile apps, SaaS platforms and AI products for founders and businesses.\n\nOur rule: **we think before we build.** Every project starts by answering five questions about your users, problem and success metric, so you don't spend money building the wrong thing.",
-      links: [["Who we are", "who-we-are.html"], ["All services", "services.html"]],
+      links: [["The People", "the-people.html"], ["All services", "services.html"]],
       next: ["services", "micro-founder", "process"] },
 
     { id: "micro-founder", chip: "What is a micro-founder?",
@@ -234,7 +234,7 @@
       q: ["why should i choose you", "why not a bigger agency", "what makes you different", "why inoveys", "why not hire my own engineers", "are you just another ai company"],
       k: ["why", "different", "difference", "better", "compare", "agency", "agencies", "unique", "hype", "choose", "advantage"],
       a: "• **Direct access:** you talk to the person making the decisions, not an account manager.\n• **Senior-only:** the people in the pitch are the people building.\n• **Strategy first:** we'll question whether you're building the right thing, because speed on the wrong thing just burns money.\n• **You own everything:** code, IP, no lock-in.",
-      links: [["Who we are", "who-we-are.html"], ["FAQs", "faqs.html"]],
+      links: [["The People", "the-people.html"], ["FAQs", "faqs.html"]],
       next: ["case-studies", "pricing"] },
 
     { id: "careers", chip: "Are you hiring?",

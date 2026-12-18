@@ -9,7 +9,6 @@
 // URL map (local file  ->  live URL on inoveys.com):
 //   index.html          -> /
 //   services.html       -> /services
-//   who-we-are.html     -> /who-we-are
 //   what-we-build.html  -> /what-we-build
 //   how-we-work.html    -> /how-we-work
 //   our-work.html       -> /our-work
@@ -25,7 +24,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const P = {
-  home: "index.html", services: "services.html", who: "who-we-are.html", build: "what-we-build.html", how: "how-we-work.html",
+  home: "index.html", services: "services.html", who: "index.html", /* Who We Are page removed: old links go home */ build: "what-we-build.html", how: "how-we-work.html",
   work: "our-work.html", people: "the-people.html", contact: "contact.html",
   faqs: "faqs.html", blog: "blog.html", careers: "careers.html",
 };
@@ -144,7 +143,7 @@ const hasDoc = (c, label) => fs.existsSync(path.join(ROOT, "tools/content", c.di
 const subHref = (c, label) => c.dir && hasDoc(c, label) ? `${c.dir}/${subSlug(label)}.html` : pageOr(slugify(label) + ".html", fs.existsSync(path.join(ROOT, catPage(c))) ? catPage(c) + "#" + slugify(label) : c.href);
 
 function header(active) {
-  const nav = [["who", "Who We Are"], ["services", "Services"], ["build", "What We Build"], ["how", "How We Work"], ["work", "Our Work"], ["people", "The People"]];
+  const nav = [["home", "Home"], ["services", "Services"], ["build", "What We Build"], ["how", "How We Work"], ["work", "Our Work"], ["people", "The People"]];
   const res = [["faqs", "FAQs", "Answers to what founders ask first", '<path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm-.1 4.8c-1.7 0-3.1 1-3.4 2.6a1 1 0 0 0 2 .4c.1-.6.7-1 1.4-1 .9 0 1.5.6 1.5 1.3 0 .5-.2.8-.9 1.3-.9.6-1.6 1.4-1.6 2.6v.2a1 1 0 0 0 2 0V14c0-.4.2-.6.8-1 .9-.6 1.7-1.4 1.7-2.8 0-1.9-1.6-3.4-3.5-3.4zM12 16.2a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5z"/>', "assets/img/pages/faq-explaining.jpg"],
                ["blog", "Blog", "Notes on building AI products", '<path fill-rule="evenodd" d="M6 2h7.2c.5 0 1 .2 1.4.6l4.8 4.8c.4.4.6.9.6 1.4V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm2 11a1 1 0 1 0 0 2h8a1 1 0 1 0 0-2H8zm0 4a1 1 0 1 0 0 2h5a1 1 0 1 0 0-2H8zm5-13.2V8a1 1 0 0 0 1 1h4.2L13 3.8z"/>', "assets/img/pages/blog-writing.jpg"],
                ["careers", "Careers", "Join a senior, founder-led team", '<path fill-rule="evenodd" d="M9 3h6a2 2 0 0 1 2 2v1h3a2 2 0 0 1 2 2v3a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a2 2 0 0 1 2-2h3V5a2 2 0 0 1 2-2zm0 2v1h6V5H9z"/><path d="M2 14.6c0-.3.3-.6.6-.6H10v.8c0 .7.5 1.2 1.2 1.2h1.6c.7 0 1.2-.5 1.2-1.2V14h7.4c.3 0 .6.3.6.6V19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4.4z"/>', "assets/img/pages/tech-team-office.jpg"]];
@@ -158,7 +157,7 @@ function header(active) {
         <span class="logo__word">inoveys<i>.</i></span>
       </a>
       <nav class="nav" aria-label="Primary">
-${nav.filter(([k]) => k === "who").map(([k, t]) => `        <a class="nav__link${cur(k)}" href="${P[k]}"><span data-text="${t}">${t}</span></a>`).join("\n")}
+${nav.filter(([k]) => k === "home").map(([k, t]) => `        <a class="nav__link${cur(k)}" href="${P[k]}"><span data-text="${t}">${t}</span></a>`).join("\n")}
         <div class="nav__drop nav__drop--mega" data-dropdown data-mega>
           <a class="nav__link nav__drop-btn${active === "services" ? ' is-active" aria-current="page' : ""}" href="${P.services}" aria-expanded="false" aria-controls="nav-services" aria-haspopup="true">
             <span data-text="Services">Services</span>
@@ -187,7 +186,7 @@ ${MEGA_TECH.map((t) => `                  <li>${t}</li>`).join("\n")}
             </div>
           </div>
         </div>
-${nav.filter(([k]) => k !== "who" && k !== "services").map(([k, t]) => `        <a class="nav__link${cur(k)}" href="${P[k]}"><span data-text="${t}">${t}</span></a>`).join("\n")}
+${nav.filter(([k]) => k !== "home" && k !== "services").map(([k, t]) => `        <a class="nav__link${cur(k)}" href="${P[k]}"><span data-text="${t}">${t}</span></a>`).join("\n")}
         <div class="nav__drop nav__drop--mega nav__drop--res" data-dropdown>
           <button class="nav__link nav__drop-btn${isRes ? " is-active" : ""}" type="button" aria-expanded="false" aria-controls="nav-resources" aria-haspopup="true">
             <span data-text="Resources">Resources</span>
@@ -261,7 +260,7 @@ function footer() {
       <div class="footer__cols">
         <div>
           <h5 class="mono">Company</h5>
-          <a href="${P.who}">Who We Are</a>
+          <a href="${P.home}">Home</a>
           <a href="${P.people}">The People</a>
           <a href="${P.how}">How We Work</a>
           <a href="${P.work}">Our Work</a>
@@ -409,107 +408,6 @@ const IMG = {
   maryam: img("assets/img/pages/the-people-ayesha-maryam.png", ""),
   naeem: img("assets/img/pages/the-people-ayesha-naeem-khan.png", ""),
 };
-
-/* ================================================================
-   WHO WE ARE
-   ================================================================ */
-const who = page({
-  file: P.who, active: "who", title: "Who We Are",
-  description: "Inoveys was founded in 2025, on purpose: an AI-native product engineering company built for this exact technological moment.",
-  body: hero({
-    crumb: "<span>Who we are</span>", eyebrow: "Who we are",
-    title: "A company built for this exact <em>technological moment.</em>",
-    lead: "Founded in 2025, on purpose. Not a spin-off, and not a rebrand of a legacy dev shop.",
-    image: IMG.whoHero,
-    actions: btn("Meet the people", P.people) + btn("See how we work", P.how, "btn--ghost btn--lg"),
-    meta: "<span><b>Est.</b> 2025</span><span><b>Model</b> Senior micro-founders</span><span><b>Focus</b> AI-native products</span>",
-  }) + `
-    <!-- ============ WHY TIMING MATTERS ============ -->
-    <section class="section section--light rounded-top" data-theme="light" id="why-timing">
-      <div class="container">
-        <div class="section-head--split">
-          <div>
-            ${label("01", "Why timing matters")}
-            <h2 class="h2" data-split>We started when the rules of software <em>changed.</em></h2>
-          </div>
-          <p class="body-lg muted" data-reveal>Inoveys isn't a legacy agency that bolted AI on. We began in 2025 because building software had fundamentally changed, and we wanted a company designed for that from day one.</p>
-        </div>
-        <div class="toc" data-reveal>
-          <a href="#day-one"><span class="mono">01</span><b>Day one was 2025</b><svg><use href="#i-arrow"/></svg></a>
-          <a href="#young-on-purpose"><span class="mono">02</span><b>Young, on purpose</b><svg><use href="#i-arrow"/></svg></a>
-          <a href="#same-pressures"><span class="mono">03</span><b>The same pressures as you</b><svg><use href="#i-arrow"/></svg></a>
-        </div>
-        <div class="chapters">
-          <article class="chapter" id="day-one" data-reveal>
-            <span class="chapter__num">01</span>
-            <div>
-              <h3>Day one was 2025.</h3>
-              <p>Most of the companies we compete with were built for a different era of software. They are now retrofitting AI onto processes designed before it existed.</p>
-              <p><strong>We didn't have to unlearn anything.</strong> Every process, every engagement model and every way we work was built with AI in mind from the very first day.</p>
-            </div>
-          </article>
-          <article class="chapter" id="young-on-purpose" data-reveal>
-            <span class="chapter__num">02</span>
-            <div>
-              <h3>Young, on purpose.</h3>
-              <p>We say it plainly, not as an apology. Being young means you get our undivided attention, fresh judgment that isn't anchored to how things used to be done, and a founding team with real production experience behind it.</p>
-            </div>
-          </article>
-          <article class="chapter" id="same-pressures" data-reveal>
-            <span class="chapter__num">03</span>
-            <div>
-              <h3>The same pressures as you.</h3>
-              <p>We track our own runway and the value we create every month. So we understand a startup's budget, timeline and patience from the inside.</p>
-              <p><strong>We carry the same problems our clients do.</strong> That's why we treat your budget like our own.</p>
-              ${linkArrow("Meet the people behind Inoveys", P.people)}
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ BUILT RIGHT ============ -->
-    <section class="section manifest section--dark rounded-top" data-theme="dark" id="built-right">
-      <div class="manifest__media" aria-hidden="true"><img src="${IMG.blueprint}" alt="" loading="lazy" /></div>
-      <div class="container">
-        ${label("02", "Built right")}
-        <div class="manifest__lines" data-reveal>
-          <s>Not built fast.</s>
-          <s>Not built cheap.</s>
-          <span>Built right.</span>
-        </div>
-        <div class="manifest__body" data-reveal>
-          <p>Work shipped on time on the wrong foundation is still a delay. A product that impresses in a demo and falls over with real users isn't finished.</p>
-          <p>Most software fails one of two ways: too slow to matter, or so fast it never asked what it was for. Inoveys is the third option. We think before we build.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ THE MARK ============ -->
-    <section class="section section--light rounded-top" data-theme="light" id="the-mark">
-      <div class="container mark">
-        <div class="mark__art" tabindex="0" data-tap-on aria-label="The Inoveys mark: three full squares and one smaller lime square">
-          <span class="mark__sq"><span>Users</span></span>
-          <span class="mark__sq"><span>Problem</span></span>
-          <span class="mark__sq"><span>Success</span></span>
-          <span class="mark__sq mark__sq--lime"><span>Scope</span></span>
-        </div>
-        <div>
-          ${label("03", "The mark")}
-          <h2 class="h2" data-split>Three full. <em>One honest.</em></h2>
-          <p class="mark__tag" data-reveal>Scope is a decision, not an accident.</p>
-          <p class="lead" data-reveal>Our mark started as four equal squares: a plan with everything accounted for. Then one part was cut down to exactly what it needed to be. That fourth square is product thinking, the part that decides what gets built at all.</p>
-          <p class="mark__hint mono" data-reveal>Hover or tap the mark to see what it means.</p>
-        </div>
-      </div>
-    </section>
-` + endCta({
-    title: "Curious how this plays out on a <em>real project?</em>",
-    text: "Five questions before any code, senior builders only, and no surprises at delivery. Here's exactly how an engagement runs.",
-    actions: btn("See how we work", P.how, "btn--lime btn--xl magnetic") + linkArrow("Or see our work", P.work),
-    image: IMG.teamTable,
-  }),
-});
 
 /* ================================================================
    WHAT WE BUILD
@@ -2366,7 +2264,7 @@ const how = flexPage((await import(pathToFileURL(path.join(ROOT, "tools/content/
 FAQ_SOURCES.push(...otherFaqs);
 
 /* ---------------- write pages ---------------- */
-const out = { [P.services]: svcPage, [P.who]: who, [P.build]: build, [P.how]: how, [P.work]: work, [P.people]: people, [P.contact]: contact, [P.faqs]: resolveLinks(faqPageBuild()), [P.blog]: blog, [P.careers]: careers, "ai-development.html": hubs["ai-development"], "software-development.html": hubs["software-development"], "cloud-data-devops.html": hubs["cloud-data-devops"], "micro-founders.html": mfPage };
+const out = { [P.services]: svcPage, [P.build]: build, [P.how]: how, [P.work]: work, [P.people]: people, [P.contact]: contact, [P.faqs]: resolveLinks(faqPageBuild()), [P.blog]: blog, [P.careers]: careers, "ai-development.html": hubs["ai-development"], "software-development.html": hubs["software-development"], "cloud-data-devops.html": hubs["cloud-data-devops"], "micro-founders.html": mfPage };
 for (const [file, html] of btbPages) out[file] = html;
 fs.mkdirSync(path.join(ROOT, "beyond-the-build"), { recursive: true });
 for (const [file, html] of Object.entries(out)) fs.writeFileSync(path.join(ROOT, file), html);

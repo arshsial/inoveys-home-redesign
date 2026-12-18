@@ -157,7 +157,7 @@ export default {
       ["layers", "Services", "Pick this if you know the problem and want to see how we build.", "/services/"],
       ["compass", "How we work", "Pick this if you want to read the five questions first.", "/methodology/"],
       ["chart", "Our Work", "Pick this if you want projects before promises.", "/our-work/"],
-      ["people", "Who We Are", "Pick this if you want to know who stands behind the company.", "/who-we-are/"],
+      ["people", "The People", "Pick this if you want to know who stands behind the company.", "/the-people/"],
       ["handshake", "Careers", "Pick this if you are a builder and want to be matched to a problem.", "/careers/"],
     ],
     dark: { h3: "All services", p: "Every service, side by side.", href: "/services/" },
